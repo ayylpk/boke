@@ -61,7 +61,7 @@ test('分类按最近更新展示，不生成学习路线，并提供日奈彩�
   assert.ok((await read('category-python.html')).includes('Python文章'));
 });
 test('所有内页有日奈印记，分类与文章页使用独立视觉层级',async()=>{
-  const paths=(await readdir(root,{recursive:true})).filter(p=>p.endsWith('.html'));
+  const paths=(await readdir(root,{recursive:true})).filter(p=>p.endsWith('.html')&&p!=='index.html');
   for(const path of paths) assert.match(await read(path),/class="hina-watch"/,path);
   assert.match(await read('knowledge.html'),/class="archive-hero"/);
   assert.match(await read('knowledge.html'),/class="featured-post"/);
