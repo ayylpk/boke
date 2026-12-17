@@ -1,0 +1,28 @@
+.intro nav,.metrics,.ranking,.range,.panel li {display:flex;align-items:center;gap:12px}
+.intro nav {gap:6px;white-space:nowrap}
+.intro a {display:inline-block;padding:8px 14px;text-decoration:none;border-radius:6px}
+.intro a[aria-current] {color:var(--surface);background:var(--accent)}
+.metrics div,.panel {flex:1;background:var(--surface);border:1px solid var(--line);padding:22px;border-radius:10px}
+.metrics div {color:var(--muted)}
+.metrics strong {font:bold 38px var(--mono);display:block;color:var(--accent);margin-top:8px}
+.panel {margin-top:20px}
+.panel h2 {font-size:22px}
+.chart {height:160px;display:flex;gap:1%;border-bottom:1px solid var(--line);margin-top:35px;background:repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 25%)}
+.chart div {flex:1;display:flex;flex-direction:column-reverse;align-items:center;position:relative}
+.chart span {background:var(--accent);width:78%;max-width:55px;border-radius:4px 4px 0 0;min-height:1px}
+.chart small {position:absolute;top:-28px}
+.range,.panel li {justify-content:space-between}
+.range,summary,main>p {color:var(--muted);font-size:14px;margin-top:12px}
+.ranking {align-items:stretch}
+.panel ol {padding:0;list-style:none}
+.panel li {padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.panel b {color:var(--accent);font-family:var(--mono)}
+summary {cursor:pointer}
+@media(max-width:760px) {
+  .ranking {display:block}
+  .intro nav {margin-top:14px}
+  .metrics {gap:6px;align-items:stretch}
+  .metrics div {font-size:12px;padding:10px 6px}
+  .metrics strong {font-size:25px}
+  .panel {padding:16px}
+}
