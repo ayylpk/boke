@@ -1,0 +1,19 @@
+{
+  "name": "stackside-notes",
+  "version": "2.0.0",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=24.8" },
+  "scripts": {
+    "build": "node --env-file-if-exists=.env scripts/build.mjs",
+    "dev": "npm run build && node --env-file-if-exists=.env server/start.mjs --preview",
+    "start": "node --env-file-if-exists=.env server/start.mjs",
+    "test": "npm run build && node --test tests/blog.test.mjs",
+    "backup": "node scripts/backup.mjs"
+  },
+  "dependencies": {
+    "highlight.js": "^11.11.1",
+    "markdown-it": "^15.1.0",
+    "yaml": "^2.8.1"
+  }
+}

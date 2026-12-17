@@ -1,50 +1,63 @@
 # 栈边札记
 
-一个面向计算机基础、C、Java、Python 和工程实践的静态学习博客。
+个人技术博客。文章以 Markdown 和 Git 管理，构建为可直接部署的静态页面，使用轻量 Node 服务记录访问次数。页面按分类浏览，支持全文检索、RSS、四季自动主题和深色模式。
 
-## 第一版页面
+## 本地运行
 
-- `index.html` 展示页，进入知识库前的封面空间
-- `knowledge.html` 知识库总览
-- `articles.html` 文章索引和筛选入口
-- `article.html` 文章详情模板
-- `projects.html` 项目实践
-- `about.html` 关于作者
+需要 Node.js 24.8 或更新版本。
 
-## 本地预览
-
-可以直接双击 `index.html`，也可以运行：
-
-```powershell
-python -m http.server 8765
+```sh
+npm install
+npm run dev
 ```
 
-然后打开 `http://localhost:8765/`。
+打开 `http://127.0.0.1:8766`。统计预览在 `/stats`，只监听本机，并使用独立的 `.data/preview.sqlite`。
 
-## 四季主题
+## 写文章
 
-默认按浏览器本地月份切换：3-5 月春季，6-8 月夏季，9-11 月秋季，12-2 月冬季。点击页面右上角圆形按钮可以手动轮换主题，手动选择会保存在浏览器本地。
+在 `content/` 新建 `.md` 文件，文件名使用小写英文和连字符。元数据示例：
 
-## 访问统计
+```yaml
+---
+title: "标题"
+summary: "简短摘要"
+category: python
+date: 2026-12-17
+level: 入门
+type: 教程
+tags: [Python, 入门]
+---
 
-第一版预留了自托管 Umami 接入，不使用评论系统和数据库。
-
-1. 在你的云服务器部署 Umami。
-2. 在 Umami 中创建网站并复制 Website ID。
-3. 编辑 `config.js`，填写 Umami 地址和 Website ID。
-4. 重新部署博客静态文件。
-
-示例：
-
-```js
-window.BLOG_CONFIG = {
-  umamiScriptUrl: "https://analytics.example.com/script.js",
-  umamiWebsiteId: "替换为你的 Website ID"
-};
+正文使用 Markdown 编写。
 ```
 
-没有填写配置时，博客不会加载任何统计脚本。
+可用分类为 `computer-basics`、`c`、`java`、`python`、`algorithms`、`stack`、`projects`。阶段为入门、基础、进阶、实战。文章类型为概念、教程、实验、排错、速查、复盘。设置 `draft: true` 的文章不会进入公开构建。提交文章后运行 `npm run build` 或 `npm test`。
 
-## 后续整理
+## 统计和部署
 
-第一版保持无后端。文章内容可以先在此静态模板基础上增加页面，稳定后再迁移到 Astro + Markdown 内容集合。
+服务以 SQLite 按北京时间累计成功返回的公开 HTML 浏览量，排除常见爬虫、预取、404 和统计页。不设置访客追踪 Cookie，不保存搜索词。统计后台为 `/stats`，使用 HTTP Basic 登录，用户名固定为 `admin`。
+
+复制 `.env.example` 为 `.env`，设置真实站点根地址和随机密码（至少 24 个字符）：
+
+```env
+SITE_URL=https://your-domain.example
+STATS_PASSWORD=请替换为随机长密码
+PORT=8766
+```
+
+先运行 `npm ci`、`npm test` 和 `npm run build`，再通过 systemd 运行 `npm start`。服务默认只绑定 `127.0.0.1:8766`，由 Nginx 代理到本机，并在 Nginx 配置现有 TLS 证书。示例反代需保留 Host 和转发协议头。统计密码应仅写入服务器 `.env`，权限设为仅服务账户可读。请勿将 `.env`、`.data` 或数据库文件提交到 Git。
+
+为网站配置单独的访问日志策略。应用层统计不保留 IP，反代服务器仍可能按自身配置记录请求信息。
+
+每日或定期运行 `npm run backup` 生成并校验 SQLite 在线备份。备份存放于 `.data/backups/`，应另行复制到安全的异地存储，并按需要清理旧副本。恢复前停止服务，保留当前数据库副本，再将验证过的备份恢复为 `.data/stats.sqlite`。
+
+## 目录结构
+
+- `content/` Markdown 文章
+- `scripts/` 静态页面生成、内容解析和数据库备份
+- `server/` 页面服务、SQLite 统计与后台
+- `assets/` 图标、插画和阅读交互
+- `dist/` 构建产物，不纳入 Git
+- `.data/` 本地统计数据库和备份，不纳入 Git
+
+季节偏好可自动按月份切换，也可手动选择春夏秋冬。`关于`页面里有一处致敬《蔚蓝档案》日奈的小彩蛋。
