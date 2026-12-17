@@ -60,6 +60,15 @@ test('分类按最近更新展示，不生成学习路线，并提供日奈彩�
   assert.ok((await read('about.html')).includes('hina-trigger'));
   assert.ok((await read('category-python.html')).includes('Python文章'));
 });
+test('所有内页有日奈印记，分类与文章页使用独立视觉层级',async()=>{
+  const paths=(await readdir(root,{recursive:true})).filter(p=>p.endsWith('.html'));
+  for(const path of paths) assert.match(await read(path),/class="hina-watch"/,path);
+  assert.match(await read('knowledge.html'),/class="archive-hero"/);
+  assert.match(await read('knowledge.html'),/class="featured-post"/);
+  assert.match(await read(posts[0].url),/class="article-seal"/);
+  assert.match(await read('assets/hina-sigil.svg'),/<svg/);
+  assert.match(await read('styles.css'),/prefers-reduced-motion/);
+});
 test('草稿不进入内容列表，错误元数据构建失败',async t=>{
   await mkdir(new URL('../work/',root),{recursive:true});
   const dir = pathToFileURL((await mkdtemp(new URL('../work/notes-',root)))+'/');
