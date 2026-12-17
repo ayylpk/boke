@@ -69,14 +69,23 @@ function library(key) {
   const title = key ? categories[key] : '按分类阅读';
   const desc = key ? `${list.length} 篇文章，最近更新于 ${list[0]?.date || '稍后'}。` : '计算机基础、编程语言与技术实践，按分类慢慢逛。';
   const feature = list[0];
+  const glyphs = {'computer-basics':'⌘',c:'C',java:'J',python:'Py',algorithms:'⌁',stack:'{ }',projects:'✳'};
+  const tiles = tracks.map(category=>{
+    const sample=track(category)[0];
+    return `<a class="category-tile" data-category="${category}" href="category-${category}.html"><span class="tile-top"><i>${glyphs[category]}</i><small>${String(track(category).length).padStart(2,'0')} 篇</small></span><strong>${e(categories[category])}</strong><span>${e(sample?.summary||'正在整理中')}</span><b>浏览这个分类　↗</b></a>`;
+  }).join('');
+  if (!key) return page('knowledge.html',title,desc,
+    `<section class="archive-hero"><div class="hero-copy"><div class="hero-kicker"><img src="assets/hina-sigil.svg" alt=""><span>GEHENNA FIELD NOTES</span><i></i><span>${tracks.length} CATEGORIES</span></div><h1>按分类阅读</h1><p>${e(desc)}</p><a class="hero-link" href="articles.html#search">找一篇想读的文章 <span>↗</span></a></div><div class="hero-art" aria-hidden="true"><div class="halo-orbit"><span>H</span><i>✦</i><b>✧</b></div><small>HINA'S<br>QUIET HOUR</small></div></section>
+    <section class="category-grid" aria-label="选择文章分类">${tiles}</section>
+    <section class="recent-shelf"><div class="section-top"><div><span class="section-eyebrow">刚整理好的笔记</span><h2>最近更新</h2></div><a href="articles.html">搜索全部文章 →</a></div>${rows(posts.slice(0,7))}</section>`);
   return page(key?'category-'+key+'.html':'knowledge.html',title,desc,
-    `<section class="archive-hero"><div class="hero-copy"><div class="hero-kicker"><img src="assets/hina-sigil.svg" alt=""><span>GEHENNA FIELD NOTES</span><i></i><span>${key?`${list.length} ENTRIES`:`${tracks.length} CATEGORIES`}</span></div><h1>${e(title)}</h1><p>${e(desc)}</p><a class="hero-link" href="articles.html#search">找一篇想读的文章 <span>↗</span></a></div><div class="hero-art" aria-hidden="true"><div class="halo-orbit"><span>H</span><i>✦</i><b>✧</b></div><small>HINA'S<br>QUIET HOUR</small></div></section>`+
+    `<section class="archive-hero" data-category="${key}"><div class="hero-copy"><div class="hero-kicker"><img src="assets/hina-sigil.svg" alt=""><span>GEHENNA FIELD NOTES</span><i></i><span>${list.length} ENTRIES</span></div><h1>${e(title)}</h1><p>${e(desc)}</p><a class="hero-link" href="articles.html#search">搜索这个分类 <span>↗</span></a></div><div class="hero-art" aria-hidden="true"><div class="halo-orbit"><span>${glyphs[key]||'H'}</span><i>✦</i><b>✧</b></div><small>HINA'S<br>QUIET HOUR</small></div></section>`+
     `<div class="library"><aside class="sidebar"><h2>文章分类</h2><nav aria-label="文章分类">
-      ${['',...tracks].map(k=>`<a href="${k?'category-'+k+'.html':'knowledge.html'}" ${key===k?'aria-current="page"':''}>${categories[k]||'全部文章'} <span>${k?track(k).length:posts.length}</span></a>`).join('')}
+      ${tracks.map(k=>`<a data-category="${k}" href="category-${k}.html" ${key===k?'aria-current="page"':''}><i>${glyphs[k]}</i><span>${categories[k]}</span><b>${track(k).length}</b></a>`).join('')}
     </nav></aside>
-    <section class="article-shelf"><div class="section-top"><h2>${key?`${categories[key]}文章`:'最近更新'}</h2><a href="articles.html${key?'?category='+key:''}">${key?'筛选本栏':'搜索文章'} →</a></div>
+    <section class="article-shelf"><div class="section-top"><div><span class="section-eyebrow">${e(categories[key])} · ${list.length} 篇</span><h2>${e(categories[key])}文章</h2></div><a href="articles.html?category=${key}">筛选本栏 →</a></div>
       ${feature?`<a class="featured-post" data-category="${feature.category}" href="${feature.url}"><span class="featured-art" aria-hidden="true"><img src="assets/hina-sigil.svg" alt=""><i>✦</i></span><span class="featured-copy"><small>本栏新近更新 · ${feature.date}</small><strong>${e(feature.title)}</strong><span>${e(feature.summary)}</span><b>开始阅读　↗</b></span></a>`:''}
-      ${rows(key?list.slice(1):list.slice(1))}</section></div>`);
+      ${rows(list.slice(1))}</section></div>`);
 }
 function post(p) {
   const series = track(p.category), i = series.indexOf(p);
@@ -86,7 +95,7 @@ function post(p) {
   return page(p.url,p.title,p.summary,`<article class="article-page" data-category="${p.category}">
     <div class="crumb"><a href="../knowledge.html">文章分类</a> / <a href="../category-${p.category}.html">${categories[p.category]}</a><span class="crumb-sigil"><img src="../assets/hina-sigil.svg" alt="">GEHENNA FIELD LOG</span></div>
     <div class="article-heading"><div><span class="article-kicker">${categories[p.category]}　/　${p.type}</span><h1>${e(p.title)}</h1><p class="lede">${e(p.summary)}</p></div><div class="article-seal" aria-hidden="true"><img src="../assets/hina-sigil.svg" alt=""><span>静心<br>读一页</span></div></div>
-    <div class="meta"><span>${p.level} · ${p.type}</span><time>${p.date}</time><span>约 ${p.minutes} 分钟</span>${tags}</div>
+    <div class="meta"><span class="article-category-chip" data-category="${p.category}">${e(categories[p.category])}</span><span>${p.level} · ${p.type}</span><time>${p.date}</time><span>约 ${p.minutes} 分钟</span>${tags}</div>
     <div class="prose">${p.body}</div>
     <nav class="pager" aria-label="继续阅读">${link(series[i-1],'← 上一篇')}${series[i+1]?link(series[i+1],'下一篇 →'):'<a href="../articles.html">全部文章 →</a>'}</nav>
   </article>${p.toc.length?`<details class="toc" open><summary>本文目录</summary>${p.toc.map(t=>`<a href="#${t.id}">${e(t.label)}</a>`).join('')}</details>`:''}`,'reader');

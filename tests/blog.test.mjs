@@ -56,6 +56,9 @@ test('分类按最近更新展示，不生成学习路线，并提供日奈彩�
   assert.match(catalog,/文章分类/);
   assert.doesNotMatch(catalog,/学习路线|学习顺序|按学习顺序/);
   assert.ok(catalog.includes('category-python.html'));
+  assert.equal((catalog.match(/class="category-tile"/g)||[]).length,7);
+  assert.doesNotMatch(catalog,/class="featured-post"/);
+  assert.ok((await read('category-python.html')).includes('class="featured-post"'));
   assert.ok((await read('about.html')).includes('辛苦了，老师。'));
   assert.ok((await read('about.html')).includes('hina-trigger'));
   assert.ok((await read('category-python.html')).includes('Python文章'));
@@ -64,7 +67,7 @@ test('所有内页有日奈印记，分类与文章页使用独立视觉层级',
   const paths=(await readdir(root,{recursive:true})).filter(p=>p.endsWith('.html')&&p!=='index.html');
   for(const path of paths) assert.match(await read(path),/class="hina-watch"/,path);
   assert.match(await read('knowledge.html'),/class="archive-hero"/);
-  assert.match(await read('knowledge.html'),/class="featured-post"/);
+  assert.match(await read('knowledge.html'),/class="category-grid"/);
   assert.match(await read(posts[0].url),/class="article-seal"/);
   assert.match(await read('assets/hina-sigil.svg'),/<svg/);
   assert.match(await read('styles.css'),/prefers-reduced-motion/);
