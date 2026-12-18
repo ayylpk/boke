@@ -11,8 +11,7 @@ if (site.username || site.password || site.href !== site.origin+'/' || !/^https?
 }
 const url = path => new URL(path,site).href;
 const posts = await loadPosts(new URL('content/',root));
-if (!posts.length) throw Error('至少需要一篇已发布文章');
-const tracks = Object.keys(categories).filter(key=>posts.some(p=>p.category===key));
+const tracks = Object.keys(categories);
 const track = key => posts.filter(p=>p.category===key);
 const pages = new Set(['index.html']);
 const project = 'https://github.com/ayylpk/boke';
@@ -104,7 +103,7 @@ function library(key) {
         <div class="section-top"><h2>${icon('recent')}最近更新</h2>
           <a href="articles.html${key?'?category='+key:''}#search">${icon('search')}${key?'搜本分类':'搜索文章'}</a>
         </div>
-        ${rows(list)}
+        ${list.length ? rows(list) : '<p class="empty">暂无文章</p>'}
       </section>
     </div>`,'catalog');
 }
@@ -140,7 +139,7 @@ await page('articles.html','全部文章','搜索标题、标签和正文。',
     <input id="search" name="q" aria-label="搜索文章" type="search" placeholder="搜索文章或代码">
     ${[['category','领域',Object.fromEntries(tracks.map(k=>[k,categories[k]]))],['level','阶段',asMap(levels.filter(l=>posts.some(p=>p.level===l)))],['type','类型',asMap(kinds.filter(l=>posts.some(p=>p.type===l)))],['tag','标签',asMap(tags)]].map(([k,label,opts])=>`<select name="${k}" aria-label="${label}"><option value="">全部${label}</option>${choices(opts)}</select>`).join('')}
   </form><div class="count"><span id="matches" role="status">共 ${posts.length} 篇</span><button class="reset">清除筛选</button></div>
-  <p class="empty" hidden>没找到匹配的文章。试试缩短关键词，或清除筛选。</p>
+  ${posts.length ? '<p class="empty" hidden>没找到匹配的文章。试试缩短关键词，或清除筛选。</p>' : '<p class="empty">暂无文章</p>'}
   <section class="results" aria-label="搜索结果">${rows(posts)}</section>`,'content',`<script type="application/json" id="index">${escapeJSON(index)}</script>`);
 await page('about.html','关于','栈边札记的文章分类、订阅与隐私说明。',`<article class="prose">
   <h1>关于栈边札记</h1><p>个人技术博客，涵盖计算机基础、C、Java、Python、数据结构与算法、技术栈和项目实践。</p>

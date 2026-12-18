@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import { openStats } from '../server/stats.mjs';
 import { createApp } from '../server/app.mjs';
-import { loadPosts } from '../scripts/content.mjs';
+import { categories, loadPosts } from '../scripts/content.mjs';
 
 const root = new URL('../dist/',import.meta.url);
 const read = name=>readFile(new URL(name,root),'utf8');
@@ -40,6 +40,12 @@ test('文章、检索索引、RSS 与站点地图同步生成',async()=>{
   const index = await read('articles.html'), rss = await read('rss.xml'), xml = await read('sitemap.xml');
   const data = JSON.parse(index.match(/id="index">(.+?)<\/script>/)[1]);
   assert.equal(data.length,posts.length);
+  assert.deepEqual((await readdir(new URL('posts/',root))).filter(f=>f.endsWith('.html')).sort(),
+    posts.map(p=>p.slug+'.html').sort());
+  if (!posts.length) {
+    assert.match(index,/暂无文章/);
+    assert.doesNotMatch(xml,/\/posts\//);
+  }
   assert.equal((rss.match(/<item>/g)||[]).length,posts.length);
   assert.doesNotMatch(xml,/\/stats|\/404\.html/);
   for (const p of posts) {
@@ -57,13 +63,14 @@ test('分类按最近更新展示，不生成学习路线，并提供日奈彩�
   assert.doesNotMatch(catalog,/学习路线|学习顺序|按学习顺序/);
   assert.ok(catalog.includes('category-python.html'));
   assert.doesNotMatch(catalog,/category-tile|category-grid/);
-  for (const key of ['',...new Set(posts.map(p=>p.category))]) {
+  for (const key of ['',...Object.keys(categories)]) {
     const page=key ? await read('category-'+key+'.html') : catalog;
     const nav=page.match(/<nav aria-label="文章分类">([\s\S]*?)<\/nav>/)[1];
     assert.equal((nav.match(/aria-current="page"/g)||[]).length,1);
     assert.ok(nav.includes('href="'+(key?'category-'+key+'.html':'knowledge.html')+'" aria-current="page"'));
-    assert.deepEqual([...page.matchAll(/data-post="([^"]+)"/g)].map(m=>m[1]),
-      posts.filter(p=>!key||p.category===key).map(p=>p.slug));
+    const expected = posts.filter(p=>!key||p.category===key).map(p=>p.slug);
+    assert.deepEqual([...page.matchAll(/data-post="([^"]+)"/g)].map(m=>m[1]),expected);
+    assert.equal(page.includes('暂无文章'),expected.length===0);
     assert.ok(page.includes('articles.html'+(key?'?category='+key:'')+'#search'));
   }
   assert.ok((await read('about.html')).includes('辛苦了，老师。'));
@@ -90,8 +97,13 @@ test('草稿不进入内容列表，错误元数据构建失败',async t=>{
   const dir = pathToFileURL((await mkdtemp(new URL('../work/notes-',root)))+'/');
   const article = new URL('draft.md',dir);
   t.after(async()=>{await unlink(article);await rmdir(dir);});
-  await writeFile(article,'---\ndraft: true\n---\nprivate');
+  const template = await readFile(new URL('../templates/post.md',root),'utf8');
+  await writeFile(article,template);
   assert.equal((await loadPosts(dir)).length,0);
+  await writeFile(article,template.replace('draft: true','draft: false'));
+  const [published] = await loadPosts(dir);
+  assert.equal(published.url,'posts/draft.html');
+  assert.equal(published.toc.length,1);
   await writeFile(article,'---\nlevel: 未知\n---\ninvalid');
   await assert.rejects(loadPosts(dir),/请检查/);
 });
@@ -146,7 +158,8 @@ test('只计算公开页面浏览，忽略静态资源、后台、404、预取�
   for (const path of ['/.env','/.data/preview.sqlite','/README.md','/404.html','/content/stack.md']) {
     assert.equal((await get(path)).status,404);
   }
-  for (const path of ['/','/index.html','/articles.html?q=private-keyword','/'+posts[0].url,'/styles.css','/stats','/rss.xml']) {
+  const article = posts[0] ? '/'+posts[0].url : '/knowledge.html';
+  for (const path of ['/','/index.html','/articles.html?q=private-keyword',article,'/styles.css','/stats','/rss.xml']) {
     assert.equal((await get(path)).status,200,path);
   }
   await get('/',{method:'HEAD'});
@@ -154,7 +167,7 @@ test('只计算公开页面浏览，忽略静态资源、后台、404、预取�
   await get('/',{headers:{'user-agent':'ExampleBot'}});
   const rendered = await (await get('/stats?days=30')).text();
   assert.match(rendered,/今日浏览<strong>4</);
-  assert.match(rendered,/其中，文章浏览<strong>1</);
+  assert.ok(rendered.includes('其中，文章浏览<strong>'+(posts.length ? 1 : 0)+'</strong>'));
   assert.match(rendered,/封面<\/span><b>2</);
   assert.doesNotMatch(rendered,/private-keyword/);
 });
