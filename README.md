@@ -60,31 +60,58 @@ git commit -m "发布 Python 列表"
 git push origin main
 ```
 
-4. 推送只会更新 GitHub。已完成首次部署的服务器需要在项目目录更新代码、构建并重启 Node 服务。以下示例假设 systemd 服务名为 `boke`，请替换为实际名称。
-
-```sh
-git pull --ff-only origin main && npm ci && npm test && sudo systemctl restart boke
-```
+4. 推送只会更新 GitHub。按下方 Docker 部署步骤构建并更新服务器镜像。
 
 5. 打开自己域名下的 `/posts/python-list.html` 核对文章。下架时删除对应的 Markdown 文件或改为草稿，重复上述测试与发布步骤。构建会清理旧文章页面，重启后服务会重新加载文件列表。
+
+## Docker 本地预览
+
+在项目根目录使用 PowerShell。首次启动时生成本机专用配置，已有配置会保留。
+
+```powershell
+if (!(Test-Path .env.docker.local)) {
+  node -e "require('fs').writeFileSync('.env.docker.local','SITE_URL=http://127.0.0.1:18080\nBLOG_PORT=18766\nSTATS_PASSWORD='+require('crypto').randomBytes(32).toString('hex')+'\n',{flag:'wx'})"
+}
+docker compose --env-file .env.docker.local -p boke-local -f compose.yaml -f compose.local.yaml up -d --build --wait
+```
+
+访问 [本地 Nginx](http://127.0.0.1:18080/) 和 [容器统计](http://127.0.0.1:18080/stats)。登录名为 `admin`，密码见 `.env.docker.local`。修改文章后重新执行上述 Compose 命令。
 
 ## 统计和部署
 
 正式站点打开 `https://你的域名/stats`，用户名为 `admin`，密码为服务器 `.env` 中的 `STATS_PASSWORD`。可选近 7、30 或 90 天，查看今日浏览、每日趋势和热门文章。统计按北京时间累计页面浏览次数，刷新会再次计数。常见爬虫、预取、404 和统计页不计入浏览量。删除文章会保留历史统计。
 
-复制 `.env.example` 为 `.env`，设置真实站点根地址和随机密码（至少 24 个字符）：
+服务器在 `/opt/boke` 存放 `compose.yaml` 和权限为 600 的 `.env`。首次安装时设置真实站点根地址、镜像名和至少 24 个字符的随机密码。更新时保留原配置。
 
 ```env
 SITE_URL=https://your-domain.example
 STATS_PASSWORD=请替换为随机长密码
-PORT=8766
+BLOG_PORT=8766
+BLOG_IMAGE=boke:release-1
 ```
 
-首次部署时先运行 `npm ci` 和 `npm test`，测试包含构建。再通过 systemd 运行 `npm start`。服务默认只绑定 `127.0.0.1:8766`，由 Nginx 代理到本机，并在 Nginx 配置现有 TLS 证书。公开页面请求和 `/stats` 都需要转发到 Node 服务，直接托管 `dist/` 无法记录浏览量。统计密码应仅写入服务器 `.env`，权限设为仅服务账户可读。请勿将 `.env`、`.data` 或数据库文件提交到 Git。
+更新时在本地 PowerShell 7.4 及以上版本执行，替换为真实域名、SSH 别名和新的镜像版本。构建包含测试。每步成功后再继续。
+
+```powershell
+docker build --build-arg SITE_URL=https://your-domain.example -t boke:release-1 .
+docker save boke:release-1 | ssh blog-server 'docker load'
+scp compose.yaml blog-server:/opt/boke/compose.yaml
+```
+
+服务器上把 `/opt/boke/.env` 中的 `BLOG_IMAGE` 更新为刚传入的镜像名，然后执行以下命令。回滚时改回旧镜像名并重复执行。
+
+```sh
+cd /opt/boke
+docker compose up -d --no-build --pull never --wait
+docker compose ps
+curl -fsSI http://127.0.0.1:8766/
+```
+
+服务只在宿主机的 `127.0.0.1:8766` 开放。公网访问需要在宿主机 Nginx 为域名配置有效的 TLS 证书，公开页面请求和 `/stats` 均转发到此地址。请勿将环境文件或数据库提交到 Git。
 
 为网站配置单独的访问日志策略。应用层统计不保留 IP，反代服务器仍可能按自身配置记录请求信息。
 
-每日或定期运行 `npm run backup` 生成并校验 SQLite 在线备份。备份存放于 `.data/backups/`，应另行复制到安全的异地存储，并按需要清理旧副本。恢复前停止服务，保留当前数据库副本，再将验证过的备份恢复为 `.data/stats.sqlite`。
+在服务器的 `/opt/boke` 运行 `docker compose exec -T blog node scripts/backup.mjs` 生成并校验 SQLite 在线备份。数据库和备份均位于 Docker 卷 `boke_stats`。用 `docker compose cp blog:/app/.data/backups ./backups` 导出备份，另行保存在安全的异地存储。避免使用会删除数据卷的 `docker compose down -v`。
 
 ## 目录结构
 

@@ -1,0 +1,16 @@
+**
+!package.json
+!package-lock.json
+!assets/
+!content/
+!scripts/
+!server/
+!templates/
+!tests/
+!index.html
+!styles.css
+!theme.js
+**/.env*
+**/*.sqlite*
+**/*.pem
+**/*.key

@@ -1,0 +1,26 @@
+services:
+  blog:
+    image: ${BLOG_IMAGE:-boke:local}
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:?Set SITE_URL}
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      STATS_PASSWORD: ${STATS_PASSWORD:?Set STATS_PASSWORD}
+    ports:
+      - "127.0.0.1:${BLOG_PORT:-8766}:8766"
+    volumes:
+      - stats:/app/.data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  stats:
