@@ -1,0 +1,5 @@
+FROM boke:site-runtime
+USER root
+RUN rm -rf /app/dist
+COPY . /app/dist/
+USER node

@@ -1,0 +1,99 @@
+name: Blog CI/CD
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      ship: ${{ steps.changes.outputs.ship }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Test the production build
+        run: docker build --build-arg SITE_URL=https://www.sorasakihina.cn -t boke:ci .
+      - id: changes
+        name: Select site changes
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || { [[ "$GITHUB_EVENT_NAME" == push ]] && ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- content assets scripts package.json package-lock.json index.html styles.css theme.js Dockerfile .dockerignore; }; then
+            echo 'ship=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Collect tested files
+        if: steps.changes.outputs.ship == 'true' && github.ref == 'refs/heads/main'
+        run: |
+          container=$(docker create boke:ci)
+          docker cp "$container:/app/dist" dist
+          sudo chown -R "$(id -u):$(id -g)" dist
+          docker rm "$container"
+          echo "$GITHUB_SHA" > dist/revision.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.changes.outputs.ship == 'true' && github.ref == 'refs/heads/main'
+        with:
+          name: site
+          path: dist/
+          retention-days: 2
+          if-no-files-found: error
+
+  publish:
+    concurrency: blog-production
+    needs: test
+    if: needs.test.outputs.ship == 'true' && github.ref == 'refs/heads/main' && github.repository == 'ayylpk/boke' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: site
+          path: site
+      - name: Publish built pages
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f index.html
+          test -f knowledge.html
+          test "$(cat revision.txt)" = "$GITHUB_SHA"
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "Superseded by $current" >&2
+            exit 1
+          fi
+          git init -b published
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config credential.helper ''
+          git config --add credential.helper '!gh auth git-credential'
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code origin refs/heads/published; then
+            git fetch --depth=1 origin refs/heads/published
+            git update-ref HEAD FETCH_HEAD
+            git read-tree HEAD
+          fi
+          git add -f -A
+          git commit --allow-empty -m "Publish $GITHUB_SHA"
+          git push origin HEAD:refs/heads/published
+      - name: Verify the public deployment
+        run: |
+          for attempt in {1..45}; do
+            if [[ "$(curl -fsS --max-time 5 "https://www.sorasakihina.cn/revision.txt?run=$GITHUB_RUN_ID-$attempt")" == "$GITHUB_SHA" ]]; then
+              curl -fsSI --max-time 10 https://www.sorasakihina.cn/knowledge.html
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'The public site did not report the tested revision in time.' >&2
+          exit 1

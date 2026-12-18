@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for tested Stackside blog pages
+
+[Timer]
+OnBootSec=90s
+OnUnitInactiveSec=90s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

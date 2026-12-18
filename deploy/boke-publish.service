@@ -1,0 +1,13 @@
+[Unit]
+Description=Apply the tested Stackside blog pages
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/opt/boke
+ExecStart=/opt/boke/publish.sh
+TimeoutStartSec=300
+UMask=0077
+NoNewPrivileges=true
