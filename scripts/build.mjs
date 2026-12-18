@@ -93,12 +93,15 @@ function post(p) {
     `<a href="../category-${p.category}.html">${categories[p.category]}分类</a>`;
   const tags = p.tags.map(t=>`<a href="../articles.html?tag=${encodeURIComponent(t)}">#${e(t)}</a>`).join('');
   return page(p.url,p.title,p.summary,`<article class="article-page" data-category="${p.category}">
-    <div class="crumb"><a href="../knowledge.html">文章分类</a> / <a href="../category-${p.category}.html">${categories[p.category]}</a><span class="crumb-sigil"><img src="../assets/hina-sigil.svg" alt="">GEHENNA FIELD LOG</span></div>
-    <div class="article-heading"><div><span class="article-kicker">${categories[p.category]}　/　${p.type}</span><h1>${e(p.title)}</h1><p class="lede">${e(p.summary)}</p></div><div class="article-seal" aria-hidden="true"><img src="../assets/hina-sigil.svg" alt=""><span>静心<br>读一页</span></div></div>
-    <div class="meta"><span class="article-category-chip" data-category="${p.category}">${e(categories[p.category])}</span><span>${p.level} · ${p.type}</span><time>${p.date}</time><span>约 ${p.minutes} 分钟</span>${tags}</div>
+    <div class="crumb"><a href="../knowledge.html">知识库</a> / <a href="../category-${p.category}.html">${categories[p.category]}</a>
+      <a class="article-seal" href="../about.html#hina" aria-label="日奈的便笺"><img src="../assets/hina-sigil.svg" alt=""></a>
+    </div>
+    <h1>${e(p.title)}</h1>
+    <p class="lede">${e(p.summary)}</p>
+    <div class="meta"><span class="article-category-chip">${p.type}</span><span>${p.level}</span><time>${p.date}</time><span>约 ${p.minutes} 分钟</span>${tags}</div>
     <div class="prose">${p.body}</div>
     <nav class="pager" aria-label="继续阅读">${link(series[i-1],'← 上一篇')}${series[i+1]?link(series[i+1],'下一篇 →'):'<a href="../articles.html">全部文章 →</a>'}</nav>
-  </article>${p.toc.length?`<details class="toc" open><summary>本文目录</summary>${p.toc.map(t=>`<a href="#${t.id}">${e(t.label)}</a>`).join('')}</details>`:''}`,'reader');
+  </article>${p.toc.length?`<details class="toc" open><summary><span>本文目录</span></summary>${p.toc.map(t=>`<a href="#${t.id}">${e(t.label)}</a>`).join('')}</details>`:''}`,'reader');
 }
 await mkdir(new URL('posts/',out),{recursive:true});
 for (const dir of ['assets','styles.css','theme.js']) await cp(new URL(dir,root),new URL(dir,out),{recursive:true});
@@ -123,7 +126,7 @@ await page('about.html','关于','栈边札记的内容与阅读方式。',`<art
   <h2>怎么读</h2><p>可以从<a href="knowledge.html">文章分类</a>里挑感兴趣的主题，也可以在<a href="articles.html">文章索引</a>里按标题、标签和正文搜索。代码里的函数名也能搜到。</p>
   <h2>更新与隐私</h2><p>文章以 Markdown 保存，修改记录可以在 <a href="${project}">GitHub</a> 查看。也可以通过 <a href="rss.xml">RSS</a> 订阅更新。</p>
   <p>季节和深浅色偏好保存在你的浏览器里。本站的统计服务按天累计页面请求次数，只保存日期、页面路径和次数。它不设置跟踪 Cookie，也不保存搜索词。服务器的常规访问日志由部署环境单独管理。</p>
-  <div class="hina-note"><span>风纪委员会 · 小小彩蛋</span><button type="button" class="hina-trigger" aria-haspopup="dialog" aria-controls="hina-dialog">敲一下这里</button></div>
+  <div class="hina-note" id="hina"><span>风纪委员会 · 小小彩蛋</span><button type="button" class="hina-trigger" aria-haspopup="dialog" aria-controls="hina-dialog">敲一下这里</button></div>
   <dialog id="hina-dialog" class="hina-dialog"><form method="dialog"><button class="hina-close" aria-label="关闭">×</button></form><div class="hina-halo" aria-hidden="true">✦</div><p class="hina-kicker">GEHENNA · DISCIPLINARY COMMITTEE</p><h2>辛苦了，老师。</h2><p>忙里也要记得喝口茶。剩下的代码，明天再一起慢慢看吧。</p><small>—— 日奈</small></dialog></article>`,'narrow');
 await page('404.html','页面不存在','页面不存在',intro('找不到这一页','这篇文章可能改了名字。')+'<a href="/knowledge.html">返回知识库 →</a>','narrow');
 await file('robots.txt','User-agent: *\nAllow: /\nDisallow: /stats\nSitemap: '+url('sitemap.xml'));

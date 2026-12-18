@@ -54,12 +54,19 @@
   if (toc) {
     const links = [...toc.querySelectorAll('a')];
     const headings = links.map(link=>document.getElementById(link.hash.slice(1)));
-    if (matchMedia('(max-width:760px)').matches) toc.open = false;
+    const compact = matchMedia('(max-width:900px)');
+    const fit = () => { toc.open = !compact.matches; };
+    fit();
+    compact.addEventListener('change',fit);
+    toc.addEventListener('click',event=>{
+      if (compact.matches && event.target.closest('a')) toc.open = false;
+    });
     function update() {
       const index = Math.max(0,headings.findLastIndex(h=>h.getBoundingClientRect().top<100));
       links.forEach((a,i)=>i===index?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
     }
     update();
+    toc.addEventListener("toggle",update);
     window.addEventListener('scroll',update,{passive:true});
   }
   const hina = document.querySelector('#hina-dialog');
