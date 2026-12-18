@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="图 1-4 计算机科学的领域划分">
+  <title>图 1-4 计算机科学的领域划分</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+    </style>
+  </defs>
+
+  <rect width="960" height="440" rx="16" fill="#fdf9fb"/>
+
+  <!-- 系统领域 -->
+  <rect x="56" y="52" width="408" height="306" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="84" y="94" class="serif" font-size="24" font-weight="700" fill="#4f3d59">系统领域</text>
+  <text x="84" y="120" class="sans" font-size="13" fill="#6d6374">研究计算机软硬件如何构成与运行</text>
+  <line x1="84" y1="140" x2="436" y2="140" stroke="#eee5f0" stroke-width="1"/>
+
+  <rect x="84" y="158" width="168" height="42" rx="8" fill="#faf6fb" stroke="#ddd2e1" stroke-width="1.2"/>
+  <text x="168" y="184" text-anchor="middle" class="sans" font-size="14.5" fill="#3d3545">计算机体系结构</text>
+  <rect x="268" y="158" width="168" height="42" rx="8" fill="#faf6fb" stroke="#ddd2e1" stroke-width="1.2"/>
+  <text x="352" y="184" text-anchor="middle" class="sans" font-size="14.5" fill="#3d3545">计算机网络</text>
+
+  <rect x="84" y="212" width="168" height="42" rx="8" fill="#faf6fb" stroke="#ddd2e1" stroke-width="1.2"/>
+  <text x="168" y="238" text-anchor="middle" class="sans" font-size="14.5" fill="#3d3545">信息安全</text>
+  <rect x="268" y="212" width="168" height="42" rx="8" fill="#faf6fb" stroke="#ddd2e1" stroke-width="1.2"/>
+  <text x="352" y="238" text-anchor="middle" class="sans" font-size="14.5" fill="#3d3545">操作系统</text>
+
+  <rect x="84" y="266" width="168" height="42" rx="8" fill="#faf6fb" stroke="#ddd2e1" stroke-width="1.2"/>
+  <text x="168" y="292" text-anchor="middle" class="sans" font-size="14.5" fill="#3d3545">算法</text>
+  <rect x="268" y="266" width="168" height="42" rx="8" fill="#faf6fb" stroke="#ddd2e1" stroke-width="1.2"/>
+  <text x="352" y="292" text-anchor="middle" class="sans" font-size="14.5" fill="#3d3545">程序设计语言</text>
+
+  <text x="84" y="338" class="sans" font-size="12.5" fill="#8b8092">关注计算机自身：系统、语言与算法</text>
+
+  <!-- 应用领域 -->
+  <rect x="496" y="52" width="408" height="306" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="524" y="94" class="serif" font-size="24" font-weight="700" fill="#4f3d59">应用领域</text>
+  <text x="524" y="120" class="sans" font-size="13" fill="#6d6374">研究如何用计算机解决实际问题</text>
+  <line x1="524" y1="140" x2="876" y2="140" stroke="#eee5f0" stroke-width="1"/>
+
+  <rect x="524" y="158" width="168" height="42" rx="8" fill="#faf6fb" stroke="#ddd2e1" stroke-width="1.2"/>
+  <text x="608" y="184" text-anchor="middle" class="sans" font-size="14.5" fill="#3d3545">数据库</text>
+  <rect x="708" y="158" width="168" height="42" rx="8" fill="#faf6fb" stroke="#ddd2e1" stroke-width="1.2"/>
+  <text x="792" y="184" text-anchor="middle" class="sans" font-size="14.5" fill="#3d3545">人工智能</text>
+
+  <rect x="524" y="212" width="168" height="42" rx="8" fill="#faf6fb" stroke="#ddd2e1" stroke-width="1.2"/>
+  <text x="608" y="238" text-anchor="middle" class="sans" font-size="14.5" fill="#3d3545">计算机图形学</text>
+  <rect x="708" y="212" width="168" height="42" rx="8" fill="#faf6fb" stroke="#ddd2e1" stroke-width="1.2"/>
+  <text x="792" y="238" text-anchor="middle" class="sans" font-size="14.5" fill="#3d3545">人机交互</text>
+
+  <text x="524" y="338" class="sans" font-size="12.5" fill="#8b8092">关注计算机在各行各业中的使用</text>
+
+  <text x="480" y="418" text-anchor="middle" class="sans" font-size="14" fill="#6d6374">图 1-4　计算机科学的领域划分</text>
+</svg>
