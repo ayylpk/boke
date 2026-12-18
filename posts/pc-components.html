@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CPU、内存、硬盘与显卡分别在做什么？ · 栈边札记</title>
+  <meta name="description" content="CPU 执行指令，内存放正在运行的程序和数据，硬盘长期保存文件，显卡擅长并行计算；跟着一张照片的读取过程，看清四种硬件的分工与常见参数。">
+  <meta property="og:title" content="CPU、内存、硬盘与显卡分别在做什么？">
+  <meta property="og:description" content="CPU 执行指令，内存放正在运行的程序和数据，硬盘长期保存文件，显卡擅长并行计算；跟着一张照片的读取过程，看清四种硬件的分工与常见参数。">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://www.sorasakihina.cn/posts/pc-components.html">
+    <link rel="alternate" type="application/rss+xml" title="栈边札记" href="https://www.sorasakihina.cn/rss.xml">
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=3">
+  <script src="../assets/reader.js?v=3" defer></script>
+</head>
+<body>
+<header class="bar frame">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="../assets/mark.svg" alt="">栈边札记</a>
+  <nav aria-label="主导航"><a href="../knowledge.html" aria-current="page">知识库</a><a href="../articles.html" >搜索</a><a href="../about.html" >关于</a></nav>
+  <div class="tools"><button type="button" class="hina-watch" aria-label="日奈的便笺" title="日奈的便笺" aria-haspopup="dialog"><img src="../assets/hina-sigil.svg" alt=""></button><select class="season" aria-label="季节主题"><option value="auto">自动</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select><button class="icon mode" aria-label="切换深色模式"></button></div>
+</header>
+<main class="inner frame reader"><article class="article-page" data-category="computer-basics">
+    <div class="crumb"><a href="../knowledge.html">知识库</a> / <a href="../category-computer-basics.html">计算机基础</a>
+      <button class="article-seal" type="button" aria-haspopup="dialog" aria-label="日奈的便笺"><img src="../assets/hina.svg" alt=""></button>
+    </div>
+    <h1>CPU、内存、硬盘与显卡分别在做什么？</h1>
+    <p class="lede">CPU 执行指令，内存放正在运行的程序和数据，硬盘长期保存文件，显卡擅长并行计算；跟着一张照片的读取过程，看清四种硬件的分工与常见参数。</p>
+    <div class="meta"><span class="article-category-chip">概念</span><span>入门</span><time>2026-12-18</time><span>约 12 分钟</span><a href="../articles.html?tag=%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80">#计算机基础</a><a href="../articles.html?tag=CPU">#CPU</a><a href="../articles.html?tag=%E5%86%85%E5%AD%98">#内存</a><a href="../articles.html?tag=%E7%A1%AC%E7%9B%98">#硬盘</a><a href="../articles.html?tag=%E6%98%BE%E5%8D%A1">#显卡</a></div>
+    <div class="prose"><p>打开电脑，双击一张照片，拖动进度条看一段视频，或者复制一个几十 GB 的文件夹。任务管理器里，CPU、内存、磁盘和 GPU 的曲线会跟着起伏。这四样东西经常一起出现在配置单上，但它们各自在忙什么？</p>
+<p>把一台电脑想成一张办公桌：内存是桌面，硬盘是文件柜，CPU 是坐在桌前处理事务的人，显卡是专门负责图像和并行计算的一队帮手。桌面越大，同时摊开的文件越多；文件柜越大，长期存放的资料越多；帮手越多，重复而相似的计算越快。下面把这个比方换成真实的硬件。</p>
+<h2 id="part-1">四种硬件各自负责什么</h2>
+<p><a href="../assets/01-02/fig-1-hardware-overview.svg"><img src="../assets/01-02/fig-1-hardware-overview.svg" alt="图 1 四种硬件的分工与连接"></a></p>
+<h3>CPU：按指令一步步计算的通用处理器</h3>
+<p>CPU（中央处理器）执行程序里的指令：取数、加减、比较、判断、跳转，再把结果写回。它的强项是通用和低延迟，几乎任何逻辑都能拆成一条条指令交给它。</p>
+<p>CPU 里有运算器、控制器和寄存器，还有几层缓存。程序运行时，指令和数据从内存进入 CPU，运算结果再写回内存。CPU 的核心数、频率和缓存会影响它处理任务的速度；核心可以同时执行不同的指令流，但并不是核心越多所有任务就越快。</p>
+<h3>内存：正在运行的程序和数据的桌面</h3>
+<p>内存（RAM）存放当前正在运行的程序和正在处理的数据。CPU 能直接读写内存，所以它必须快。内存的容量决定能同时摊开多少东西：浏览器开几十个标签、编辑器打开大文件、游戏加载地图，都要占用内存。</p>
+<p>内存是易失的：断电或重启后，里面的内容消失。没保存的文档会丢，原因就在这里。硬盘上的文件要先读进内存，CPU 才能处理。内存的角色，是程序运行时的主工作区。</p>
+<h3>硬盘：长期保存文件的仓库</h3>
+<p>硬盘负责长期保存程序、文档、照片、视频和系统文件。断电后数据仍然保留，所以容量通常比内存大得多，而速度慢得多。常见的硬盘有机械硬盘（HDD）和固态硬盘（SSD），后者没有转盘和磁头，随机读写快很多，系统盘和常用软件通常装在固态硬盘上。</p>
+<p>CPU 不能直接执行硬盘里的程序。启动一个软件时，操作系统先把它的代码和数据从硬盘读入内存，CPU 再从内存取指令。内存和硬盘的分工，是“正在用的放在手边，长期不用的收进柜子”。</p>
+<h3>显卡：擅长并行计算的图形处理器</h3>
+<p>显卡的核心是 GPU（图形处理器）。屏幕上的每个像素、三维游戏里的每个顶点和纹理，都需要大量相似的计算；CPU 只有几个到几十个核心，适合处理逻辑复杂但彼此关联的任务，GPU 则有成百上千个较小的计算单元，适合同时处理大量相似的数据。除了图形渲染，GPU 也用于视频编解码、科学计算和人工智能训练。</p>
+<p>显卡有自己的显存，用来存放纹理、帧缓冲和计算结果。独立显卡有单独的显存芯片，集成在 CPU 里的核显则通常共享系统内存，只在内存中划出一部分作为显存使用。所以同一台电脑，加不加独立显卡、内存够不够，表现会不一样。</p>
+<table>
+<thead>
+<tr>
+<th>部件</th>
+<th>主要职责</th>
+<th>断电后数据</th>
+<th>常见参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>执行通用指令，负责运算与控制</td>
+<td>不保存</td>
+<td>核心数、频率、缓存</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>存放正在运行的程序和数据</td>
+<td>丢失</td>
+<td>容量、代数、频率</td>
+</tr>
+<tr>
+<td>硬盘</td>
+<td>长期保存文件</td>
+<td>保留</td>
+<td>容量、类型、读写速度</td>
+</tr>
+<tr>
+<td>显卡</td>
+<td>图形处理与并行计算</td>
+<td>显存不保留</td>
+<td>GPU 型号、显存容量与带宽</td>
+</tr>
+</tbody>
+</table>
+<p>这四样通过主板和总线连接，由电源供电，由散热器带走热量。它们不直接执行计算，但决定了这四样硬件能不能稳定地跑起来，以及能跑多快。</p>
+<h2 id="part-2">打开一张照片时的数据流</h2>
+<p>以在文件管理器里双击一张 1920×1080 的 photo.jpg 为例。</p>
+<p><strong>第一步，读取。</strong> 操作系统在硬盘上找到 photo.jpg，把压缩后的 JPEG 数据读进内存。硬盘上的文件是压缩存储的，体积通常只有几百 KB 到几 MB，此时内存里还只是压缩数据。</p>
+<p><strong>第二步，解码。</strong> 图片查看器开始运行，解析 JPEG 的文件头，按压缩算法的规则把数据还原成像素颜色。解码既可以由 CPU 执行软件解码器完成，也可以由 GPU 里的视频/图像解码单元完成，具体走哪条路取决于软件和硬件支持。</p>
+<p><strong>第三步，暂存像素。</strong> 解码后的图像是未压缩的位图。按每个像素红、绿、蓝各占 1 字节计算，1920×1080 约 207 万像素，需要约 6 MB 内存；如果带透明通道或更高的位深，占用还会更大。独立显卡绘制时，像素还要复制到显存里的纹理或帧缓冲区；核显则直接使用共享的系统内存。</p>
+<p><strong>第四步，绘制。</strong> GPU 或显示引擎把像素按窗口的位置和大小画到帧缓冲区，处理缩放、合成和图层叠加。CPU 负责运行图片查看器的界面逻辑，GPU 负责把最终画面算出来。</p>
+<p><strong>第五步，显示。</strong> 显示控制器按刷新率（例如 60 Hz，即每秒 60 次）把帧缓冲区的内容送到显示器，屏幕上出现照片。</p>
+<p><a href="../assets/01-02/fig-2-photo-dataflow.svg"><img src="../assets/01-02/fig-2-photo-dataflow.svg" alt="图 2 打开一张 1920×1080 照片时的数据流"></a></p>
+<p>整个过程中，同一张照片会在硬盘、内存、显存和屏幕之间搬动。关掉图片查看器后，内存和显存里的像素被释放，硬盘上的 photo.jpg 仍然保留。若把照片原地旋转 90 度并保存，程序还要把新图像重新压缩，通过操作系统写回硬盘，这才算修改了文件本身。</p>
+<h2 id="part-3">如何读懂常见硬件参数</h2>
+<h3>CPU：核心数、频率、缓存</h3>
+<p>核心数表示 CPU 里有多少个能独立执行指令的计算核心，线程数表示操作系统能同时看到的执行流数量。核心越多，适合同时运行多任务或并行计算；但很多日常操作更依赖单个核心的速度，所以核心数不能单独代表性能。</p>
+<p>频率的单位是 GHz，表示每秒的时钟周期数，例如 4.0 GHz 是每秒 40 亿个时钟周期。它不等于每秒执行 40 亿条指令，一条指令往往需要多个周期。CPU 还有基础频率、加速频率和缓存容量，缓存越大、架构越新，同样频率下通常越快。</p>
+<h3>内存：容量、代数、频率</h3>
+<p>内存容量以 GB 为单位，决定能同时容纳多少运行中的程序和数据。代数指 DDR4、DDR5 等规格，必须和主板支持的一致，不能混插。频率影响带宽，双通道能让 CPU 同时从两条内存通道读写数据。时序（如 CL 值）表示访问延迟，通常频率高、时序低的组合更快，但容量不足时，再高的频率也救不了频繁读写硬盘的卡顿。</p>
+<h3>硬盘：容量、类型、读写速度</h3>
+<p>硬盘容量以 GB 或 TB 为单位。类型上，机械硬盘（HDD）便宜、容量大，适合存冷数据；固态硬盘（SSD）随机读写快，适合装系统和软件。接口和协议也要分清，例如 SATA 固态和 M.2 NVMe 固态的速度差别很大。</p>
+<p>读写速度通常用 MB/s 表示，要区分顺序读写和随机读写。复制一部大电影看顺序读写，开机、打开软件、加载游戏资源更多看随机小文件读写。标称的连续读写数字很高，不代表日常打开程序就一定快。</p>
+<h3>显卡：GPU 型号、显存容量与带宽</h3>
+<p>看显卡先看 GPU 型号和架构，再看显存容量、位宽和带宽。显存容量决定能装下多大的纹理和画面数据，显存带宽决定 GPU 每秒能读写多少数据，二者都要看。两块都标着 8 GB 显存的显卡，GPU 芯片规模、架构、带宽和功耗释放不同，性能可能差出很多。</p>
+<p>集成显卡没有独立显存，通常共享系统内存，所以内存容量和通道数也会影响核显表现。笔记本上的显卡还要看功耗限制和散热，同一型号在轻薄本和游戏本上性能释放可能不同。</p>
+<h3>为什么单看一个数字无法判断整机表现</h3>
+<p>一台电脑的表现由所有部件共同决定，就像木桶能装多少水取决于最短的那块板。CPU 很强，但只有 8 GB 内存，开几个大程序就要频繁读写硬盘；内存很大，但系统装在机械硬盘上，开机和打开软件仍然慢；显卡显存很大，但 GPU 芯片本身弱，游戏帧数不会高。</p>
+<p><a href="../assets/01-02/fig-3-bottleneck.svg"><img src="../assets/01-02/fig-3-bottleneck.svg" alt="图 3 整机表现受最短的一环限制"></a></p>
+<p>此外，频率、核心数、显存容量都是单一指标。架构、缓存、带宽、散热和供电同样会影响实际性能。看配置单时，先问这台电脑主要做什么，再判断哪个部件会成为瓶颈，比盯着某一个数字更可靠。</p>
+<h2 id="part-4">动手观察：任务管理器</h2>
+<p>在 Windows 上按 Ctrl+Shift+Esc 打开任务管理器，切换到“性能”页，能看到 CPU、内存、磁盘、GPU 的实时曲线。下面三种操作可以对照观察，具体数值以自己机器为准。</p>
+<p>空闲状态：什么都不做时，四个曲线通常都较低。浏览器、聊天软件和系统后台仍会占用少量 CPU、内存和磁盘。</p>
+<p>复制大文件：从一个盘复制一个几 GB 的文件夹到另一个盘，磁盘活动会明显升高，CPU 也会参与文件系统的处理；如果文件被操作系统缓存，内存占用可能上升。此时 GPU 通常不忙。</p>
+<p>播放本地视频：播放器播放一个 1080p 或 4K 视频，观察 GPU 的 Video Decode 或 3D 引擎是否工作。开启硬件解码时，解码主要由 GPU 完成，CPU 占用较低；关闭硬件解码改用软件解码，CPU 占用会上升。不同播放器、显卡和视频编码格式的结果不同，可以在播放器设置里切换硬件加速，记录两次的曲线再比较。</p>
+<p>把分工收成一句话：CPU 负责算，内存负责临时放，硬盘负责长期存，显卡负责并行处理图像和相似计算。看配置单或者任务管理器时，先找出最忙、最慢的那一环，再谈整机快不快。</p>
+</div>
+    <nav class="pager" aria-label="继续阅读"><a href="../posts/how-computers-work.html"><small>← 上一篇</small>计算机是什么，如何工作的？</a><a href="../articles.html">全部文章 →</a></nav>
+  </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">四种硬件各自负责什么</a><a href="#part-2">打开一张照片时的数据流</a><a href="#part-3">如何读懂常见硬件参数</a><a href="#part-4">动手观察：任务管理器</a></details></main>
+<footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
+<dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">
+  <form method="dialog"><button class="hina-close" aria-label="关闭">×</button></form>
+  <img width="130" src="../assets/hina.svg" alt="空崎日奈">
+  <h2 id="greeting">辛苦了，老师。</h2><p>忙里也要记得喝口茶。剩下的代码，明天再一起慢慢看吧。</p><small>—— 空崎日奈</small>
+</dialog>
+
+</body>
+</html>
