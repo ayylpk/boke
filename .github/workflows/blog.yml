@@ -95,15 +95,41 @@ jobs:
           set -eu
           umask 077
           deploy_dir=$(mktemp -d)
-          trap 'rm -f "$deploy_dir/key" "$deploy_dir/hosts"; rmdir "$deploy_dir"' EXIT
-          printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' > "$deploy_dir/key"
+          trap 'rm -f "$deploy_dir/key" "$deploy_dir/hosts" "$deploy_dir/error"; rmdir "$deploy_dir"' EXIT
+          fail() { echo "::error::$1"; exit 1; }
+          DEPLOY_HOST=$(printf '%s' "$DEPLOY_HOST" | tr -d '[:space:]')
+          DEPLOY_USER=$(printf '%s' "$DEPLOY_USER" | tr -d '[:space:]')
+          [[ "$DEPLOY_HOST" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail 'Check IP format'
+          [[ "$DEPLOY_USER" == root ]] || fail 'Check NAME value'
+          python3 - "$deploy_dir/key" <<'PY'
+          import base64, os, pathlib, sys, textwrap
+          raw = os.environ["DEPLOY_KEY"].strip().replace("\\n", "\n").replace("\r", "")
+          if not raw.startswith("-----"):
+              try:
+                  raw = base64.b64decode("".join(raw.split()), validate=True).decode().strip()
+              except (ValueError, UnicodeError):
+                  raise SystemExit("::error::KEY is not a private key or valid base64")
+          header, footer = "-----BEGIN OPENSSH PRIVATE KEY-----", "-----END OPENSSH PRIVATE KEY-----"
+          if raw.startswith(header) and raw.endswith(footer):
+              body = "".join(raw[len(header):-len(footer)].split())
+              raw = "\n".join([header, *textwrap.wrap(body, 70), footer])
+          pathlib.Path(sys.argv[1]).write_text(raw + "\n")
+          PY
           unset DEPLOY_KEY
+          fingerprint=$(ssh-keygen -y -P '' -f "$deploy_dir/key" 2>/dev/null | ssh-keygen -lf - 2>/dev/null | cut -d' ' -f2) || fail 'KEY cannot be read as a non-interactive private key'
+          [[ "$fingerprint" == 'SHA256:a8ZJfwmYj5PFg9AFvx4ZZ2kiNby4NBBC65tnPC1VHW0' ]] || fail 'KEY does not match the authorized deployment key'
+          echo '::notice::Deployment key matches the authorized public key'
           printf '%s\n' 'blog-production ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAC2ekLVSocrRjw6kkzkmVVSoXK7PdsPho4YQeRbluHR' > "$deploy_dir/hosts"
-          ssh -F /dev/null -T -i "$deploy_dir/key" -o IdentitiesOnly=yes \
+          if ! ssh -F /dev/null -T -i "$deploy_dir/key" -o IdentitiesOnly=yes \
             -o HostKeyAlias=blog-production -o UserKnownHostsFile="$deploy_dir/hosts" \
             -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=15 \
             -o ConnectionAttempts=2 -o ServerAliveInterval=15 \
-            -l "$DEPLOY_USER" -- "$DEPLOY_HOST" publish-blog
+            -l "$DEPLOY_USER" "$DEPLOY_HOST" publish-blog 2>"$deploy_dir/error"; then
+            if grep -qi 'permission denied' "$deploy_dir/error"; then fail 'Server refused SSH authentication'; fi
+            if grep -qi 'host key' "$deploy_dir/error"; then fail 'Server host key mismatch'; fi
+            if grep -Eqi 'timed out|refused|reset|unreachable' "$deploy_dir/error"; then fail 'SSH network connection failed'; fi
+            fail 'SSH command failed, inspect the blog service journal'
+          fi
       - name: Verify the public deployment
         run: |
           for attempt in {1..45}; do
