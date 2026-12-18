@@ -104,6 +104,8 @@ test('草稿不进入内容列表，错误元数据构建失败',async t=>{
   const [published] = await loadPosts(dir);
   assert.equal(published.url,'posts/draft.html');
   assert.equal(published.toc.length,1);
+  assert.doesNotMatch(published.body,/AI 写作提示词/);
+  assert.doesNotMatch(published.text,/AI 写作提示词/);
   await writeFile(article,'---\nlevel: 未知\n---\ninvalid');
   await assert.rejects(loadPosts(dir),/请检查/);
 });
