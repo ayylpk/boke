@@ -70,9 +70,10 @@
     window.addEventListener('scroll',update,{passive:true});
   }
   const hina = document.querySelector('#hina-dialog');
-  const hinaTrigger = document.querySelector('.hina-trigger');
-  if (hina && hinaTrigger) {
-    hinaTrigger.addEventListener('click',()=>hina.showModal());
+  if (hina) {
+    document.querySelectorAll('.hina-trigger,.hina-watch,.article-seal').forEach(button=>{
+      button.addEventListener('click',()=>hina.showModal());
+    });
     hina.addEventListener('click',event=>{if(event.target===hina)hina.close();});
   }
 })();
