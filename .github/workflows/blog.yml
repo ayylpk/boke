@@ -27,7 +27,7 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || { [[ "$GITHUB_EVENT_NAME" == push ]] && ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- content assets scripts package.json package-lock.json index.html styles.css theme.js Dockerfile .dockerignore; }; then
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || { [[ "$GITHUB_EVENT_NAME" == push ]] && ! git diff --quiet "$BEFORE" "$GITHUB_SHA" -- content assets scripts package.json package-lock.json index.html styles.css theme.js .github/workflows/blog.yml; }; then
             echo 'ship=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Collect tested files
@@ -86,6 +86,24 @@ jobs:
           git add -f -A
           git commit --allow-empty -m "Publish $GITHUB_SHA"
           git push origin HEAD:refs/heads/published
+      - name: Trigger the restricted blog deployment
+        env:
+          DEPLOY_HOST: ${{ secrets.IP }}
+          DEPLOY_USER: ${{ secrets.NAME }}
+          DEPLOY_KEY: ${{ secrets.KEY }}
+        run: |
+          set -eu
+          umask 077
+          deploy_dir=$(mktemp -d)
+          trap 'rm -f "$deploy_dir/key" "$deploy_dir/hosts"; rmdir "$deploy_dir"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' > "$deploy_dir/key"
+          unset DEPLOY_KEY
+          printf '%s\n' 'blog-production ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAC2ekLVSocrRjw6kkzkmVVSoXK7PdsPho4YQeRbluHR' > "$deploy_dir/hosts"
+          ssh -F /dev/null -T -i "$deploy_dir/key" -o IdentitiesOnly=yes \
+            -o HostKeyAlias=blog-production -o UserKnownHostsFile="$deploy_dir/hosts" \
+            -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=15 \
+            -o ConnectionAttempts=2 -o ServerAliveInterval=15 \
+            -l "$DEPLOY_USER" -- "$DEPLOY_HOST" publish-blog
       - name: Verify the public deployment
         run: |
           for attempt in {1..45}; do

@@ -60,7 +60,7 @@ git commit -m "发布 Python 列表"
 git push origin main
 ```
 
-4. 推送到 main 后查看 [Blog CI/CD](https://github.com/ayylpk/boke/actions/workflows/blog.yml)。文章和站点资源更新会触发 Docker 构建和测试，通过后发布到 published 分支。服务器约每 90 秒检查一次，工作流会等待公网版本与提交一致。PR 只测试。仅改文档或运维配置时跳过发布。
+4. 推送到 main 后查看 [Blog CI/CD](https://github.com/ayylpk/boke/actions/workflows/blog.yml)。文章和站点资源更新会触发 Docker 构建和测试，通过后发布到 published 分支。Actions 通过 SSH 触发服务器更新，并核对公网版本与提交是否一致。PR 只测试。仅改文档时跳过发布。
 
 5. 打开自己域名下的 `/posts/python-list.html` 核对文章。下架时删除对应的 Markdown 文件或改为草稿，重复上述测试与发布步骤。构建会清理旧文章页面，重启后服务会重新加载文件列表。
 
@@ -83,9 +83,17 @@ docker compose --env-file .env.docker.local -p boke-local -f compose.yaml -f com
 
 服务器使用固定的本地镜像 `boke:site-runtime` 作为运行环境。自动发布只替换 /app/dist。更改 Node 服务、基础镜像或运行环境时，请先按下文手工部署完整镜像，验证后用 `docker tag 新镜像名 boke:site-runtime` 更新基底，再从 main 运行一次工作流。
 
-初次安装时，将 deploy/publish.sh 和 deploy/Dockerfile.site 放入 /opt/boke，脚本须可执行。将 deploy/boke-publish.service 和 deploy/boke-publish.timer 安装到 /etc/systemd/system，执行 `sudo systemctl daemon-reload` 和 `sudo systemctl enable --now boke-publish.timer`。运行账户 ubuntu 必须能管理项目的 Docker Compose。服务器通过 HTTPS 读取公开仓库，GitHub 无需保存 SSH 私钥。
+初次安装时，将 deploy/publish.sh 和 deploy/Dockerfile.site 放到 /opt/boke，脚本须可执行。将 deploy/boke-publish.service 安装到 /etc/systemd/system，执行 `sudo systemctl daemon-reload`。服务以 ubuntu 账户运行，需有管理博客 Docker Compose 的权限。
 
-用 `journalctl -u boke-publish.service -n 40` 查看发布记录。容器启动或版本检查失败会尝试恢复旧镜像。手动回退可先停用定时器，再把 .env 的 BLOG_IMAGE 调整为 /opt/boke/.previous-image 中的值并按下文启动。修复后重新启动定时器，推送修订或手动运行工作流。
+仓库 Actions Secrets 使用 IP、NAME、KEY。当前部署使用单独的 SSH 密钥，服务器通过以下 authorized_keys 选项将它限制为启动发布服务。请用实际公钥替换占位部分。工作流通过固定的主机公钥校验服务器身份，更换主机时要先核对并更新该公钥。
+
+```text
+restrict,command="/usr/bin/systemctl start boke-publish.service" ssh-ed25519 <公钥内容> boke-actions
+```
+
+定时器仅作备用，正常情况下保持禁用。若需切换到轮询，可安装 deploy/boke-publish.timer，重新加载 systemd 后执行 `sudo systemctl enable --now boke-publish.timer`。
+
+用 `journalctl -u boke-publish.service -n 40` 查看发布记录。容器启动或版本检查失败会尝试恢复旧镜像。手动回退前暂停发布并确认备用定时器已停用，把 .env 的 BLOG_IMAGE 调整为 /opt/boke/.previous-image 中的值并按下文启动。修复后推送修订或手动运行工作流。
 
 ## 统计和部署
 
