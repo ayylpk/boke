@@ -142,10 +142,10 @@ await page('articles.html','全部文章','搜索标题、标签和正文。',
   </form><div class="count"><span id="matches" role="status">共 ${posts.length} 篇</span><button class="reset">清除筛选</button></div>
   <p class="empty" hidden>没找到匹配的文章。试试缩短关键词，或清除筛选。</p>
   <section class="results" aria-label="搜索结果">${rows(posts)}</section>`,'content',`<script type="application/json" id="index">${escapeJSON(index)}</script>`);
-await page('about.html','关于','栈边札记的内容与阅读方式。',`<article class="prose">
-  <h1>关于栈边札记</h1><p>这里收着我的计算机课程笔记和编程练习。有些问题很小，比如一个中文字符要占几个字节。有些问题得写段程序，才能看清到底发生了什么。</p>
-  <h2>怎么读</h2><p>可以从<a href="knowledge.html">文章分类</a>里挑感兴趣的主题，也可以在<a href="articles.html">文章索引</a>里按标题、标签和正文搜索。代码里的函数名也能搜到。</p>
-  <h2>更新与隐私</h2><p>文章以 Markdown 保存，修改记录可以在 <a href="${project}">GitHub</a> 查看。也可以通过 <a href="rss.xml">RSS</a> 订阅更新。</p>
+await page('about.html','关于','栈边札记的文章分类、订阅与隐私说明。',`<article class="prose">
+  <h1>关于栈边札记</h1><p>个人技术博客，涵盖计算机基础、C、Java、Python、数据结构与算法、技术栈和项目实践。</p>
+  <p><a href="knowledge.html">文章分类</a> · <a href="articles.html">搜索文章</a> · <a href="rss.xml">RSS 订阅</a> · <a href="${project}">GitHub</a></p>
+  <h2>隐私说明</h2>
   <p>季节和深浅色偏好保存在你的浏览器里。本站的统计服务按天累计页面请求次数，只保存日期、页面路径和次数。它不设置跟踪 Cookie，也不保存搜索词。服务器的常规访问日志由部署环境单独管理。</p>
   <div class="hina-note" id="hina"><span>风纪委员会 · 小小彩蛋</span><button type="button" class="hina-trigger about-note" aria-haspopup="dialog" aria-controls="hina-dialog">敲一下这里</button></div>
 </article>`,'narrow');
