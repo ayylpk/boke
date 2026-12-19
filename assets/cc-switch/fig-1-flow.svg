@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-label="图 1 通过 CC Switch 路由到 ChatGPT 的六个步骤">
+  <title>图 1 通过 CC Switch 路由到 ChatGPT 的六个步骤</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="500" rx="16" fill="#fdf9fb"/>
+
+  <!-- 01 -->
+  <rect x="56" y="40" width="272" height="168" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="78" y="68" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">STEP 01</text>
+  <text x="78" y="100" class="serif" font-size="21" font-weight="700" fill="#302b38">装好 ChatGPT</text>
+  <line x1="78" y1="114" x2="306" y2="114" stroke="#e5d9e8" stroke-width="1"/>
+  <text x="78" y="142" class="sans" font-size="12.5" fill="#4a4152">Windows 打开微软商店</text>
+  <text x="78" y="163" class="sans" font-size="12.5" fill="#4a4152">搜索“ChatGPT”下载安装</text>
+  <text x="78" y="188" class="sans" font-size="11.5" fill="#8a7a92">安装后登录账号备用</text>
+
+  <!-- 02 -->
+  <rect x="344" y="40" width="272" height="168" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="366" y="68" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">STEP 02</text>
+  <text x="366" y="100" class="serif" font-size="21" font-weight="700" fill="#302b38">下载 CC Switch</text>
+  <line x1="366" y1="114" x2="594" y2="114" stroke="#eee5f0" stroke-width="1"/>
+  <text x="366" y="142" class="sans" font-size="12.5" fill="#4a4152">打开 ccswitch.io/zh</text>
+  <text x="366" y="163" class="sans" font-size="12.5" fill="#4a4152">按自己的系统版本下载</text>
+  <text x="366" y="186" class="sans" font-size="11.5" fill="#8a7a92">Windows 装 .msi 或解压便携版</text>
+
+  <!-- 03 -->
+  <rect x="632" y="40" width="272" height="168" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="654" y="68" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">STEP 03</text>
+  <text x="654" y="100" class="serif" font-size="21" font-weight="700" fill="#302b38">打开本地路由</text>
+  <line x1="654" y1="114" x2="882" y2="114" stroke="#e5d9e8" stroke-width="1"/>
+  <text x="654" y="142" class="sans" font-size="12.5" fill="#4a4152">左上角齿轮 → 设置 → 路由</text>
+  <text x="654" y="163" class="sans" font-size="12.5" fill="#4a4152">开“路由总开关”“主页面显示”</text>
+  <text x="654" y="186" class="sans" font-size="11.5" fill="#8a7a92">“路由启用”里把 Codex 打开</text>
+
+  <!-- 04 -->
+  <rect x="56" y="232" width="272" height="168" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="78" y="260" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">STEP 04</text>
+  <text x="78" y="292" class="serif" font-size="21" font-weight="700" fill="#302b38">选中 ChatGPT 面板</text>
+  <line x1="78" y1="306" x2="306" y2="306" stroke="#eee5f0" stroke-width="1"/>
+  <text x="78" y="334" class="sans" font-size="12.5" fill="#4a4152">回到主页面，图标栏里</text>
+  <text x="78" y="355" class="sans" font-size="12.5" fill="#4a4152">从左往右数第三个就是</text>
+  <text x="78" y="378" class="sans" font-size="11.5" fill="#8a7a92">ChatGPT 图标（配置里叫 Codex）</text>
+
+  <!-- 05 -->
+  <rect x="344" y="232" width="272" height="168" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="366" y="260" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">STEP 05</text>
+  <text x="366" y="292" class="serif" font-size="21" font-weight="700" fill="#302b38">添加供应商</text>
+  <line x1="366" y1="306" x2="594" y2="306" stroke="#e5d9e8" stroke-width="1"/>
+  <text x="366" y="334" class="sans" font-size="12.5" fill="#4a4152">点右上角“+”选接入方式</text>
+  <text x="366" y="355" class="sans" font-size="12.5" fill="#4a4152">填 Key 和地址，点“获取模型列表”</text>
+  <text x="366" y="378" class="sans" font-size="11.5" fill="#8a7a92">确认有想用的模型，再点“添加”</text>
+
+  <!-- 06 -->
+  <rect x="632" y="232" width="272" height="168" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="654" y="260" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">STEP 06</text>
+  <text x="654" y="292" class="serif" font-size="21" font-weight="700" fill="#302b38">启用并验证</text>
+  <line x1="654" y1="306" x2="882" y2="306" stroke="#eee5f0" stroke-width="1"/>
+  <text x="654" y="334" class="sans" font-size="12.5" fill="#4a4152">回列表点卡片上的“启用”</text>
+  <text x="654" y="355" class="sans" font-size="12.5" fill="#4a4152">重开 ChatGPT，发一条消息</text>
+  <text x="654" y="378" class="sans" font-size="11.5" fill="#8a7a92">路由页请求数上涨即生效</text>
+
+  <!-- 结论条 -->
+  <rect x="56" y="428" width="848" height="42" rx="12" fill="#f4ecf5" stroke="#e0d2e4" stroke-width="1"/>
+  <text x="480" y="455" text-anchor="middle" class="sans" font-size="13" fill="#675473">一句话：<tspan font-weight="700" fill="#302b38">装 ChatGPT → 装 CC Switch → 开路由和 Codex → 选面板 → 加号添加 → 启用</tspan></text>
+</svg>
