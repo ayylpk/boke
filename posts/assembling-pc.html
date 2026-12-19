@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>组装电脑八大件：分别做什么、买哪家、选什么性能？ · 栈边札记</title>
+  <meta name="description" content="八大件各管什么，品牌怎么分 T0、T1，CPU 与显卡的性能梯度排在哪里，以及价格浮动时按什么性能档位选：一份不看价格、只看档位的选件标准。">
+  <meta property="og:title" content="组装电脑八大件：分别做什么、买哪家、选什么性能？">
+  <meta property="og:description" content="八大件各管什么，品牌怎么分 T0、T1，CPU 与显卡的性能梯度排在哪里，以及价格浮动时按什么性能档位选：一份不看价格、只看档位的选件标准。">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://www.sorasakihina.cn/posts/assembling-pc.html">
+    <link rel="alternate" type="application/rss+xml" title="栈边札记" href="https://www.sorasakihina.cn/rss.xml">
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=3">
+  <script src="../assets/reader.js?v=3" defer></script>
+</head>
+<body>
+<header class="bar frame">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="../assets/mark.svg" alt="">栈边札记</a>
+  <nav aria-label="主导航"><a href="../knowledge.html" aria-current="page">知识库</a><a href="../articles.html" >搜索</a><a href="../about.html" >关于</a></nav>
+  <div class="tools"><button type="button" class="hina-watch" aria-label="日奈的便笺" title="日奈的便笺" aria-haspopup="dialog"><img src="../assets/hina-sigil.svg" alt=""></button><select class="season" aria-label="季节主题"><option value="auto">自动</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select><button class="icon mode" aria-label="切换深色模式"></button></div>
+</header>
+<main class="inner frame reader"><article class="article-page" data-category="computer-basics">
+    <div class="crumb"><a href="../knowledge.html">知识库</a> / <a href="../category-computer-basics.html">计算机基础</a>
+      <button class="article-seal" type="button" aria-haspopup="dialog" aria-label="日奈的便笺"><img src="../assets/hina.svg" alt=""></button>
+    </div>
+    <h1>组装电脑八大件：分别做什么、买哪家、选什么性能？</h1>
+    <p class="lede">八大件各管什么，品牌怎么分 T0、T1，CPU 与显卡的性能梯度排在哪里，以及价格浮动时按什么性能档位选：一份不看价格、只看档位的选件标准。</p>
+    <div class="meta"><span class="article-category-chip">教程</span><span>入门</span><time>2026-12-19</time><span>约 45 分钟</span><a href="../articles.html?tag=%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80">#计算机基础</a><a href="../articles.html?tag=%E8%A3%85%E6%9C%BA">#装机</a><a href="../articles.html?tag=CPU">#CPU</a><a href="../articles.html?tag=%E6%98%BE%E5%8D%A1">#显卡</a><a href="../articles.html?tag=%E7%A1%AC%E4%BB%B6%E9%80%89%E8%B4%AD">#硬件选购</a></div>
+    <div class="prose"><p>打开购物网站搜“装机”，CPU、主板、内存条、显卡、硬盘、散热器、电源、机箱八样东西会一起出现。上一篇<a href="pc-components.html">《CPU、内存、硬盘与显卡分别在做什么？》</a>讲了其中四件在电脑里各自忙什么，这一篇把八件补齐：每件负责什么、品牌分成哪几个梯队（T0、T1）、CPU 和显卡的性能怎么排成梯度，最后给出不看价格时“大众该选什么性能”的标准。</p>
+<p>硬件价格每天都在变，所以这里不写具体价格，只按性能档位给推荐。品牌梯队和性能天梯整理自 2026 年 12 月的公开跑分榜单、常见装机单和评测，只表示大致档位；同一个型号在不同游戏、不同软件里排名会变，买之前按当天行情和具体型号再核对一遍。</p>
+<h2 id="part-1">八大件分别是什么</h2>
+<p>八大件是：CPU、主板、内存条、显卡、硬盘、散热器、电源、机箱。其中<strong>核心三大部分是 CPU、内存、硬盘</strong>；另外四件里，显卡负责图形和并行计算，主板是连接所有部件的骨架，散热器和电源保证它们稳定工作，机箱是把它们装在一起的房子。</p>
+<p>还是用办公室来打比方：CPU 是坐在工位上的核心打工人，负责计算和指挥；主板是地板、隔断和水电管线，所有工位都接在它上面；内存条是办公桌，正在处理的文件都摊在桌上；显卡是一队专门画图、剪视频、算图像的帮手；硬盘是墙边的大容量文件柜；散热器是空调；电源是配电房；机箱是这间办公室的房子本体。</p>
+<table>
+<thead>
+<tr>
+<th>部件</th>
+<th>办公室比喻</th>
+<th>主要职责</th>
+<th>选它看什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>核心打工人</td>
+<td>执行指令，负责运算与控制</td>
+<td>定位、代数、后缀、核心、频率</td>
+</tr>
+<tr>
+<td>主板</td>
+<td>地板与管线</td>
+<td>连接所有部件，给 CPU 供电</td>
+<td>接口、芯片组、供电、板型</td>
+</tr>
+<tr>
+<td>内存条</td>
+<td>办公桌</td>
+<td>存放正在运行的程序和数据</td>
+<td>容量、代数、频率、时序</td>
+</tr>
+<tr>
+<td>显卡</td>
+<td>专门画图的帮手</td>
+<td>图形渲染与并行计算</td>
+<td>GPU 型号、显存容量与带宽、功耗</td>
+</tr>
+<tr>
+<td>硬盘</td>
+<td>大容量文件柜</td>
+<td>长期保存文件</td>
+<td>类型、容量、颗粒、读写速度</td>
+</tr>
+<tr>
+<td>散热器</td>
+<td>空调</td>
+<td>把 CPU 的热量带走</td>
+<td>解热功耗、高度</td>
+</tr>
+<tr>
+<td>电源</td>
+<td>配电房</td>
+<td>把 220V 转成硬件能用的直流电</td>
+<td>额定功率、认证、+12V 输出</td>
+</tr>
+<tr>
+<td>机箱</td>
+<td>办公室的房子</td>
+<td>容纳硬件、组织风道</td>
+<td>板型、显卡限长、散热限高</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../assets/0-3/fig-1-eight-parts.svg"><img src="../assets/0-3/fig-1-eight-parts.svg" alt="图 1 八大件总览：分工与办公室比喻"></a></p>
+<p>贯穿全篇的一条原则是木桶效应：一台电脑快不快，取决于最慢、最不够用的那一件。八件里只有 CPU 和显卡直接决定“算得多快”，其余六件的任务是“别拖后腿”。</p>
+<h2 id="part-2">CPU：核心打工人</h2>
+<h3>CPU 是做什么的</h3>
+<p>CPU 是电脑的大脑和总指挥。整台电脑里几乎所有指令和操作都要经过它。CPU 的性能越强，它干活和计算的能力也就越强。CPU 就像办公室里的核心打工人。</p>
+<p>它负责的事情很杂：程序的每一条指令、系统的每次调度、游戏的物理计算和逻辑判断，最后都要落到 CPU 上。核心越多，多任务处理越轻松；主频越高，单个任务跑得越快；睿频则是它能短时间冲到的最高频率。</p>
+<h3>盒装和散片：散片不是“盗版”</h3>
+<p>买 CPU 时会看到两种包装。<strong>盒装</strong>有原厂纸盒和说明书，大部分带原装散热器（Intel 带 K、KF 的和 AMD 带 X 的一般不带），凭序列号享受官方三年质保。<strong>散片</strong>（也叫散装）是工厂批量出货给整机厂后流到零售渠道的裸 CPU，没有纸盒和原装散热器，一般只有商家自己的一年店保。</p>
+<p>散片便宜，是因为省了包装、原装散热器、渠道和官方售后这几块成本，并不是假货。CPU 是纳米级制造的芯片，造假的成本比真货还高，市面上几乎没有“盗版 CPU”；同一个型号，盒装和散片里的芯片完全一样，性能没有任何区别。</p>
+<p>散片真正要防的是四件事：ES/QS 工程测试版（不稳定、没保修）、二手翻新、被人挑过体质的“挑剩片”，以及把散片包装成盒装卖。所以预算紧可以买散片，只要认准正规店铺、问清楚是正式版而不是工程版、能接受店保；想要省心、原装散热器和三年官方质保就买盒装。另外散片不带散热器，要单独买一个。</p>
+<h3>品牌：只有 Intel 和 AMD 两家值得看</h3>
+<p>主流桌面 CPU 只有两家：Intel（英特尔）和 AMD，玩家习惯叫 IU 和 AU。Intel 现在有两条产品线：老的酷睿（Core i3/i5/i7/i9，用到 14 代，LGA1700 接口）和 2024 年之后的酷睿 Ultra（Ultra 5/7/9，LGA1851 接口）。AMD 是锐龙（Ryzen 3/5/7/9，AM4、AM5 接口），发烧平台叫线程撕裂者。</p>
+<ul>
+<li><strong>T0</strong>：Intel、AMD。桌面零售 CPU 只有这两家，性能、软件和主板生态都成熟。</li>
+<li><strong>T1</strong>：国产厂商（龙芯、兆芯、海光、飞腾等）。主要用于政企和信创整机，个人 DIY 很难买到能直接用的主板，游戏和常用软件的兼容性也有限，这里不推荐。</li>
+<li><strong>避坑</strong>：二手“洋垃圾”，也就是十几年前的至强服务器 CPU 和魔改笔记本 CPU。核心数看着多，但频率低、架构老、主板来路不明，日常和游戏体验反而很差。</li>
+</ul>
+<h3>Intel 的命名规则</h3>
+<p>Intel 的等级划分为 i3、i5、i7、i9。以 <strong>Intel Core i7-14700K</strong> 为例：</p>
+<ul>
+<li><strong>Intel</strong> 是品牌名，<strong>Core</strong> 是产品线，<strong>i7</strong> 是定位：i3 入门低端，i5 主流中端，i7 高端，i9 旗舰。</li>
+<li><strong>14</strong> 是代数，也就是第几代。</li>
+<li><strong>700</strong> 是子型号：一般 i3 对应 100，i5 对应 400，i7 对应 700，i9 对应 900。Intel 偶尔也会练练刀工，切出更细的子型号，比如 i5 的 400、490、600，以及 i5-14490F、i5-13490F 这种中国特供型号。</li>
+<li><strong>K</strong> 是后缀。</li>
+</ul>
+<p>要注意：并不是每一个高端定位的性能都大于低端。Intel 每年都会发布新一代酷睿，每一代都有代表这一代低端、中端、高端和旗舰的 i3、i5、i7、i9，整体比上一代有一定提升。14 代的 i7-14700K 就比 13 代的 i7-13700K 更强；这样一代代积累下来，就会出现今年的低端强于前几年高端的情况：13 代定位低端的 i3-13100，性能水平就比几年前定位高端的 i7-8700K 更强。所以选处理器时，除了看定位，还要格外看代数。</p>
+<p>桌面端常用的后缀有这些：</p>
+<table>
+<thead>
+<tr>
+<th>后缀</th>
+<th>核显</th>
+<th>超频</th>
+<th>典型型号与最高睿频</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无后缀</td>
+<td>有</td>
+<td>否</td>
+<td>i7-14700，5.4GHz</td>
+</tr>
+<tr>
+<td>K</td>
+<td>有</td>
+<td>是</td>
+<td>i7-14700K，5.6GHz</td>
+</tr>
+<tr>
+<td>F</td>
+<td>无</td>
+<td>否</td>
+<td>i7-14700F，5.4GHz；必须配独显</td>
+</tr>
+<tr>
+<td>KF</td>
+<td>无</td>
+<td>是</td>
+<td>i7-14700KF，5.6GHz</td>
+</tr>
+<tr>
+<td>KS</td>
+<td>有</td>
+<td>是</td>
+<td>i9-14900KS，6.0GHz；官方特挑版</td>
+</tr>
+<tr>
+<td>X / XE</td>
+<td>部分有</td>
+<td>发烧平台</td>
+<td>i9-10980XE，18 核 36 线程，HEDT 平台，已停产</td>
+</tr>
+</tbody>
+</table>
+<p>另外还有 T 后缀：低功耗版（35W），多见于品牌机，零售很少见。记住两条规律：不带 F 的都有核显，带 K 的才能超频；买了 F 后缀，就必须再买一张独立显卡，否则电脑点不亮。</p>
+<p><a href="../assets/0-3/fig-2-cpu-naming.svg"><img src="../assets/0-3/fig-2-cpu-naming.svg" alt="图 2 Intel CPU 命名拆解与后缀表"></a></p>
+<h3>AMD 的命名规则</h3>
+<p>AMD 这边叫锐龙（Ryzen），等级划分为 R3、R5、R7、R9，分别对应 Intel 的 i3、i5、i7、i9；发烧平台叫线程撕裂者（Threadripper）。以 <strong>AMD 锐龙 7 9700X</strong> 为例：</p>
+<ul>
+<li><strong>锐龙 7</strong> 是定位：R3 入门、R5 主流、R7 高端、R9 旗舰。</li>
+<li><strong>9</strong> 是代数，用第一位数字表示系列：5000 系（Zen 3，AM4 接口）、7000 系（Zen 4，AM5 接口）、8000 系（带核显的 APU，AM5 接口）、9000 系（Zen 5，AM5 接口）。这一点和 Intel 把代数放在第二位正好相反，别看错。</li>
+<li><strong>7</strong> 是这一代里的段位，和前面的“锐龙 7”对应；<strong>00</strong> 是子型号。</li>
+</ul>
+<p>后缀的含义：</p>
+<ul>
+<li><strong>无后缀</strong>：标准版，功耗更保守，例如 R5 7600、R7 7700。</li>
+<li><strong>X</strong>：高频版，频率和性能释放更激进，例如 R5 9600X、R7 9700X。</li>
+<li><strong>X3D</strong>：3D 堆叠大缓存版，游戏性能最强的桌面 CPU 系列，例如 R7 7800X3D、R7 9800X3D、R7 9850X3D、R9 9900X3D、R9 9950X3D，价格也更贵。</li>
+<li><strong>F</strong>：无核显，必须配独立显卡，价格更便宜，例如 R5 7500F、R7 9700F、R5 9500F。</li>
+<li><strong>G</strong>：带较强核显的 APU，可以不买独立显卡，例如 R5 8600G、R7 8700G，老平台的 R5 5600G、5600GT、5500GT。</li>
+<li><strong>GE</strong>：带核显的低功耗版，多见于品牌整机。</li>
+</ul>
+<p>几个真实型号对照：R5 5600 是 5000 系（Zen 3）主流标准版，AM4 老平台的性价比游戏 CPU；R5 7500F 是 7000 系（Zen 4）主流无核显，AM5 入门游戏 CPU；R5 9600X 是 9000 系（Zen 5）主流高频版；R7 9800X3D 是 9000 系高端 3D 大缓存，游戏旗舰；R9 9950X3D 是 9000 系旗舰 3D 大缓存，游戏和生产力双修；R5 8600G 是 8000 系带核显 APU，可以无独显亮机。</p>
+<p>补充一点：AMD 的 AM5 平台 CPU 全部不锁倍频，不需要像 Intel 那样买 K 后缀才能超频；但 X 和 X3D 后缀的频率、功耗更高，配的主板和散热也要跟上。</p>
+<h3>CPU 的关键参数</h3>
+<p><strong>制程工艺</strong>是 CPU 晶体管制造的工艺节点，例如 4nm、3nm。数字越小，同样面积能塞进更多晶体管，同频率下功耗通常越低、能效越好。不同厂商的“nm”命名算法不一样，不能直接对比数字大小，只作代际参考。</p>
+<p><strong>微架构</strong>是 CPU 的设计版本。AMD 是 Zen 3、Zen 4、Zen 5，Intel 是 Raptor Lake（12 到 14 代）、Arrow Lake（酷睿 Ultra 200S）。架构决定了 IPC（每个时钟周期能执行的指令数）：同频率下，新架构干活更多，所以更有效率。</p>
+<p><strong>频率</strong>的单位是 GHz，1GHz 等于每秒 10 亿个时钟周期。基础频率是长期能跑的频率，睿频（加速频率）是负载较轻、时间较短时自动拉高的最高频率。看单核性能要同时看最高睿频和架构：频率高不等于一定快。</p>
+<p><strong>缓存</strong>是 CPU 片上的高速临时存储，分 L1、L2、L3 三级。CPU 取数先查缓存，缓存里没有才去内存找，所以缓存越大，访问慢速内存的次数越少。游戏对 L3 缓存特别敏感，这就是 AMD X3D 系列在游戏里特别强的原因：例如 9800X3D 借助 3D 堆叠，L3 达到 96MB，总缓存 104MB。</p>
+<p><strong>核心</strong>是 CPU 里能独立执行指令的物理核心，核心越多，同时处理多任务和并行计算的能力越强。Intel 从 12 代起分性能核（P 核）和能效核（E 核），AMD 桌面锐龙则全部是同样的大核。<strong>线程数</strong>是操作系统能同时调度的执行流：开启超线程（SMT）时 1 个核心对应 2 个线程，例如 R5 9600X 是 6 核 12 线程；Intel 酷睿 Ultra 200S 取消了超线程，核心数等于线程数，例如 Ultra 9 285K 是 24 核 24 线程（8 个 P 核加 16 个 E 核）。</p>
+<p><strong>TDP 与功耗</strong>：包装上标的 TDP 只是散热设计参考值，不代表实际功耗。AMD 标 65W 的 9700X、Intel 标 125W 的 14600K，满载功耗都会高于标称值。选散热器和电源时，要看评测里的实际功耗墙。</p>
+<p><a href="../assets/0-3/fig-3-cpu-params.svg"><img src="../assets/0-3/fig-3-cpu-params.svg" alt="图 3 CPU 关键参数图解"></a></p>
+<h3>CPU 性能梯度排行</h3>
+<p>下面按 2026 年 12 月的公开跑分天梯和常见评测整理，只表示档位。先记住：游戏主要看单核性能和 L3 缓存（X3D 的主场），生产力（渲染、编译、压片、多开）主要看多核性能，两张榜并不相同。</p>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>游戏向代表</th>
+<th>生产力与多核代表</th>
+<th>适合什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T0 旗舰</td>
+<td>R7 9850X3D、R7 9800X3D、R9 9950X3D、R9 9950X3D2</td>
+<td>R9 9950X3D、R9 9950X、R9 9900X、Ultra 9 285K、i9-14900K/14900KS</td>
+<td>4K 高刷、重度渲染与编译</td>
+</tr>
+<tr>
+<td>T1 高端</td>
+<td>R7 9700X、R7 7800X3D、i7-14700K、Ultra 7 270K Plus</td>
+<td>Ultra 7 270K Plus、Ultra 7 265K、i7-14700K、R9 7950X、R9 7900X</td>
+<td>2K 高刷、剪辑建模</td>
+</tr>
+<tr>
+<td>T2 主流</td>
+<td>R5 9600X、R5 7500F、R5 7500X3D、i5-14600K、Ultra 5 250K Plus、i5-13600K</td>
+<td>i5-14600K、Ultra 5 250K Plus、Ultra 5 245K、R5 9600X</td>
+<td>2K 主流游戏、日常生产力</td>
+</tr>
+<tr>
+<td>T3 入门</td>
+<td>R5 5600、R5 5600GT、i5-12400F、i5-13490F、i5-14400F、Ultra 5 225F、Ultra 3 205</td>
+<td>i5-13490F、i5-14400F、Ultra 5 225F、R5 5600</td>
+<td>1080p 网游、办公</td>
+</tr>
+<tr>
+<td>核显档</td>
+<td>R5 5600GT、R5 5500GT、R5 8600G、R7 8700G、i5-12400</td>
+<td>同左</td>
+<td>不配独显，办公、网课、影音、轻度网游</td>
+</tr>
+</tbody>
+</table>
+<p>同一档内型号之间的差距只有几个百分点，跨一到两档才有明显体感。表里只列了常见的零售型号，没列出来的同代同定位型号，按名字对位即可。</p>
+<p><a href="../assets/0-3/fig-4-cpu-ladder.svg"><img src="../assets/0-3/fig-4-cpu-ladder.svg" alt="图 4 CPU 性能梯度：游戏向与生产力向"></a></p>
+<h3>CPU 的大众推荐标准</h3>
+<ul>
+<li><strong>办公、网课、影音</strong>（不玩大型游戏）：带核显的 i5-12400、R5 5600GT，或者 APU 的 R5 8600G，不用买显卡。</li>
+<li><strong>1080p 网游、轻度游戏</strong>：R5 7500F、i5-12400F、i5-13490F。</li>
+<li><strong>2K 主流游戏</strong>（最主流的一档）：R5 9600X、R7 9700X、i5-14600KF；预算宽裕想追高帧，上 R7 7800X3D、R7 9800X3D。</li>
+<li><strong>生产力、多开、渲染</strong>：R9 9900X、R9 9950X、Ultra 7 265K、Ultra 7 270K Plus、Ultra 9 285K。</li>
+<li><strong>搭配比例</strong>：游戏机里显卡大约占整机预算的一半，CPU 占两成左右。CPU 太强显卡太弱，帧数上不去；显卡很强但 CPU 太老，网游和游戏的最低帧会拖后腿。</li>
+</ul>
+<p>一句话默认：不知道怎么选，游戏选 9600X 或 9800X3D 这一档，办公选带核显的 12400 或 5600GT，生产力选 9900X 或 265K 这一档。</p>
+<h2 id="part-3">主板：整台电脑的地基</h2>
+<p>主板是整台电脑的地基和管线：CPU 插在 CPU 插槽上，内存插在内存插槽上，显卡插在 PCIe x16 插槽上，固态硬盘插在 M.2 插槽上，所有部件通过主板上的电路互相通信，并且从主板取电。主板本身不决定帧数，但它决定四件事：能装哪一代 CPU、能插几条内存和几块固态、显卡能不能跑满 PCIe 通道、以后好不好升级。</p>
+<h3>选主板看这七点</h3>
+<p><strong>平台和接口</strong>：AMD 的 AM5（7000、9000 系锐龙）、AM4（5000 系及更早，老平台）；Intel 的 LGA1851（酷睿 Ultra 200S）、LGA1700（12 到 14 代酷睿）。接口不同，主板和 CPU 不能互插，这是第一条硬约束。</p>
+<p><strong>芯片组等级</strong>决定了能不能超频和扩展多少：</p>
+<ul>
+<li>AMD AM5：A620、B840（入门，供电和扩展缩水）→ B650、B650E（主流，可超频 CPU）→ B850（主流新标准，带 PCIe 5.0）→ X870、X870E（高端，USB4、更多通道和 M.2 插槽）。</li>
+<li>Intel LGA1851：H810（入门，不能超频）→ B860（主流，不能超 CPU 频率，可超内存）→ Z890（高端，可超频，接口最全）。</li>
+<li>Intel LGA1700：H610 → B760 → Z790。</li>
+</ul>
+<p>规律是：Z、X 是高端可超频，B 是主流，H、A 是入门。</p>
+<p><strong>板型</strong>：ATX 标准大板（扩展多）、M-ATX 紧凑型（最畅销）、ITX 迷你板（贵、接口少），必须和机箱支持的板型一致。</p>
+<p><strong>供电（VRM）</strong>：主板给 CPU 供电的电路，看相数和散热片面积。65W 的主流 CPU 配普通 B 系就够；200W 以上的 R9、i9、Ultra 9 要选供电强的 B850、X870、Z890。</p>
+<p><strong>内存插槽</strong>：2 条或 4 条。AM5 和 LGA1851 只用 DDR5；LGA1700 有 DDR4 版和 DDR5 版两种主板，两种内存不能混插。</p>
+<p><strong>扩展和接口</strong>：M.2 插槽的数量和速度（PCIe 4.0 还是 5.0）、显卡槽是不是 PCIe 5.0、有没有 2.5G 网口、Wi-Fi 6E 或 Wi-Fi 7、USB4 和 Type-C、蓝牙、音频芯片。</p>
+<p><strong>BIOS</strong>：新 CPU 装在老主板上，可能要先升级 BIOS 才能点亮（例如 B650 主板上 9000 系锐龙）。买之前问清楚“出厂 BIOS 是否支持这颗 CPU”，或者选支持免 CPU 刷 BIOS 的主板。</p>
+<h3>主板品牌梯队</h3>
+<ul>
+<li><strong>T0（御三家）</strong>：华硕 ASUS（ROG 玩家国度、TUF 电竞特工、PRIME 大师）、微星 MSI（MEG、MPG、MAG，迫击炮、战斧导弹）、技嘉 GIGABYTE（AORUS 雕系列、冰雕、雪鹰、猎鹰）。</li>
+<li><strong>T1（二线与性价比）</strong>：华擎 ASRock、铭瑄 MAXSUN、七彩虹 COLORFUL、影驰 GALAX、映泰 BIOSTAR、昂达 ONDA。</li>
+<li><strong>避坑</strong>：没有牌子的“电竞主板”、来路不明的 X99 洋垃圾主板、二手翻新板。</li>
+</ul>
+<p>同一个品牌里从入门到旗舰差距也很大（华硕 PRIME 和 ROG STRIX 不是一个档次），梯队只是品牌整体的口碑和售后覆盖。主板不影响帧数，不必为了灯效和品牌加钱。</p>
+<h3>主板的大众推荐标准</h3>
+<ul>
+<li><strong>不超频的主流游戏和办公</strong>：Intel 12 到 14 代选 B760，酷睿 Ultra 200S 选 B860，AMD 选 B650 或 B850。</li>
+<li><strong>要超频、要多块高速固态、要 USB4</strong>：Z890、X870、X870E、Z790。</li>
+<li><strong>高端 CPU</strong>（R9、i9、Ultra 9）：选供电 12 相以上、带大面积散热片的 B850 或 X870、Z890。</li>
+<li><strong>紧凑机箱</strong>：选 M-ATX 的 B850M、B760M、B860M。</li>
+</ul>
+<p>一句话默认：i5、R5、R7 配 B 系主板就够了，只有旗舰 CPU 和超频需求才上 Z 或 X；主板省下来的钱留给显卡。</p>
+<h2 id="part-4">内存条：办公桌</h2>
+<p>内存就相当于打工人的办公桌，工作时需要把正在处理的内容放到桌面上。内存越大（桌子越大），能够同时摊开处理的任务也就越多，电脑的卡顿也会减少。注意：当电脑断电时，内存（桌面）中的东西就会消失。</p>
+<p>浏览器开几十个标签、边打游戏边开语音和直播、视频剪辑拖时间线，都是在往桌面上摊东西。桌子不够大时，系统只能把暂时用不到的内容挪回硬盘，来回搬运，这就是“内存不够时电脑变卡”的原因。</p>
+<h3>内存的关键参数</h3>
+<p><strong>代数</strong>：DDR4、DDR5。2026 年新装机一律选 DDR5；DDR4 只出现在 AM4、LGA1700 的老平台升级上。<strong>容量</strong>：16GB、32GB、48GB、64GB，8GB 已经不够用了。<strong>频率</strong>：DDR5 常见 6000、6400、7200、8000MT/s，DDR4 常见 3200、3600。<strong>时序</strong>如 CL30、CL36、CL38，数字越小延迟越低；频率和时序要一起看，6000 CL30 比 6000 CL40 更快。</p>
+<p><strong>双通道</strong>：两条内存按主板说明书插在推荐的插槽（通常是第 2、4 槽），组成双通道，带宽翻倍；只插一条 16GB 会比两条 8GB 慢。<strong>XMP / EXPO</strong>：内存标称的高频要在 BIOS 里打开 XMP（Intel）或 EXPO（AMD）才能跑到，不开的话默认只跑 4800 或 5600。</p>
+<p><strong>颗粒</strong>是内存芯片的厂家和型号。海力士 A-die、M-die 和三星 B-die 是出名的好超频颗粒，海力士 24GB 单条 M-die 适合插大容量；看颗粒型号比看品牌更能判断超频潜力。马甲和灯条只是散热和外观，对性能影响很小。</p>
+<p><strong>平台甜点</strong>：AMD AM5 选 6000MT/s CL30（和 CPU 内存控制器 1:1 同步最稳）；Intel 酷睿 Ultra 200S 可以上 6400 到 8000，但频率太高反而不稳。</p>
+<h3>内存品牌梯队</h3>
+<ul>
+<li><strong>T0</strong>：金士顿 Kingston（FURY 系列）、英睿达 Crucial（美光原厂）、芝奇 G.Skill、海盗船 Corsair、威刚 ADATA（XPG）。</li>
+<li><strong>T1（国产与性价比）</strong>：金百达、光威 Gloway、阿斯加特 Asgard、宏碁掠夺者 Predator、十铨 TeamGroup、宇瞻 Apacer、雷克沙 Lexar。</li>
+<li><strong>避坑</strong>：不标频率时序的杂牌“电竞内存”、二手打磨颗粒、只买一条导致单通道。</li>
+</ul>
+<p>内存最该认的是颗粒和系列，不是牌子。同一个品牌里普条、马甲条、灯条、高频超频条差别很大；只要标清楚了颗粒型号和频率时序，T1 品牌和金士顿之间的实际差距，远小于它们的价格差距。</p>
+<h3>内存的大众推荐标准</h3>
+<ul>
+<li><strong>办公、网课</strong>：16GB（8GB×2）DDR5 5600 或 DDR4 3200，双通道。</li>
+<li><strong>主流游戏</strong>（大众默认）：32GB（16GB×2）DDR5 6000 CL30（AMD）或 6400 左右（Intel）。</li>
+<li><strong>生产力、剪辑、虚拟机、本地 AI</strong>：64GB（32GB×2），Intel 平台可考虑 6400 到 7200。</li>
+<li><strong>原则</strong>：容量优先于频率，双通道优先于单条。预算不够时，32GB 6000 CL36 比 16GB 7200 实用得多；想超频就买海力士 A-die、M-die 的可超频条，但日常开个 XMP/EXPO 已经够了。</li>
+</ul>
+<h2 id="part-5">显卡：专门画图的一队帮手</h2>
+<p>显卡是一队专门负责图像和并行计算的帮手：GPU 里有成百上千个计算单元，屏幕上的每一个像素、三维场景里的每一个三角面和纹理，都靠它同时算出来。显卡由 GPU 芯片、显存、供电电路、散热器和输出接口组成，负责游戏画面渲染、视频剪辑的编解码和特效、3D 建模渲染、本地 AI（大模型推理、AI 绘画）和多屏显示。</p>
+<p>集成在 CPU 里的核显共享系统内存，性能只够办公、看视频和轻度网游；要玩游戏或做图形、AI 工作，必须买独立显卡。</p>
+<h3>显卡的关键参数</h3>
+<p><strong>GPU 型号</strong>：例如 RTX 5060 Ti、RX 9060 XT，看的是芯片本身，不是板卡品牌。<strong>流处理器 / CUDA 核心</strong>：GPU 里的计算单元数量，越多并行能力越强；N 卡叫 CUDA 核心，A 卡叫流处理器，命名不同，数字不能直接比大小。</p>
+<p><strong>显存容量</strong>：8GB、12GB、16GB、24GB、32GB。1080p 游戏 8GB 够用；2K 建议 12GB 起步、16GB 更舒服；4K 看 16GB 以上；AI 和建模看显存容量，越大越好。<strong>显存位宽和带宽</strong>：位宽（128、192、256、512-bit）加显存类型（GDDR6、GDDR6X、GDDR7）决定带宽。显存容量不等于性能，两块都标 8GB 的卡，芯片和带宽可能差很多。</p>
+<p><strong>功耗（TGP）和供电接口</strong>：从 145W 的 RTX 5060 到 575W 的 RTX 5090，直接决定要配多大功率的电源和什么规格的机箱散热。<strong>长度和厚度</strong>：三风扇显卡常在 30 到 36cm，买之前量机箱的显卡限长。<strong>输出接口</strong>：DP 2.1、HDMI 2.1，接高刷新率显示器时要看清。<strong>技术特性</strong>：光线追踪、超分辨率和帧生成（NVIDIA 的 DLSS、AMD 的 FSR、Intel 的 XeSS），以及 NVIDIA 的 CUDA 生态。</p>
+<p>购买的第一原则：先定芯片型号（它决定性能），再选板卡厂（它决定散热、噪音、售后和价格）。同一颗芯片不同品牌的性能差别只有几个百分点。</p>
+<h3>显卡品牌梯队</h3>
+<p>先看芯片阵营：<strong>T0</strong> 是 NVIDIA（光追、AI 和生产力生态最全，驱动最稳）和 AMD（纯游戏性价比高，同价位显存更大）；<strong>T1</strong> 是 Intel Arc（入门价位便宜、显存给得足，但驱动和生态还在追赶）。</p>
+<p>再看板卡厂：</p>
+<ul>
+<li><strong>T0</strong>：华硕 ASUS（ROG STRIX、TUF、ATS）、微星 MSI（超龙、魔龙、万图师）、技嘉 GIGABYTE（超级雕、雪鹰、风魔）。</li>
+<li><strong>T1</strong>：七彩虹 COLORFUL（火神、Advanced、Ultra）、影驰 GALAX（名人堂、金属大师）、索泰 ZOTAC、蓝宝石 SAPPHIRE（A 卡主力）、讯景 XFX、瀚铠、映众 INNO3D、铭瑄 MAXSUN、盈通、万丽。</li>
+<li><strong>避坑</strong>：矿卡、翻新卡、整机只写“8G 独显”却不写芯片型号的；同一芯片的“豪华版”比“丐版”贵很多，性能只差一点点。</li>
+</ul>
+<p>T1 内部也有高低之分：七彩虹火神、影驰名人堂、索泰的高端系列偏旗舰；铭瑄、盈通、万丽偏性价比。差的是散热器用料、噪音、外观和售后，不是芯片性能。</p>
+<h3>显卡性能梯度排行</h3>
+<p>下面按 2026 年 12 月的 3DMark Steel Nomad 等公开跑分和常见 1440p 游戏评测整理，只表示档位。</p>
+<table>
+<thead>
+<tr>
+<th>档位</th>
+<th>代表型号（显存）</th>
+<th>适合什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T0 旗舰</td>
+<td>RTX 5090、RTX 5090 D、RTX 5090 D v2（32GB）</td>
+<td>4K 光追全开、AI 训练</td>
+</tr>
+<tr>
+<td>T1 高端</td>
+<td>RTX 5080（16GB）、RTX 4090（24GB）、RTX 5070 Ti（16GB）、RX 9070 XT（16GB）、RX 7900 XTX（24GB）</td>
+<td>4K 高刷、2K 极致</td>
+</tr>
+<tr>
+<td>T2 次高端</td>
+<td>RTX 5070（12GB）、RX 9070（16GB）、RX 9070 GRE（12GB）、RTX 4070 Ti SUPER（16GB）、RTX 4070 SUPER（12GB）、RX 7900 XT（20GB）</td>
+<td>2K 高画质高刷</td>
+</tr>
+<tr>
+<td>T3 主流</td>
+<td>RTX 5060 Ti 16GB / 8GB、RX 9060 XT 16GB / 8GB、RX 7800 XT、RX 7700 XT、RTX 4060 Ti</td>
+<td>2K 中高画质、1080p 高刷</td>
+</tr>
+<tr>
+<td>T4 入门</td>
+<td>RTX 5060（8GB）、RX 9060（8GB）、RTX 4060（8GB）、Intel Arc B580（12GB）、Arc B570（10GB）、RX 7600</td>
+<td>1080p 网游、1080p 中画质单机</td>
+</tr>
+<tr>
+<td>核显</td>
+<td>R7 8700G、R5 8600G 的 Radeon 核显，以及 Intel 的核显</td>
+<td>办公影音、轻度网游</td>
+</tr>
+</tbody>
+</table>
+<p>读法：N 卡强在光追、DLSS 帧生成和 CUDA 生产力生态；A 卡同价位显存更大，纯光栅游戏性价比高；Intel 卡价格最低，但驱动和游戏兼容要挑。同一档内越靠后越便宜，跨一档才有明显体感。同一芯片的 8GB 版和 16GB 版核心性能接近，差在显存，2K 以上建议直接选 16GB。2026 年的 3A 大作在 2K 高画质下，8GB 显存已经开始吃紧，买 2K 游戏卡尽量从 12GB 起步。</p>
+<p><a href="../assets/0-3/fig-5-gpu-ladder.svg"><img src="../assets/0-3/fig-5-gpu-ladder.svg" alt="图 5 显卡性能梯度：从 4K 旗舰到核显"></a></p>
+<h3>显卡的大众推荐标准</h3>
+<ul>
+<li><strong>不玩大型游戏、只办公</strong>：不买独立显卡，选带核显的 CPU（R5 8600G、R5 5600GT、i5-12400）。</li>
+<li><strong>1080p 网游</strong>（LOL、CS、瓦罗兰特）：RTX 5060 8GB、RX 9060 XT 8GB 或 16GB、Arc B580。</li>
+<li><strong>1080p 单机高画质、2K 主流</strong>（最主流的一档）：RTX 5060 Ti 16GB、RX 9060 XT 16GB。</li>
+<li><strong>2K 高刷、2K 光追</strong>：RTX 5070、RX 9070、RTX 5070 Ti、RX 9070 XT。</li>
+<li><strong>4K 高刷、AI 画图、视频渲染</strong>：RTX 5080、RTX 5090；AI 和建模认准 N 卡大显存，从 5070 Ti 16GB 起步。</li>
+</ul>
+<p>一句话默认：2K 游戏机买 5060 Ti 16GB 或 9060 XT 16GB 这一档；要光追和 AI 选 N 卡，只比游戏帧数选 A 卡；只玩 1080p 买 5060 或 9060 XT 这一档就够；不玩游戏就别买独显。</p>
+<h2 id="part-6">硬盘：大容量文件柜</h2>
+<p>硬盘相当于办公室中的大容量存储柜，用来保存文件、电影、游戏、图片、操作系统等等。当双击运行一个文件时，CPU 就会把它从磁盘中搬运到内存中。</p>
+<p>硬盘分两种。固态硬盘（SSD）没有机械部件，用闪存颗粒存数据，随机读写快，开机、打开软件、加载游戏都在几秒内，装系统和软件必须用它。机械硬盘（HDD）是盘片加磁头，便宜、容量大，但速度慢，只适合存电影、做备份和放冷数据。固态的接口形态有 2.5 寸 SATA（上限约 550MB/s）和 M.2 NVMe（直接插在主板上，PCIe 4.0 可达 7000MB/s，PCIe 5.0 可达 14000MB/s 以上）；机械硬盘一般是 3.5 寸。</p>
+<h3>硬盘的关键参数</h3>
+<p><strong>容量</strong>：1TB、2TB、4TB，系统盘 1TB 起步，游戏多就直接 2TB。<strong>速度</strong>：顺序读写（MB/s）决定复制大文件的速度；4K 随机读写（IOPS）才决定开机、开软件和加载游戏的真实体验，看评测不要只盯着标称的 7000MB/s。</p>
+<p><strong>闪存颗粒</strong>：TLC 和 QLC。TLC 寿命更长、缓存外写入更稳；QLC 便宜，但写入掉速明显，不建议当系统盘。<strong>独立缓存</strong>：有 DRAM 缓存的盘长时间写入更稳；无缓盘靠借用内存（HMB），日常使用也够。<strong>主控与散热</strong>：PCIe 5.0 固态发热大，需要主板马甲或自带散热片。<strong>寿命和质保</strong>：看 TBW（总写入量）和质保年限，选大厂 5 年质保；杂牌标称速度很高，但掉盘风险大。</p>
+<p><strong>机械硬盘</strong>：看转速（5400 或 7200 转）、缓存、是否 CMR（垂直记录）。避开 SMR（叠瓦盘），它写入慢，不适合做系统盘和频繁写入。</p>
+<h3>硬盘品牌梯队</h3>
+<ul>
+<li><strong>固态 T0</strong>（原厂颗粒加自研主控）：三星 Samsung（990 PRO、9100 PRO 等）、西部数据 WD（SN850X、SN7100 等）、铠侠 Kioxia、英睿达 Crucial（T500、T710）、SK 海力士、致态 ZHITAI（TiPlus7100、TiPro7000 等）。</li>
+<li><strong>固态 T1</strong>（性价比与二线）：雷克沙 Lexar、金士顿 Kingston、宏碁掠夺者 Predator、光威 Gloway、阿斯加特、宇瞻、创见。</li>
+<li><strong>机械硬盘</strong>：T0 是西部数据 WD、希捷 Seagate；T1 是东芝 Toshiba。</li>
+<li><strong>避坑</strong>：不标颗粒的“PCIe 5.0 固态”、二手拆机盘、QLC 当系统盘、SMR 叠瓦盘、没牌子的移动硬盘。</li>
+</ul>
+<h3>硬盘的大众推荐标准</h3>
+<ul>
+<li><strong>系统盘、软件加主力游戏</strong>：1TB PCIe 4.0 TLC（大众默认）。</li>
+<li><strong>游戏多、素材多</strong>：2TB PCIe 4.0，性价比最高。</li>
+<li><strong>生产力、大文件剪辑</strong>：2TB 或 4TB PCIe 4.0；追求极限速度再上 PCIe 5.0，主板要有 5.0 的 M.2 插槽并配散热。</li>
+<li><strong>资料备份、电影仓库</strong>：4TB 7200 转 CMR 机械硬盘，或者移动硬盘、NAS。</li>
+<li><strong>原则</strong>：一台电脑至少要有 1 块 NVMe 固态当系统盘；机械盘只放不常打开的大文件；买之前数一下主板有几个 M.2 插槽。</li>
+</ul>
+<h2 id="part-7">散热器：给 CPU 降温的空调</h2>
+<p>CPU 工作时会把电能变成热，温度过高就会撞上“温度墙”自动降频，性能打折扣。散热器负责把热量从 CPU 表面搬走：硅脂填满缝隙，底座和热管把热吸走，鳍片把热散开，风扇再把热吹出机箱。机箱里的风道（前进后出、下进上出）也决定散热效果。</p>
+<p>常见类型有三种：下压式风冷很矮，适合小机箱和低功耗 CPU；塔式风冷分单塔 4 到 6 热管、双塔 6 到 7 热管，是主流选择，便宜、耐用、不会漏液；一体式水冷有 120、240、280、360、420 冷排，把热量带到机箱顶部或前部，外观好、压高功耗 CPU 强，但有水泵噪音、冷液损耗和漏液风险，质保一般 3 到 6 年。</p>
+<h3>散热器的关键参数</h3>
+<p><strong>解热功耗</strong>是厂家标称能压多少瓦，例如 150W、220W、280W。此外还要看热管数量和直径、鳍片面积、底座工艺（直触或镜面），风扇尺寸、转速、噪音（dB）、是否支持 PWM 温控和灯效。</p>
+<p><strong>高度</strong>：塔式风冷常见 155 到 165mm，要和机箱的散热器限高对照，高马甲内存还要确认风扇会不会顶到。<strong>水冷</strong>：看冷排尺寸和能装的安装位（顶部 360 或前部 360）、冷头灯效、质保年限。</p>
+<h3>散热器品牌梯队</h3>
+<ul>
+<li><strong>T0</strong>：猫头鹰 Noctua（风冷静音标杆，价格高）、利民 Thermalright（性价比标杆，PA120、FC140、PS120 等）、九州风神 DeepCool（冰立方、阿萨辛、冰堡垒）、酷冷至尊 Cooler Master。</li>
+<li><strong>T1</strong>：瓦尔基里 Valkyrie（水冷性价比）、超频三 PCCOOLER、乔思伯 JONSBO、雅浚 ProArtist、ID-COOLING、恩杰 NZXT、追风者 Phanteks。</li>
+</ul>
+<p>风冷看利民、九州风神、猫头鹰、酷冷；水冷看瓦尔基里、利民、九州风神、酷冷、恩杰。同价位下风冷比水冷安静、耐用；水冷胜在颜值和瞬间压住高功耗。</p>
+<h3>散热器的大众推荐标准</h3>
+<ul>
+<li><strong>65W 及以下</strong>（i5-12400、R5 5600GT、R5 8600G）：原装散热器或百元级 4 热管单塔。</li>
+<li><strong>65 到 150W</strong>（R5 7500F、R5 9600X、R7 9700X、i5-14600K）：6 热管单塔或双塔风冷（PA120 级）。</li>
+<li><strong>150 到 250W</strong>（R7 9800X3D、R9 9950X、Ultra 7 265K、i9-14900K）：双塔 6 到 7 热管（FC140 级）或 240、360 水冷。</li>
+<li><strong>250W 以上超频</strong>（Ultra 9 285K、R9 9950X3D 满载）：360 水冷或旗舰双塔，再加机箱前进后出的风道。</li>
+</ul>
+<p>一句话默认：绝大多数人买一个 6 热管双塔风冷就够了，省下的钱给显卡；只有上高端 CPU 或想要海景房颜值，才选 360 水冷。</p>
+<h2 id="part-8">电源：办公室的配电房</h2>
+<p>电源把插座里的 220V 交流电，转换成主板、显卡、硬盘能用的 12V、5V、3.3V 直流电。它不提升性能，但电源不稳会蓝屏、重启、掉盘，最坏时烧坏硬件，是整机里最不能省的部件。</p>
+<h3>电源的关键参数</h3>
+<p><strong>额定功率（W）</strong>：能长期稳定输出的功率，例如 550W、650W、750W、850W、1000W、1200W。<strong>80 Plus 认证</strong>：转换效率等级，白牌、铜牌、金牌、白金牌、钛金牌依次升高，效率越高越省电、发热越低；也可以参考更严格的 Cybenetics 认证。</p>
+<p><strong>模组类型</strong>：直出（线是焊死的，便宜）、半模组、全模组（线材按需插，理线方便）。<strong>ATX 3.1 与 PCIe 5.1</strong>：支持新显卡的 12V-2×6 供电接口，能扛住显卡的瞬时功耗尖峰；2026 年配新显卡建议选 ATX 3.1。</p>
+<p><strong>+12V 输出</strong>：给 CPU 和显卡供电的那一路，是最核心的参数，看 12V 输出电流和功率。<strong>电容与保护</strong>：日系电容更好，完整的保护包括过压（OVP）、欠压（UVP）、过流（OCP）、过功率（OPP）、短路（SCP）。<strong>尺寸</strong>：ATX 电源常见长度 140 到 160mm，1200W 高端款可达 200mm，要看机箱电源仓限长。<strong>质保</strong>：T0 品牌常见 7 到 12 年，其他 3 到 5 年。</p>
+<h3>电源品牌梯队</h3>
+<ul>
+<li><strong>T0</strong>：海韵 Seasonic、振华 Super Flower、台达 Delta、全汉 FSP、酷冷至尊 Cooler Master。</li>
+<li><strong>T1</strong>：长城 Great Wall、航嘉 Huntkey、鑫谷 Segotep、先马 SAMA、安钛克 Antec、利民 Thermalright、追风者 Phanteks、微星 MSI、华硕 ROG。</li>
+<li><strong>避坑</strong>：标着“额定 1000W”却只卖几十块的杂牌、虚标功率、没有 3C 认证、二手拆机电源、只靠灯效吸引人的网红电源。</li>
+</ul>
+<h3>电源的大众推荐标准</h3>
+<ul>
+<li><strong>RTX 5060、RX 9060、5060 Ti、9060 XT 级</strong>：550 到 650W 金牌。</li>
+<li><strong>RTX 5070、RX 9070 级</strong>：650 到 750W 金牌。</li>
+<li><strong>RTX 5070 Ti、RX 9070 XT、RTX 5080 级</strong>：750 到 850W 金牌（ATX 3.1）。</li>
+<li><strong>RTX 5090 级</strong>：1000 到 1200W 白金牌。</li>
+<li><strong>核显或入门办公机</strong>：300 到 450W 铜牌或金牌就够。</li>
+</ul>
+<p>原则是：整机满载功耗乘以 1.3 到 1.5 来选瓦数，留出余量。大众选 650W 或 750W 金牌全模组，高端选 850W 以上 ATX 3.1 金牌。</p>
+<h2 id="part-9">机箱：装下所有部件的房子</h2>
+<p>机箱是装下所有部件的房子：决定能装多大的主板、多长的显卡、多高的散热器、几个风扇和冷排，也决定风道、防尘、静音和外观。它是八件里唯一不影响性能（除了散热）的部件，但买错了装不进去最麻烦。</p>
+<h3>机箱的关键参数</h3>
+<p><strong>支持板型</strong>：ATX、M-ATX、ITX、E-ATX。<strong>限位</strong>：显卡限长（mm）、散热器限高（mm）、水冷排位（前部或顶部装 240、280、360）。<strong>硬盘位</strong>：3.5 寸几个、2.5 寸几个。</p>
+<p><strong>风道和风扇位</strong>：前面板是不是网孔，前部 2 到 3 个 120 或 140mm、顶部 2 个、后部 1 个风扇位，是否预装风扇。<strong>前置接口</strong>：USB 3.0 和 Type-C 的速度、开机键位置。<strong>结构和外观</strong>：侧透玻璃、海景房（双舱或背插）、电源下置或侧置、背线空间、显卡能不能竖装。<strong>尺寸和重量</strong>：放在桌上还是桌下，先量好位置。</p>
+<h3>机箱品牌梯队</h3>
+<ul>
+<li><strong>T0</strong>：联力 Lian Li、追风者 Phanteks、酷冷至尊 Cooler Master、乔思伯 JONSBO、分形工艺 Fractal Design、迎广 InWin。</li>
+<li><strong>T1</strong>：先马 SAMA、爱国者 aigo、航嘉 Huntkey、鑫谷 Segotep、安钛克 Antec、九州风神 DeepCool。</li>
+<li><strong>避坑</strong>：前面板全封闭的“闷罐”海景房（热量排不出去）、显卡几乎顶到前面的小机箱、没有 Type-C 的机箱。</li>
+</ul>
+<p>机箱是主观审美件，T1 和 T0 的差别主要在钣金厚度、细节做工和设计。别为灯效和品牌多花钱，把钱花在风道合理、尺寸合适的箱子上。</p>
+<h3>机箱的大众推荐标准</h3>
+<p>大众选法：M-ATX 或 ATX 中塔，前面板网孔，支持 360 冷排（即使现在用风冷，以后换水冷也不用换箱），显卡限长大于等于你的显卡长度加 30mm，散热器限高大于等于 165mm，至少带 2 到 3 个预装风扇位。第一次装机不建议 ITX 小机箱：零件贵、限高限长、走线难。</p>
+<h2 id="part-10">八大件速查表</h2>
+<p><a href="../assets/0-3/fig-6-brand-tiers.svg"><img src="../assets/0-3/fig-6-brand-tiers.svg" alt="图 6 八大件品牌梯队与大众推荐速览"></a></p>
+<table>
+<thead>
+<tr>
+<th>部件</th>
+<th>主要职责</th>
+<th>品牌 T0</th>
+<th>品牌 T1</th>
+<th>大众推荐标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td>运算与控制</td>
+<td>Intel、AMD</td>
+<td>国产（龙芯、兆芯、海光等）</td>
+<td>办公带核显 12400 / 5600GT；游戏 9600X / 9800X3D；生产力 9900X / 265K</td>
+</tr>
+<tr>
+<td>主板</td>
+<td>连接与供电的骨架</td>
+<td>华硕、微星、技嘉</td>
+<td>华擎、铭瑄、七彩虹、影驰、映泰、昂达</td>
+<td>不超频选 B 系；旗舰 CPU 和超频选 X / Z 系</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>运行时的办公桌</td>
+<td>金士顿、英睿达、芝奇、海盗船、威刚</td>
+<td>金百达、光威、阿斯加特、宏碁掠夺者、十铨、宇瞻、雷克沙</td>
+<td>32GB（16×2）DDR5 6000 CL30</td>
+</tr>
+<tr>
+<td>显卡</td>
+<td>图形与并行计算</td>
+<td>芯片 NVIDIA、AMD；板卡华硕、微星、技嘉</td>
+<td>芯片 Intel Arc；板卡七彩虹、影驰、索泰、蓝宝石、讯景、瀚铠、映众、铭瑄等</td>
+<td>1080p 5060 / 9060 XT；2K 5060 Ti 16G / 9060 XT 16G；2K 高刷 5070 Ti / 9070 XT</td>
+</tr>
+<tr>
+<td>硬盘</td>
+<td>长期保存文件的柜子</td>
+<td>固态三星、西数、铠侠、英睿达、海力士、致态；机械西数、希捷</td>
+<td>固态雷克沙、金士顿、宏碁掠夺者、光威等；机械东芝</td>
+<td>1TB 起 PCIe 4.0 TLC，游戏多上 2TB；冷数据 4TB CMR 机械盘</td>
+</tr>
+<tr>
+<td>散热器</td>
+<td>给 CPU 降温的空调</td>
+<td>猫头鹰、利民、九州风神、酷冷至尊</td>
+<td>瓦尔基里、超频三、乔思伯、雅浚、ID-COOLING、恩杰、追风者</td>
+<td>150W 以内 6 热管双塔风冷；250W 以上 360 水冷</td>
+</tr>
+<tr>
+<td>电源</td>
+<td>整机的配电房</td>
+<td>海韵、振华、台达、全汉、酷冷至尊</td>
+<td>长城、航嘉、鑫谷、先马、安钛克、利民、追风者、微星、华硕 ROG</td>
+<td>650 / 750W 金牌全模组；高端 850W 以上 ATX 3.1</td>
+</tr>
+<tr>
+<td>机箱</td>
+<td>装下所有部件的房子</td>
+<td>联力、追风者、酷冷至尊、乔思伯、分形工艺、迎广</td>
+<td>先马、爱国者、航嘉、鑫谷、安钛克、九州风神</td>
+<td>网孔中塔，支持 360 冷排，显卡限长留 30mm 余量</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-11">三档示范配置：只看性能档位，不写价格</h2>
+<p>以 2026 年 12 月的常见零件举例，价格会浮动，按档位对位即可。</p>
+<ul>
+<li><strong>入门办公</strong>（核显，不买独显）：CPU 选 R5 5600GT 或 i5-12400；主板 A520M、B550M 或 H610M、B760M；内存 16GB（8GB×2）DDR4 或 DDR5 5600；硬盘 1TB PCIe 3.0 或 4.0 固态；散热用原装或 4 热管单塔；电源 450W 铜牌；机箱 M-ATX。适合文档、网课、影音、轻度网游。</li>
+<li><strong>主流 2K 游戏</strong>：CPU 选 R5 9600X 或 R5 7500F；主板 B650M 或 B850M；内存 32GB（16GB×2）DDR5 6000 CL30；显卡 RTX 5060 Ti 16GB 或 RX 9060 XT 16GB；硬盘 1TB PCIe 4.0 固态；散热 6 热管双塔风冷；电源 650 到 750W 金牌；机箱网孔中塔。适合 2K 主流画质和 1080p 高刷。</li>
+<li><strong>高端 2K 高刷或 4K</strong>：CPU 选 R7 9800X3D；主板 B850 或 X870；内存 32GB DDR5 6000 CL30；显卡 RTX 5070 Ti、RX 9070 XT 或 RTX 5080；硬盘 2TB PCIe 4.0 固态；散热 360 水冷或旗舰双塔；电源 850W 金牌 ATX 3.1；机箱风道中塔或海景房。适合 2K 240Hz 和 4K 高画质。</li>
+<li><strong>生产力工作站</strong>：CPU 选 R9 9950X 或 Ultra 9 285K；主板 X870E 或 Z890；内存 64GB（32GB×2）DDR5；显卡 RTX 5070 Ti 16GB 或 RTX 5080；硬盘 2TB 系统盘加 4TB 数据盘；散热 360 水冷；电源 1000W 白金牌；机箱大中塔。适合渲染、剪辑、编译、本地 AI。</li>
+</ul>
+<p><a href="../assets/0-3/fig-7-build-tiers.svg"><img src="../assets/0-3/fig-7-build-tiers.svg" alt="图 7 四档示范配置的性能搭配"></a></p>
+<h2 id="part-12">装机顺序与收尾</h2>
+<p>主板平放在桌上，依次装上 CPU、M.2 固态、内存（听到咔哒声）、散热器（涂硅脂、撕掉底座保护膜），再整体装进机箱；然后装电源，装显卡，接好 24pin 主板供电、CPU 8pin 供电、显卡供电和机箱前面板跳线。第一次通电先进 BIOS 打开 XMP 或 EXPO，确认内存频率对了，再用安装 U 盘把系统装到固态硬盘里。装完后用烤机软件跑十来分钟，看 CPU 和显卡温度有没有撞墙、风扇噪音能不能接受。</p>
+<p>回到开头那句话：硬件价格天天变，但方法不变。先确定这台电脑主要做什么，再定 CPU 和显卡的档位，其余六件做到不拖后腿、不超配、电源不将就。这样不管价格怎么涨跌，买到的都是一台适合自己、不花冤枉钱的电脑。</p>
+</div>
+    <nav class="pager" aria-label="继续阅读"><a href="../category-computer-basics.html">计算机基础分类</a><a href="../posts/how-computers-work.html"><small>下一篇 →</small>计算机是什么，如何工作的？</a></nav>
+  </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">八大件分别是什么</a><a href="#part-2">CPU：核心打工人</a><a href="#part-3">主板：整台电脑的地基</a><a href="#part-4">内存条：办公桌</a><a href="#part-5">显卡：专门画图的一队帮手</a><a href="#part-6">硬盘：大容量文件柜</a><a href="#part-7">散热器：给 CPU 降温的空调</a><a href="#part-8">电源：办公室的配电房</a><a href="#part-9">机箱：装下所有部件的房子</a><a href="#part-10">八大件速查表</a><a href="#part-11">三档示范配置：只看性能档位，不写价格</a><a href="#part-12">装机顺序与收尾</a></details></main>
+<footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
+<dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">
+  <form method="dialog"><button class="hina-close" aria-label="关闭">×</button></form>
+  <img width="130" src="../assets/hina.svg" alt="空崎日奈">
+  <h2 id="greeting">辛苦了，老师。</h2><p>忙里也要记得喝口茶。剩下的代码，明天再一起慢慢看吧。</p><small>—— 空崎日奈</small>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 4 CPU 性能梯度：游戏向与生产力向">
+  <title>图 4 CPU 性能梯度：游戏向与生产力向</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <text x="192" y="48" class="sans" font-size="12.5" font-weight="600" fill="#675473">游戏向代表（单核 + L3 缓存）</text>
+  <text x="548" y="48" class="sans" font-size="12.5" font-weight="600" fill="#675473">生产力向代表（渲染 · 编译 · 多开）</text>
+
+  <!-- T0 -->
+  <rect x="40" y="64" width="140" height="78" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="56" y="96" class="serif" font-size="22" font-weight="700" fill="#302b38">T0</text>
+  <text x="56" y="118" class="sans" font-size="10.5" fill="#6d6374">旗舰 · 4K 高刷</text>
+  <text x="56" y="133" class="sans" font-size="10.5" fill="#6d6374">重度创作</text>
+
+  <rect x="192" y="64" width="340" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="208" y="96" class="sans" font-size="13" fill="#4a4152">R7 9850X3D · R7 9800X3D</text>
+  <text x="208" y="118" class="sans" font-size="13" fill="#4a4152">R9 9950X3D · R9 9950X3D2</text>
+
+  <rect x="548" y="64" width="364" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="564" y="96" class="sans" font-size="13" fill="#4a4152">R9 9950X3D · R9 9950X · R9 9900X</text>
+  <text x="564" y="118" class="sans" font-size="13" fill="#4a4152">Ultra 9 285K · i9-14900K / 14900KS</text>
+
+  <!-- T1 -->
+  <rect x="40" y="152" width="140" height="78" rx="12" fill="#ffffff" stroke="#eee5f0" stroke-width="1.5"/>
+  <text x="56" y="184" class="serif" font-size="22" font-weight="700" fill="#302b38">T1</text>
+  <text x="56" y="206" class="sans" font-size="10.5" fill="#6d6374">高端 · 2K 高刷</text>
+  <text x="56" y="221" class="sans" font-size="10.5" fill="#6d6374">剪辑建模</text>
+
+  <rect x="192" y="152" width="340" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="208" y="184" class="sans" font-size="13" fill="#4a4152">R7 9700X · R7 7800X3D</text>
+  <text x="208" y="206" class="sans" font-size="13" fill="#4a4152">i7-14700K · Ultra 7 270K Plus</text>
+
+  <rect x="548" y="152" width="364" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="564" y="184" class="sans" font-size="13" fill="#4a4152">Ultra 7 270K Plus · Ultra 7 265K</text>
+  <text x="564" y="206" class="sans" font-size="13" fill="#4a4152">i7-14700K · R9 7950X · R9 7900X</text>
+
+  <!-- T2 -->
+  <rect x="40" y="240" width="140" height="78" rx="12" fill="#ffffff" stroke="#eee5f0" stroke-width="1.5"/>
+  <text x="56" y="272" class="serif" font-size="22" font-weight="700" fill="#302b38">T2</text>
+  <text x="56" y="294" class="sans" font-size="10.5" fill="#6d6374">主流 · 2K 主流游戏</text>
+  <text x="56" y="309" class="sans" font-size="10.5" fill="#6d6374">日常生产力</text>
+
+  <rect x="192" y="240" width="340" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="208" y="272" class="sans" font-size="13" fill="#4a4152">R5 9600X · R5 7500F · R5 7500X3D</text>
+  <text x="208" y="294" class="sans" font-size="13" fill="#4a4152">i5-14600K · Ultra 5 250K Plus · i5-13600K</text>
+
+  <rect x="548" y="240" width="364" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="564" y="272" class="sans" font-size="13" fill="#4a4152">i5-14600K · Ultra 5 250K Plus</text>
+  <text x="564" y="294" class="sans" font-size="13" fill="#4a4152">Ultra 5 245K · R5 9600X</text>
+
+  <!-- T3 -->
+  <rect x="40" y="328" width="140" height="78" rx="12" fill="#ffffff" stroke="#eee5f0" stroke-width="1.5"/>
+  <text x="56" y="360" class="serif" font-size="22" font-weight="700" fill="#302b38">T3</text>
+  <text x="56" y="382" class="sans" font-size="10.5" fill="#6d6374">入门 · 1080p 网游</text>
+  <text x="56" y="397" class="sans" font-size="10.5" fill="#6d6374">办公</text>
+
+  <rect x="192" y="328" width="340" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="208" y="360" class="sans" font-size="13" fill="#4a4152">R5 5600 · i5-12400F · i5-13490F</text>
+  <text x="208" y="382" class="sans" font-size="13" fill="#4a4152">i5-14400F · Ultra 5 225F · Ultra 3 205</text>
+
+  <rect x="548" y="328" width="364" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="564" y="360" class="sans" font-size="13" fill="#4a4152">i5-13490F · i5-14400F · Ultra 5 225F</text>
+  <text x="564" y="382" class="sans" font-size="13" fill="#4a4152">R5 5600</text>
+
+  <!-- 核显 -->
+  <rect x="40" y="416" width="140" height="78" rx="12" fill="#ffffff" stroke="#eee5f0" stroke-width="1.5"/>
+  <text x="56" y="448" class="serif" font-size="18" font-weight="700" fill="#302b38">核显档</text>
+  <text x="56" y="470" class="sans" font-size="10.5" fill="#6d6374">不配独显</text>
+  <text x="56" y="485" class="sans" font-size="10.5" fill="#6d6374">办公影音</text>
+
+  <rect x="192" y="416" width="340" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="208" y="448" class="sans" font-size="13" fill="#4a4152">R5 5600GT · R5 5500GT · R5 8600G</text>
+  <text x="208" y="470" class="sans" font-size="13" fill="#4a4152">R7 8700G · i5-12400（带核显）</text>
+
+  <rect x="548" y="416" width="364" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="564" y="448" class="sans" font-size="13" fill="#4a4152">同左：不配独立显卡</text>
+  <text x="564" y="470" class="sans" font-size="13" fill="#4a4152">靠核显点亮，办公影音够用</text>
+
+  <text x="480" y="534" text-anchor="middle" class="sans" font-size="14" fill="#6d6374">图 4　CPU 性能梯度：游戏向与生产力向（2026 年 12 月参考）</text>
+</svg>

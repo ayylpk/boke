@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-label="图 5 显卡性能梯度：从 4K 旗舰到核显">
+  <title>图 5 显卡性能梯度：从 4K 旗舰到核显</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="620" rx="16" fill="#fdf9fb"/>
+
+  <text x="40" y="46" class="sans" font-size="12.5" font-weight="600" fill="#675473">显卡性能梯度（3DMark Steel Nomad 等公开跑分，2026 年 12 月参考）</text>
+
+  <!-- T0 -->
+  <rect x="40" y="62" width="140" height="72" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="56" y="92" class="serif" font-size="21" font-weight="700" fill="#302b38">T0 旗舰</text>
+  <text x="56" y="114" class="sans" font-size="10.5" fill="#6d6374">4K 光追全开 · AI 训练</text>
+
+  <rect x="192" y="62" width="720" height="72" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="208" y="92" class="sans" font-size="13" fill="#4a4152">RTX 5090 · RTX 5090 D · RTX 5090 D v2</text>
+  <text x="208" y="114" class="sans" font-size="12" fill="#6d6374">32GB GDDR7 ｜ 4K 光追全开、AI 训练</text>
+
+  <!-- T1 -->
+  <rect x="40" y="142" width="140" height="72" rx="12" fill="#ffffff" stroke="#eee5f0" stroke-width="1.5"/>
+  <text x="56" y="172" class="serif" font-size="21" font-weight="700" fill="#302b38">T1 高端</text>
+  <text x="56" y="194" class="sans" font-size="10.5" fill="#6d6374">4K 高刷 · 2K 极致</text>
+
+  <rect x="192" y="142" width="720" height="72" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="208" y="172" class="sans" font-size="13" fill="#4a4152">RTX 5080 · RTX 4090 · RTX 5070 Ti · RX 9070 XT · RX 7900 XTX</text>
+  <text x="208" y="194" class="sans" font-size="12" fill="#6d6374">16–24GB ｜ 4K 高刷、2K 极致</text>
+
+  <!-- T2 -->
+  <rect x="40" y="222" width="140" height="72" rx="12" fill="#ffffff" stroke="#eee5f0" stroke-width="1.5"/>
+  <text x="56" y="252" class="serif" font-size="21" font-weight="700" fill="#302b38">T2 次高端</text>
+  <text x="56" y="274" class="sans" font-size="10.5" fill="#6d6374">2K 高画质高刷</text>
+
+  <rect x="192" y="222" width="720" height="72" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="208" y="252" class="sans" font-size="12.5" fill="#4a4152">RTX 5070 · RX 9070 · RX 9070 GRE · RTX 4070 Ti SUPER · RTX 4070 SUPER · RX 7900 XT</text>
+  <text x="208" y="274" class="sans" font-size="12" fill="#6d6374">12–20GB ｜ 2K 高画质高刷</text>
+
+  <!-- T3 -->
+  <rect x="40" y="302" width="140" height="72" rx="12" fill="#ffffff" stroke="#eee5f0" stroke-width="1.5"/>
+  <text x="56" y="332" class="serif" font-size="21" font-weight="700" fill="#302b38">T3 主流</text>
+  <text x="56" y="354" class="sans" font-size="10.5" fill="#6d6374">2K 中高 · 1080p 高刷</text>
+
+  <rect x="192" y="302" width="720" height="72" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="208" y="332" class="sans" font-size="13" fill="#4a4152">RTX 5060 Ti 16/8GB · RX 9060 XT 16/8GB · RX 7800 XT · RX 7700 XT · RTX 4060 Ti</text>
+  <text x="208" y="354" class="sans" font-size="12" fill="#6d6374">8–16GB ｜ 2K 中高画质、1080p 高刷</text>
+
+  <!-- T4 -->
+  <rect x="40" y="382" width="140" height="72" rx="12" fill="#ffffff" stroke="#eee5f0" stroke-width="1.5"/>
+  <text x="56" y="412" class="serif" font-size="21" font-weight="700" fill="#302b38">T4 入门</text>
+  <text x="56" y="434" class="sans" font-size="10.5" fill="#6d6374">1080p 网游 · 中画质</text>
+
+  <rect x="192" y="382" width="720" height="72" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="208" y="412" class="sans" font-size="13" fill="#4a4152">RTX 5060 · RX 9060 · RTX 4060 · Arc B580 · Arc B570 · RX 7600</text>
+  <text x="208" y="434" class="sans" font-size="12" fill="#6d6374">8–12GB ｜ 1080p 网游、中画质单机</text>
+
+  <!-- 核显 -->
+  <rect x="40" y="462" width="140" height="72" rx="12" fill="#ffffff" stroke="#eee5f0" stroke-width="1.5"/>
+  <text x="56" y="492" class="serif" font-size="19" font-weight="700" fill="#302b38">核显</text>
+  <text x="56" y="514" class="sans" font-size="10.5" fill="#6d6374">办公影音 · 轻网游</text>
+
+  <rect x="192" y="462" width="720" height="72" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="208" y="492" class="sans" font-size="13" fill="#4a4152">R7 8700G / R5 8600G 的 Radeon 核显 · Intel 核显</text>
+  <text x="208" y="514" class="sans" font-size="12" fill="#6d6374">共享内存 ｜ 办公、影音、轻度网游</text>
+
+  <text x="480" y="572" text-anchor="middle" class="sans" font-size="12.5" fill="#6d6374">同一档内越靠后越便宜，跨一档才有明显体感；2K 以上优先选 12GB 以上显存</text>
+  <text x="480" y="598" text-anchor="middle" class="sans" font-size="14" fill="#6d6374">图 5　显卡性能梯度：从 4K 旗舰到核显</text>
+</svg>

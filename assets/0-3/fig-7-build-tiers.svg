@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="530" viewBox="0 0 960 530" role="img" aria-label="图 7 四档示范配置：按性能档位对号入座">
+  <title>图 7 四档示范配置：按性能档位对号入座</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="530" rx="16" fill="#fdf9fb"/>
+
+  <!-- 卡 1 入门办公 -->
+  <rect x="40" y="44" width="208" height="410" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="76" class="serif" font-size="17" font-weight="700" fill="#302b38">入门办公</text>
+  <text x="56" y="95" class="sans" font-size="10.5" fill="#6d6374">核显 · 文档 / 网课 / 影音</text>
+  <line x1="56" y1="106" x2="232" y2="106" stroke="#eee5f0" stroke-width="1"/>
+  <text x="56" y="128" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">CPU</text>
+  <text x="56" y="146" class="sans" font-size="12" fill="#4a4152">R5 5600GT / i5-12400</text>
+  <text x="56" y="170" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">显卡</text>
+  <text x="56" y="188" class="sans" font-size="12" fill="#4a4152">不买独显，用核显</text>
+  <text x="56" y="226" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">内存</text>
+  <text x="56" y="244" class="sans" font-size="12" fill="#4a4152">16GB（8G×2）DDR4</text>
+  <text x="56" y="266" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">硬盘</text>
+  <text x="56" y="284" class="sans" font-size="12" fill="#4a4152">1TB PCIe 3.0 / 4.0</text>
+  <text x="56" y="308" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">主板</text>
+  <text x="56" y="326" class="sans" font-size="12" fill="#4a4152">B550M / H610M / B760M</text>
+  <text x="56" y="348" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">散热</text>
+  <text x="56" y="366" class="sans" font-size="12" fill="#4a4152">原装 / 4 热管单塔</text>
+  <text x="56" y="388" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">电源</text>
+  <text x="56" y="406" class="sans" font-size="12" fill="#4a4152">450W 铜牌</text>
+  <text x="56" y="428" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">机箱</text>
+  <text x="56" y="446" class="sans" font-size="12" fill="#4a4152">M-ATX 机箱</text>
+
+  <!-- 卡 2 主流 2K 游戏 -->
+  <rect x="264" y="44" width="208" height="410" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="280" y="76" class="serif" font-size="17" font-weight="700" fill="#302b38">主流 2K 游戏</text>
+  <text x="280" y="95" class="sans" font-size="10.5" fill="#6d6374">2K 主流画质 · 1080p 高刷</text>
+  <line x1="280" y1="106" x2="456" y2="106" stroke="#eee5f0" stroke-width="1"/>
+  <text x="280" y="128" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">CPU</text>
+  <text x="280" y="146" class="sans" font-size="12" fill="#4a4152">R5 9600X / R5 7500F</text>
+  <text x="280" y="170" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">显卡</text>
+  <text x="280" y="188" class="sans" font-size="12" fill="#4a4152">RTX 5060 Ti 16GB</text>
+  <text x="280" y="205" class="sans" font-size="12" fill="#4a4152">RX 9060 XT 16GB</text>
+  <text x="280" y="226" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">内存</text>
+  <text x="280" y="244" class="sans" font-size="12" fill="#4a4152">32GB（16×2）DDR5 6000</text>
+  <text x="280" y="266" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">硬盘</text>
+  <text x="280" y="284" class="sans" font-size="12" fill="#4a4152">1TB PCIe 4.0 TLC 固态</text>
+  <text x="280" y="308" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">主板</text>
+  <text x="280" y="326" class="sans" font-size="12" fill="#4a4152">B650M / B850M</text>
+  <text x="280" y="348" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">散热</text>
+  <text x="280" y="366" class="sans" font-size="12" fill="#4a4152">6 热管双塔风冷</text>
+  <text x="280" y="388" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">电源</text>
+  <text x="280" y="406" class="sans" font-size="12" fill="#4a4152">650–750W 金牌</text>
+  <text x="280" y="428" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">机箱</text>
+  <text x="280" y="446" class="sans" font-size="12" fill="#4a4152">网孔中塔（ATX / M-ATX）</text>
+
+  <!-- 卡 3 高端 2K / 4K -->
+  <rect x="488" y="44" width="208" height="410" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="504" y="76" class="serif" font-size="17" font-weight="700" fill="#302b38">高端 2K / 4K</text>
+  <text x="504" y="95" class="sans" font-size="10.5" fill="#6d6374">2K 240Hz · 4K 高画质</text>
+  <line x1="504" y1="106" x2="680" y2="106" stroke="#e5d9e8" stroke-width="1"/>
+  <text x="504" y="128" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">CPU</text>
+  <text x="504" y="146" class="sans" font-size="12" fill="#4a4152">R7 9800X3D</text>
+  <text x="504" y="170" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">显卡</text>
+  <text x="504" y="188" class="sans" font-size="12" fill="#4a4152">RTX 5070 Ti</text>
+  <text x="504" y="205" class="sans" font-size="12" fill="#4a4152">RX 9070 XT / RTX 5080</text>
+  <text x="504" y="226" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">内存</text>
+  <text x="504" y="244" class="sans" font-size="12" fill="#4a4152">32GB（16×2）DDR5 6000</text>
+  <text x="504" y="266" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">硬盘</text>
+  <text x="504" y="284" class="sans" font-size="12" fill="#4a4152">2TB PCIe 4.0 TLC 固态</text>
+  <text x="504" y="308" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">主板</text>
+  <text x="504" y="326" class="sans" font-size="12" fill="#4a4152">B850 / X870</text>
+  <text x="504" y="348" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">散热</text>
+  <text x="504" y="366" class="sans" font-size="12" fill="#4a4152">360 水冷 / 旗舰双塔</text>
+  <text x="504" y="388" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">电源</text>
+  <text x="504" y="406" class="sans" font-size="12" fill="#4a4152">850W 金牌 ATX 3.1</text>
+  <text x="504" y="428" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">机箱</text>
+  <text x="504" y="446" class="sans" font-size="12" fill="#4a4152">风道中塔 / 海景房</text>
+
+  <!-- 卡 4 生产力 -->
+  <rect x="712" y="44" width="208" height="410" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="728" y="76" class="serif" font-size="17" font-weight="700" fill="#302b38">生产力工作站</text>
+  <text x="728" y="95" class="sans" font-size="10.5" fill="#6d6374">渲染 · 剪辑 · 编译 · AI</text>
+  <line x1="728" y1="106" x2="904" y2="106" stroke="#eee5f0" stroke-width="1"/>
+  <text x="728" y="128" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">CPU</text>
+  <text x="728" y="146" class="sans" font-size="12" fill="#4a4152">R9 9950X / Ultra 9 285K</text>
+  <text x="728" y="170" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">显卡</text>
+  <text x="728" y="188" class="sans" font-size="12" fill="#4a4152">RTX 5070 Ti 16GB</text>
+  <text x="728" y="205" class="sans" font-size="12" fill="#4a4152">RTX 5080</text>
+  <text x="728" y="226" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">内存</text>
+  <text x="728" y="244" class="sans" font-size="12" fill="#4a4152">64GB（32×2）DDR5</text>
+  <text x="728" y="266" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">硬盘</text>
+  <text x="728" y="284" class="sans" font-size="12" fill="#4a4152">2TB 系统盘 + 4TB 数据盘</text>
+  <text x="728" y="308" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">主板</text>
+  <text x="728" y="326" class="sans" font-size="12" fill="#4a4152">X870E / Z890</text>
+  <text x="728" y="348" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">散热</text>
+  <text x="728" y="366" class="sans" font-size="12" fill="#4a4152">360 水冷</text>
+  <text x="728" y="388" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">电源</text>
+  <text x="728" y="406" class="sans" font-size="12" fill="#4a4152">1000W 白金牌</text>
+  <text x="728" y="428" class="sans" font-size="10.5" font-weight="600" fill="#b48c82">机箱</text>
+  <text x="728" y="446" class="sans" font-size="12" fill="#4a4152">大中塔</text>
+
+  <text x="480" y="490" text-anchor="middle" class="sans" font-size="12.5" fill="#6d6374">按 2026 年 12 月的常见零件举例，价格随行就市：先定用途，再按档位对号入座</text>
+  <text x="480" y="514" text-anchor="middle" class="sans" font-size="14" fill="#6d6374">图 7　四档示范配置：只看性能档位，不写价格</text>
+</svg>
