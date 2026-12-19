@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-label="图 3 CPU 关键参数图解">
+  <title>图 3 CPU 关键参数图解</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="500" rx="16" fill="#fdf9fb"/>
+
+  <!-- CPU 示意 -->
+  <rect x="60" y="64" width="340" height="282" rx="18" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <rect x="100" y="88" width="260" height="170" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+
+  <!-- 核心 -->
+  <rect x="114" y="100" width="46" height="48" rx="6" fill="#ffffff" stroke="#d8c6da" stroke-width="1.2"/>
+  <rect x="172" y="100" width="46" height="48" rx="6" fill="#ffffff" stroke="#d8c6da" stroke-width="1.2"/>
+  <rect x="230" y="100" width="46" height="48" rx="6" fill="#ffffff" stroke="#d8c6da" stroke-width="1.2"/>
+  <rect x="288" y="100" width="46" height="48" rx="6" fill="#ffffff" stroke="#d8c6da" stroke-width="1.2"/>
+  <rect x="114" y="156" width="46" height="48" rx="6" fill="#ffffff" stroke="#d8c6da" stroke-width="1.2"/>
+  <rect x="172" y="156" width="46" height="48" rx="6" fill="#ffffff" stroke="#d8c6da" stroke-width="1.2"/>
+  <rect x="230" y="156" width="46" height="48" rx="6" fill="#ffffff" stroke="#d8c6da" stroke-width="1.2"/>
+  <rect x="288" y="156" width="46" height="48" rx="6" fill="#ffffff" stroke="#d8c6da" stroke-width="1.2"/>
+
+  <!-- L3 -->
+  <rect x="114" y="214" width="232" height="32" rx="8" fill="#eadfec"/>
+  <text x="230" y="235" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#4f3d59">L3 缓存（9800X3D：96MB）</text>
+
+  <text x="230" y="286" text-anchor="middle" class="sans" font-size="12.5" fill="#6d6374">内存控制器 · PCIe 通道</text>
+  <text x="230" y="326" text-anchor="middle" class="sans" font-size="11.5" fill="#6d6374">一颗 CPU 的示意：8 个核心，共享 L3 缓存</text>
+
+  <!-- 右侧参数 -->
+  <text x="444" y="78" class="mono" font-size="11" fill="#b48c82">01</text>
+  <text x="470" y="79" class="sans" font-size="14.5" font-weight="700" fill="#302b38">制程工艺</text>
+  <text x="470" y="99" class="sans" font-size="12.5" fill="#6d6374">晶体管工艺节点（4nm / 3nm），越小同频越省电</text>
+  <line x1="444" y1="114" x2="912" y2="114" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="444" y="136" class="mono" font-size="11" fill="#b48c82">02</text>
+  <text x="470" y="137" class="sans" font-size="14.5" font-weight="700" fill="#302b38">微架构</text>
+  <text x="470" y="157" class="sans" font-size="12.5" fill="#6d6374">设计版本：Zen 5、Arrow Lake；决定 IPC，同频更强</text>
+  <line x1="444" y1="172" x2="912" y2="172" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="444" y="194" class="mono" font-size="11" fill="#b48c82">03</text>
+  <text x="470" y="195" class="sans" font-size="14.5" font-weight="700" fill="#302b38">频率</text>
+  <text x="470" y="215" class="sans" font-size="12.5" fill="#6d6374">基础频率看长期，睿频看最高；单核快慢看它</text>
+  <line x1="444" y1="230" x2="912" y2="230" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="444" y="252" class="mono" font-size="11" fill="#b48c82">04</text>
+  <text x="470" y="253" class="sans" font-size="14.5" font-weight="700" fill="#302b38">缓存</text>
+  <text x="470" y="273" class="sans" font-size="12.5" fill="#6d6374">L1 / L2 / L3 三级；X3D 靠 96MB 大 L3 赢游戏</text>
+  <line x1="444" y1="288" x2="912" y2="288" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="444" y="310" class="mono" font-size="11" fill="#b48c82">05</text>
+  <text x="470" y="311" class="sans" font-size="14.5" font-weight="700" fill="#302b38">核心</text>
+  <text x="470" y="331" class="sans" font-size="12.5" fill="#6d6374">能独立干活的物理核心，越多多任务越强</text>
+  <line x1="444" y1="346" x2="912" y2="346" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="444" y="368" class="mono" font-size="11" fill="#b48c82">06</text>
+  <text x="470" y="369" class="sans" font-size="14.5" font-weight="700" fill="#302b38">线程</text>
+  <text x="470" y="389" class="sans" font-size="12.5" fill="#6d6374">1 核 2 线程（超线程）；Ultra 200S 取消，核数等于线程数</text>
+  <line x1="444" y1="404" x2="912" y2="404" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="444" y="426" class="mono" font-size="11" fill="#b48c82">07</text>
+  <text x="470" y="427" class="sans" font-size="14.5" font-weight="700" fill="#302b38">TDP / 功耗</text>
+  <text x="470" y="447" class="sans" font-size="12.5" fill="#6d6374">盒标只是参考值；实际功耗墙决定散热与电源</text>
+
+  <text x="480" y="482" text-anchor="middle" class="sans" font-size="14" fill="#6d6374">图 3　CPU 关键参数图解</text>
+</svg>

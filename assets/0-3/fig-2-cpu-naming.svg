@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="图 2 Intel CPU 命名拆解与后缀表">
+  <title>图 2 Intel CPU 命名拆解与后缀表</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="600" rx="16" fill="#fdf9fb"/>
+
+  <text x="56" y="50" class="serif" font-size="20" font-weight="700" fill="#302b38">Intel 的命名：以 Core i7-14700K 为例</text>
+
+  <!-- 四个字段 -->
+  <rect x="56" y="68" width="197" height="92" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="74" y="92" class="mono" font-size="11" fill="#b48c82" letter-spacing="1.5">定位</text>
+  <text x="74" y="130" class="serif" font-size="34" font-weight="700" fill="#675473">i7</text>
+  <text x="74" y="148" class="sans" font-size="11.5" fill="#6d6374">高端（i9 为旗舰）</text>
+
+  <rect x="273" y="68" width="197" height="92" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="291" y="92" class="mono" font-size="11" fill="#b48c82" letter-spacing="1.5">代数</text>
+  <text x="291" y="130" class="serif" font-size="34" font-weight="700" fill="#b48c82">14</text>
+  <text x="291" y="148" class="sans" font-size="11.5" fill="#6d6374">第 14 代（Raptor Lake）</text>
+
+  <rect x="490" y="68" width="197" height="92" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="508" y="92" class="mono" font-size="11" fill="#b48c82" letter-spacing="1.5">子型号</text>
+  <text x="508" y="130" class="serif" font-size="34" font-weight="700" fill="#4a4152">700</text>
+  <text x="508" y="148" class="sans" font-size="11.5" fill="#6d6374">i7 段常见 700</text>
+
+  <rect x="707" y="68" width="197" height="92" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="725" y="92" class="mono" font-size="11" fill="#b48c82" letter-spacing="1.5">后缀</text>
+  <text x="725" y="130" class="serif" font-size="34" font-weight="700" fill="#675473">K</text>
+  <text x="725" y="148" class="sans" font-size="11.5" fill="#6d6374">带核显 · 可超频</text>
+
+  <text x="56" y="188" class="sans" font-size="12.5" fill="#6d6374">之前是 Intel（品牌）和 Core（产品线）。定位和代数要一起看：13 代低端 i3-13100 强过 7 代高端 i7-8700K。</text>
+
+  <!-- 后缀表 -->
+  <text x="56" y="234" class="serif" font-size="18" font-weight="700" fill="#302b38">后缀：决定有没有核显、能不能超频</text>
+
+  <rect x="56" y="248" width="269" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="74" y="281" class="serif" font-size="20" font-weight="700" fill="#302b38">无后缀</text>
+  <text x="74" y="301" class="sans" font-size="12.5" fill="#4a4152">有核显 · 不可超频</text>
+  <text x="74" y="318" class="sans" font-size="11.5" fill="#6d6374">例：i7-14700，睿频 5.4GHz</text>
+
+  <rect x="349" y="248" width="269" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="367" y="281" class="serif" font-size="20" font-weight="700" fill="#675473">K</text>
+  <text x="367" y="301" class="sans" font-size="12.5" fill="#4a4152">有核显 · 可超频</text>
+  <text x="367" y="318" class="sans" font-size="11.5" fill="#6d6374">例：i7-14700K，睿频 5.6GHz</text>
+
+  <rect x="641" y="248" width="269" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="659" y="281" class="serif" font-size="20" font-weight="700" fill="#302b38">F</text>
+  <text x="659" y="301" class="sans" font-size="12.5" fill="#4a4152">无核显 · 不可超频</text>
+  <text x="659" y="318" class="sans" font-size="11.5" fill="#6d6374">例：i7-14700F，必须配独显</text>
+
+  <rect x="56" y="340" width="269" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="74" y="373" class="serif" font-size="20" font-weight="700" fill="#675473">KF</text>
+  <text x="74" y="393" class="sans" font-size="12.5" fill="#4a4152">无核显 · 可超频</text>
+  <text x="74" y="410" class="sans" font-size="11.5" fill="#6d6374">例：i7-14700KF，睿频 5.6GHz</text>
+
+  <rect x="349" y="340" width="269" height="78" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="367" y="373" class="serif" font-size="20" font-weight="700" fill="#675473">KS</text>
+  <text x="367" y="393" class="sans" font-size="12.5" fill="#4a4152">有核显 · 可超频 · 官方特挑</text>
+  <text x="367" y="410" class="sans" font-size="11.5" fill="#6d6374">例：i9-14900KS，睿频 6.0GHz</text>
+
+  <rect x="641" y="340" width="269" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="659" y="373" class="serif" font-size="20" font-weight="700" fill="#302b38">X / XE</text>
+  <text x="659" y="393" class="sans" font-size="12.5" fill="#4a4152">发烧 HEDT 平台，已停产</text>
+  <text x="659" y="410" class="sans" font-size="11.5" fill="#6d6374">例：i9-10980XE，18 核 36 线程</text>
+
+  <text x="56" y="448" class="sans" font-size="12.5" fill="#6d6374">规律：不带 F 的都有核显，带 K 的才能超频；另有 T 后缀（35W 低功耗，多见于品牌机）。</text>
+
+  <!-- 底部对照条 -->
+  <rect x="56" y="468" width="848" height="48" rx="10" fill="#f4ecf5"/>
+  <text x="480" y="497" text-anchor="middle" class="sans" font-size="13" fill="#4f3d59">对照 AMD 锐龙 7 9700X：第一位 9 是代数（9000 系，Zen 5）；后缀 X 高频 · X3D 大缓存 · F 无核显 · G 带核显</text>
+
+  <text x="480" y="570" text-anchor="middle" class="sans" font-size="14" fill="#6d6374">图 2　Intel CPU 命名拆解与后缀表</text>
+</svg>

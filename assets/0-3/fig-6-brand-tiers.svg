@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-label="图 6 八大件品牌 T0 / T1 速览">
+  <title>图 6 八大件品牌 T0 / T1 速览</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="660" rx="16" fill="#fdf9fb"/>
+
+  <text x="56" y="52" class="sans" font-size="12.5" font-weight="600" fill="#6d6374">部件</text>
+  <text x="152" y="52" class="sans" font-size="12.5" font-weight="600" fill="#675473">T0　一线 / 标杆</text>
+  <text x="464" y="52" class="sans" font-size="12.5" font-weight="600" fill="#b48c82">T1　二线 / 性价比</text>
+
+  <!-- CPU -->
+  <rect x="40" y="66" width="880" height="58" rx="10" fill="#ffffff" stroke="#eee5f0" stroke-width="1.2"/>
+  <text x="56" y="101" class="serif" font-size="16" font-weight="700" fill="#302b38">CPU</text>
+  <rect x="140" y="73" width="300" height="44" rx="8" fill="#f4ecf5"/>
+  <text x="152" y="100" class="sans" font-size="12" fill="#4a4152">Intel · AMD</text>
+  <rect x="452" y="73" width="464" height="44" rx="8" fill="#faf5fa" stroke="#eee5f0" stroke-width="1"/>
+  <text x="464" y="100" class="sans" font-size="12" fill="#4a4152">国产：龙芯、兆芯、海光、飞腾（政企为主，个人 DIY 不推荐）</text>
+
+  <!-- 主板 -->
+  <rect x="40" y="130" width="880" height="58" rx="10" fill="#ffffff" stroke="#eee5f0" stroke-width="1.2"/>
+  <text x="56" y="165" class="serif" font-size="16" font-weight="700" fill="#302b38">主板</text>
+  <rect x="140" y="137" width="300" height="44" rx="8" fill="#f4ecf5"/>
+  <text x="152" y="164" class="sans" font-size="12" fill="#4a4152">华硕 · 微星 · 技嘉（御三家）</text>
+  <rect x="452" y="137" width="464" height="44" rx="8" fill="#faf5fa" stroke="#eee5f0" stroke-width="1"/>
+  <text x="464" y="164" class="sans" font-size="12" fill="#4a4152">华擎、铭瑄、七彩虹、影驰、映泰、昂达</text>
+
+  <!-- 内存 -->
+  <rect x="40" y="194" width="880" height="58" rx="10" fill="#ffffff" stroke="#eee5f0" stroke-width="1.2"/>
+  <text x="56" y="229" class="serif" font-size="16" font-weight="700" fill="#302b38">内存</text>
+  <rect x="140" y="201" width="300" height="44" rx="8" fill="#f4ecf5"/>
+  <text x="152" y="228" class="sans" font-size="12" fill="#4a4152">金士顿 · 英睿达 · 芝奇 · 海盗船 · 威刚</text>
+  <rect x="452" y="201" width="464" height="44" rx="8" fill="#faf5fa" stroke="#eee5f0" stroke-width="1"/>
+  <text x="464" y="228" class="sans" font-size="12" fill="#4a4152">金百达、光威、阿斯加特、宏碁掠夺者、十铨、宇瞻、雷克沙</text>
+
+  <!-- 显卡 -->
+  <rect x="40" y="258" width="880" height="58" rx="10" fill="#ffffff" stroke="#eee5f0" stroke-width="1.2"/>
+  <text x="56" y="293" class="serif" font-size="16" font-weight="700" fill="#302b38">显卡</text>
+  <rect x="140" y="265" width="300" height="44" rx="8" fill="#f4ecf5"/>
+  <text x="152" y="284" class="sans" font-size="11.5" fill="#4a4152">芯片：NVIDIA · AMD</text>
+  <text x="152" y="301" class="sans" font-size="11.5" fill="#4a4152">板卡：华硕 · 微星 · 技嘉</text>
+  <rect x="452" y="265" width="464" height="44" rx="8" fill="#faf5fa" stroke="#eee5f0" stroke-width="1"/>
+  <text x="464" y="284" class="sans" font-size="11.5" fill="#4a4152">芯片：Intel Arc（入门性价比）</text>
+  <text x="464" y="301" class="sans" font-size="11.5" fill="#4a4152">板卡：七彩虹、影驰、索泰、蓝宝石、讯景、瀚铠、映众、铭瑄等</text>
+
+  <!-- 硬盘 -->
+  <rect x="40" y="322" width="880" height="58" rx="10" fill="#ffffff" stroke="#eee5f0" stroke-width="1.2"/>
+  <text x="56" y="357" class="serif" font-size="16" font-weight="700" fill="#302b38">硬盘</text>
+  <rect x="140" y="329" width="300" height="44" rx="8" fill="#f4ecf5"/>
+  <text x="152" y="348" class="sans" font-size="11.5" fill="#4a4152">固态：三星、西数、铠侠、英睿达</text>
+  <text x="152" y="365" class="sans" font-size="11.5" fill="#4a4152">海力士、致态；机械：西数、希捷</text>
+  <rect x="452" y="329" width="464" height="44" rx="8" fill="#faf5fa" stroke="#eee5f0" stroke-width="1"/>
+  <text x="464" y="348" class="sans" font-size="11.5" fill="#4a4152">固态：雷克沙、金士顿、宏碁掠夺者、光威、阿斯加特、宇瞻、创见</text>
+  <text x="464" y="365" class="sans" font-size="11.5" fill="#4a4152">机械：东芝</text>
+
+  <!-- 散热器 -->
+  <rect x="40" y="386" width="880" height="58" rx="10" fill="#ffffff" stroke="#eee5f0" stroke-width="1.2"/>
+  <text x="56" y="421" class="serif" font-size="16" font-weight="700" fill="#302b38">散热器</text>
+  <rect x="140" y="393" width="300" height="44" rx="8" fill="#f4ecf5"/>
+  <text x="152" y="420" class="sans" font-size="12" fill="#4a4152">猫头鹰 · 利民 · 九州风神 · 酷冷至尊</text>
+  <rect x="452" y="393" width="464" height="44" rx="8" fill="#faf5fa" stroke="#eee5f0" stroke-width="1"/>
+  <text x="464" y="420" class="sans" font-size="12" fill="#4a4152">瓦尔基里、超频三、乔思伯、雅浚、ID-COOLING、恩杰、追风者</text>
+
+  <!-- 电源 -->
+  <rect x="40" y="450" width="880" height="58" rx="10" fill="#ffffff" stroke="#eee5f0" stroke-width="1.2"/>
+  <text x="56" y="485" class="serif" font-size="16" font-weight="700" fill="#302b38">电源</text>
+  <rect x="140" y="457" width="300" height="44" rx="8" fill="#f4ecf5"/>
+  <text x="152" y="484" class="sans" font-size="12" fill="#4a4152">海韵 · 振华 · 台达 · 全汉 · 酷冷至尊</text>
+  <rect x="452" y="457" width="464" height="44" rx="8" fill="#faf5fa" stroke="#eee5f0" stroke-width="1"/>
+  <text x="464" y="484" class="sans" font-size="12" fill="#4a4152">长城、航嘉、鑫谷、先马、安钛克、利民、追风者、微星、华硕 ROG</text>
+
+  <!-- 机箱 -->
+  <rect x="40" y="514" width="880" height="58" rx="10" fill="#ffffff" stroke="#eee5f0" stroke-width="1.2"/>
+  <text x="56" y="549" class="serif" font-size="16" font-weight="700" fill="#302b38">机箱</text>
+  <rect x="140" y="521" width="300" height="44" rx="8" fill="#f4ecf5"/>
+  <text x="152" y="540" class="sans" font-size="11.5" fill="#4a4152">联力 · 追风者 · 酷冷至尊 · 乔思伯</text>
+  <text x="152" y="557" class="sans" font-size="11.5" fill="#4a4152">分形工艺 · 迎广</text>
+  <rect x="452" y="521" width="464" height="44" rx="8" fill="#faf5fa" stroke="#eee5f0" stroke-width="1"/>
+  <text x="464" y="548" class="sans" font-size="12" fill="#4a4152">先马、爱国者、航嘉、鑫谷、安钛克、九州风神</text>
+
+  <text x="480" y="602" text-anchor="middle" class="sans" font-size="12" fill="#6d6374">梯队按 2026 年 12 月国内 DIY 市场的口碑、产品线与售后覆盖整理，只表示大致档位；同一品牌内不同系列差别也很大</text>
+  <text x="480" y="634" text-anchor="middle" class="sans" font-size="14" fill="#6d6374">图 6　八大件品牌 T0 / T1 速览</text>
+</svg>

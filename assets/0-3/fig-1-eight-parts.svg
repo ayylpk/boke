@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="图 1 八大件总览：分工与办公室比喻">
+  <title>图 1 八大件总览：分工与办公室比喻</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#fdf9fb"/>
+
+  <!-- 01 CPU -->
+  <rect x="56" y="42" width="197" height="150" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="76" y="68" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">01</text>
+  <text x="233" y="68" text-anchor="end" class="sans" font-size="11" fill="#675473">核心</text>
+  <text x="76" y="98" class="serif" font-size="22" font-weight="700" fill="#302b38">CPU</text>
+  <line x1="76" y1="110" x2="233" y2="110" stroke="#e5d9e8" stroke-width="1"/>
+  <text x="76" y="134" class="sans" font-size="13" fill="#6d6374">核心打工人</text>
+  <text x="76" y="158" class="sans" font-size="12" fill="#4a4152">看定位、代数、后缀</text>
+
+  <!-- 02 主板 -->
+  <rect x="273" y="42" width="197" height="150" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="293" y="68" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">02</text>
+  <text x="293" y="98" class="serif" font-size="22" font-weight="700" fill="#302b38">主板</text>
+  <line x1="293" y1="110" x2="450" y2="110" stroke="#eee5f0" stroke-width="1"/>
+  <text x="293" y="134" class="sans" font-size="13" fill="#6d6374">地板与水电管线</text>
+  <text x="293" y="158" class="sans" font-size="12" fill="#4a4152">看接口、芯片组、供电</text>
+
+  <!-- 03 内存 -->
+  <rect x="490" y="42" width="197" height="150" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="510" y="68" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">03</text>
+  <text x="667" y="68" text-anchor="end" class="sans" font-size="11" fill="#675473">核心</text>
+  <text x="510" y="98" class="serif" font-size="22" font-weight="700" fill="#302b38">内存条</text>
+  <line x1="510" y1="110" x2="667" y2="110" stroke="#e5d9e8" stroke-width="1"/>
+  <text x="510" y="134" class="sans" font-size="13" fill="#6d6374">办公桌</text>
+  <text x="510" y="158" class="sans" font-size="12" fill="#4a4152">看容量、频率、时序</text>
+
+  <!-- 04 显卡 -->
+  <rect x="707" y="42" width="197" height="150" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="727" y="68" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">04</text>
+  <text x="727" y="98" class="serif" font-size="22" font-weight="700" fill="#302b38">显卡</text>
+  <line x1="727" y1="110" x2="884" y2="110" stroke="#eee5f0" stroke-width="1"/>
+  <text x="727" y="134" class="sans" font-size="13" fill="#6d6374">专门画图的帮手</text>
+  <text x="727" y="158" class="sans" font-size="12" fill="#4a4152">看 GPU 型号、显存</text>
+
+  <!-- 05 硬盘 -->
+  <rect x="56" y="206" width="197" height="150" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="76" y="232" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">05</text>
+  <text x="233" y="232" text-anchor="end" class="sans" font-size="11" fill="#675473">核心</text>
+  <text x="76" y="262" class="serif" font-size="22" font-weight="700" fill="#302b38">硬盘</text>
+  <line x1="76" y1="274" x2="233" y2="274" stroke="#e5d9e8" stroke-width="1"/>
+  <text x="76" y="298" class="sans" font-size="13" fill="#6d6374">大容量文件柜</text>
+  <text x="76" y="322" class="sans" font-size="12" fill="#4a4152">看类型、颗粒、容量</text>
+
+  <!-- 06 散热器 -->
+  <rect x="273" y="206" width="197" height="150" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="293" y="232" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">06</text>
+  <text x="293" y="262" class="serif" font-size="22" font-weight="700" fill="#302b38">散热器</text>
+  <line x1="293" y1="274" x2="450" y2="274" stroke="#eee5f0" stroke-width="1"/>
+  <text x="293" y="298" class="sans" font-size="13" fill="#6d6374">给工位降温的空调</text>
+  <text x="293" y="322" class="sans" font-size="12" fill="#4a4152">看解热功耗、高度</text>
+
+  <!-- 07 电源 -->
+  <rect x="490" y="206" width="197" height="150" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="510" y="232" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">07</text>
+  <text x="510" y="262" class="serif" font-size="22" font-weight="700" fill="#302b38">电源</text>
+  <line x1="510" y1="274" x2="667" y2="274" stroke="#eee5f0" stroke-width="1"/>
+  <text x="510" y="298" class="sans" font-size="13" fill="#6d6374">配电房</text>
+  <text x="510" y="322" class="sans" font-size="12" fill="#4a4152">看额定功率、认证</text>
+
+  <!-- 08 机箱 -->
+  <rect x="707" y="206" width="197" height="150" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="727" y="232" class="mono" font-size="12" fill="#b48c82" letter-spacing="1.5">08</text>
+  <text x="727" y="262" class="serif" font-size="22" font-weight="700" fill="#302b38">机箱</text>
+  <line x1="727" y1="274" x2="884" y2="274" stroke="#eee5f0" stroke-width="1"/>
+  <text x="727" y="298" class="sans" font-size="13" fill="#6d6374">办公室的房子</text>
+  <text x="727" y="322" class="sans" font-size="12" fill="#4a4152">看板型、限长、风道</text>
+
+  <!-- 结论条 -->
+  <rect x="56" y="374" width="848" height="46" rx="10" fill="#f4ecf5"/>
+  <text x="480" y="403" text-anchor="middle" class="sans" font-size="14.5" font-weight="600" fill="#4f3d59">CPU 与显卡决定算得多快，其余六件保证它们不拖后腿、能稳定运行</text>
+
+  <text x="480" y="446" text-anchor="middle" class="sans" font-size="12.5" fill="#6d6374">浅紫卡片：核心三大部分（CPU、内存、硬盘）　其余五件：主板、显卡、散热器、电源、机箱</text>
+  <text x="480" y="498" text-anchor="middle" class="sans" font-size="14" fill="#6d6374">图 1　八大件总览：分工与办公室比喻</text>
+</svg>
