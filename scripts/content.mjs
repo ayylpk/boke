@@ -5,8 +5,12 @@ import { parse } from 'yaml';
 
 export const categories = {
   'computer-basics': '计算机基础', c:'C 语言', java:'Java', python:'Python',
-  algorithms:'数据结构与算法', stack:'技术栈', projects:'项目实践', other:'其他'
+  algorithms:'数据结构与算法', stack:'技术栈', redis:'Redis', projects:'项目实践', other:'其他'
 };
+// 大类下按技术方向细分：父分类仍可有自己的文章，子分类各自有分类页
+export const subcategories = { stack: ['redis'] };
+export const inCategory = (category, key) => category === key || (subcategories[key] || []).includes(category);
+export const parentCategory = key => Object.keys(subcategories).find(parent => subcategories[parent].includes(key));
 export const levels = ['入门','基础','进阶','实战'];
 export const kinds = ['概念','教程','实验','排错','速查','复盘'];
 export const escape = value => String(value).replace(/[&<>"']/g, ch => ({
@@ -25,7 +29,8 @@ export async function loadPosts(folder) {
   for (const file of (await readdir(folder)).sort()) {
     if (!file.endsWith('.md')) continue;
     const slug = file.slice(0,-3);
-    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) throw Error('请使用小写英文短名 '+file);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) && !/^\d+\([^()\\/:*?"<>|]+\)_\d+[^\\/:*?"<>|]+$/.test(slug))
+      throw Error('请使用小写英文短名或“分类序号(分类名)_篇序号标题”命名 '+file);
     const raw = (await readFile(new URL(file,folder),'utf8')).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
     const match = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
     if (!match) throw Error('缺少文章元数据 '+file);

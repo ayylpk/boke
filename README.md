@@ -15,7 +15,7 @@ npm run dev
 
 ## 写文章
 
-在项目根目录用 PowerShell 复制 [写作模板](templates/post.md)。文件名可用小写英文字母、数字和连字符，发布后尽量保持不变，避免文章链接失效。
+在项目根目录用 PowerShell 复制 [写作模板](templates/post.md)。文件名可用小写英文字母、数字和连字符，也可沿用写作目录的编号命名 `分类序号(分类名)_篇序号标题.md`（如 `1(Redis)_0Redis是什么，可以用来做什么.md`），发布后尽量保持不变，避免文章链接失效。
 
 ```powershell
 Copy-Item -LiteralPath .\templates\post.md -Destination .\content\python-list.md
@@ -42,7 +42,7 @@ draft: false
 
 | 字段 | 可用值 |
 | --- | --- |
-| `category` | `computer-basics` 计算机基础、`c` C 语言、`java` Java、`python` Python、`algorithms` 数据结构与算法、`stack` 技术栈、`projects` 项目实践、`other` 其他 |
+| `category` | `computer-basics` 计算机基础、`c` C 语言、`java` Java、`python` Python、`algorithms` 数据结构与算法、`stack` 技术栈、`redis` Redis（技术栈的细分分类）、`projects` 项目实践、`other` 其他 |
 | `level` | 入门、基础、进阶、实战 |
 | `type` | 概念、教程、实验、排错、速查、复盘 |
 

@@ -73,6 +73,7 @@ const paths = {
   python:'M4 3h11a3 3 0 0 1 3 3v5H9a4 4 0 0 0-4 4v2H2V9h8M20 21H9a3 3 0 0 1-3-3v-4h9a4 4 0 0 0 4-4V7h3v9h-8M13 6h.4M11 18h.4',
   algorithms:'M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 8v4M5 16v-4h14v4',
   stack:'M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
+  redis:'M4 7c0-2 4-4 8-4s8 2 8 4-4 4-8 4-8 2-8 4 4 4 8 4 8-2 8-4M4 7v10c0 2 4 4 8 4s8-2 8-4V7M4 12c0 2 4 4 8 4s8-2 8-4',
   projects:'M2 6h8l2 3h10v11H2ZM7 13l2 2-2 2m5 0h4',
   other:'M5 12h.01M12 12h.01M19 12h.01',
   search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
@@ -129,6 +130,12 @@ const drawings = {
     <circle cx="60" cy="23" r="16" fill="#b09aea"/><circle cx="25" cy="72" r="14" fill="#72d8ba"/><circle cx="97" cy="72" r="14" fill="#ffc46c"/>
     <circle cx="60" cy="86" r="13" fill="#ff957a"/><path d="M55 21h10M20 72h10M55 86h10m27-14h10" stroke="white" stroke-width="4"/>`,
   stack:repeat(3,i=>`<path transform="translate(0 ${-i*21})" d="M11 78 60 55 109 78 60 101Z" fill="${['#8e8fde','#58cdb6','#ffcd7c'][i]}"/>`),
+  redis:`<path d="M18 73 60 54 102 73 60 92Z" fill="#ffb3a7"/>
+    <path d="M18 56 60 37 102 56 60 75Z" fill="#ffd7a8"/>
+    <path d="M18 39 60 20 102 39 60 58Z" fill="#bfaef0"/>
+    <circle cx="60" cy="39" r="10" fill="#fff8ec"/>
+    <path d="M60 35v10m0 0v8m0-5h6" stroke-width="3.2"/>
+    <path d="M30 25h9M26 42h7m76 10h8M91 70h7" stroke="#fff5e4" stroke-width="3"/>`,
   projects:`<path d="M19 85 7 25H49L59 36H110L102 85Z" fill="#ffc569"/><path d="M28 64V15H89V68" fill="#fff"/><path d="M37 25H67M37 34H76M37 43H60"/><path d="M17 88 22 51H115L103 88Z" fill="#ef8cac"/><path stroke="white" stroke-width="4" d="M40 62 50 69 40 76M58 76H80"/>`
 };
 export function vignette({slug,category}) {

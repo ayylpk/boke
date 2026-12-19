@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { runInNewContext } from 'node:vm';
 import { openStats } from '../server/stats.mjs';
 import { createApp } from '../server/app.mjs';
-import { categories, loadPosts } from '../scripts/content.mjs';
+import { categories, loadPosts, inCategory } from '../scripts/content.mjs';
 
 const root = new URL('../dist/',import.meta.url);
 const read = name=>readFile(new URL(name,root),'utf8');
@@ -49,8 +49,9 @@ test('文章、检索索引、RSS 与站点地图同步生成',async()=>{
   assert.equal((rss.match(/<item>/g)||[]).length,posts.length);
   assert.doesNotMatch(xml,/\/stats|\/404\.html/);
   for (const p of posts) {
-    assert.ok(xml.includes('/'+p.url));
-    assert.ok(rss.includes('/'+p.url));
+    const link = '/' + encodeURI(p.url);
+    assert.ok(xml.includes(link));
+    assert.ok(rss.includes(link));
     assert.ok(index.includes('href="'+p.url+'"'));
     assert.ok((await read('category-'+p.category+'.html')).includes('href="'+p.url+'"'));
     assert.ok(data.find(x=>x.slug===p.slug).words.includes(p.title.toLowerCase()));
@@ -68,7 +69,7 @@ test('分类按最近更新展示，不生成学习路线，并提供日奈彩�
     const nav=page.match(/<nav aria-label="文章分类">([\s\S]*?)<\/nav>/)[1];
     assert.equal((nav.match(/aria-current="page"/g)||[]).length,1);
     assert.ok(nav.includes('href="'+(key?'category-'+key+'.html':'knowledge.html')+'" aria-current="page"'));
-    const expected = posts.filter(p=>!key||p.category===key).map(p=>p.slug);
+    const expected = posts.filter(p=>!key||inCategory(p.category,key)).map(p=>p.slug);
     assert.deepEqual([...page.matchAll(/data-post="([^"]+)"/g)].map(m=>m[1]),expected);
     assert.equal(page.includes('暂无文章'),expected.length===0);
     assert.ok(page.includes('articles.html'+(key?'?category='+key:'')+'#search'));

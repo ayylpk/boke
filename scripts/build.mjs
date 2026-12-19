@@ -1,6 +1,6 @@
 import { campus, icon, vignette } from './illustrations.mjs';
 import { cp, mkdir, readFile, writeFile, readdir, unlink } from 'node:fs/promises';
-import { categories, levels, kinds, loadPosts, escape as e } from './content.mjs';
+import { categories, levels, kinds, loadPosts, escape as e, inCategory, parentCategory } from './content.mjs';
 
 const root = new URL('../',import.meta.url);
 const out = new URL('dist/',root);
@@ -12,7 +12,7 @@ if (site.username || site.password || site.href !== site.origin+'/' || !/^https?
 const url = path => new URL(path,site).href;
 const posts = await loadPosts(new URL('content/',root));
 const tracks = Object.keys(categories);
-const track = key => posts.filter(p=>p.category===key);
+const track = key => posts.filter(p=>inCategory(p.category,key));
 const pages = new Set(['index.html']);
 const project = 'https://github.com/ayylpk/boke';
 const choices = map => Object.entries(map).map(([v,label])=>`<option value="${e(v)}">${e(label)}</option>`).join('');
@@ -42,8 +42,8 @@ async function page(path,title,description,main,cls='',extra='') {
   ${path==='404.html'?'<meta name="robots" content="noindex">':metadata(path)}
   <link rel="icon" href="${base}assets/mark.svg">
   <script src="${base}theme.js"></script>
-  <link rel="stylesheet" href="${base}styles.css?v=3">
-  <script src="${base}assets/reader.js?v=3" defer></script>
+  <link rel="stylesheet" href="${base}styles.css?v=4">
+  <script src="${base}assets/reader.js?v=4" defer></script>
 </head>
 <body>
 <header class="bar frame">
@@ -76,11 +76,13 @@ function row(p) {
 const rows = list => list.map(row).join('');
 function library(key) {
   const list = key ? track(key) : posts;
+  const parent = key ? parentCategory(key) : null;
   const title = categories[key] || '知识库';
   const description = key ? `${title} · ${list.length} 篇笔记` : `${tracks.length} 个分类 · ${posts.length} 篇笔记`;
   const links = ['',...tracks].map(k=>{
     const count = k ? track(k).length : posts.length;
-    return `<a data-category="${k || 'all'}" href="${k?'category-'+k+'.html':'knowledge.html'}" ${key===k?'aria-current="page"':''}>
+    const sub = k && parentCategory(k) ? ' class="sub"' : '';
+    return `<a${sub} data-category="${k || 'all'}" href="${k?'category-'+k+'.html':'knowledge.html'}" ${key===k?'aria-current="page"':''}>
       ${icon(k||'all')}<span>${categories[k]||'全部文章'}</span><b>${count}</b></a>`;
   }).join('');
   return page(key?'category-'+key+'.html':'knowledge.html',title,description,
@@ -89,7 +91,7 @@ function library(key) {
       <div class="hero-copy">
         <div class="season-sign"><span data-glyph></span><span data-season-name></span></div>
         <h1>${title}</h1>
-        <p>${key ? list.length+' 篇笔记' : description}</p>
+        <p>${key ? (parent?categories[parent]+' / ':'')+list.length+' 篇笔记' : description}</p>
       </div>
     </section>
     <div class="library">
@@ -112,8 +114,10 @@ function post(p) {
   const link = (target,label) => target ? `<a href="../${target.url}"><small>${label}</small>${e(target.title)}</a>` :
     `<a href="../category-${p.category}.html">${categories[p.category]}分类</a>`;
   const tags = p.tags.map(t=>`<a href="../articles.html?tag=${encodeURIComponent(t)}">#${e(t)}</a>`).join('');
+  const parent = parentCategory(p.category);
+  const trail = parent ? `<a href="../category-${parent}.html">${categories[parent]}</a> / ` : '';
   return page(p.url,p.title,p.summary,`<article class="article-page" data-category="${p.category}">
-    <div class="crumb"><a href="../knowledge.html">知识库</a> / <a href="../category-${p.category}.html">${categories[p.category]}</a>
+    <div class="crumb"><a href="../knowledge.html">知识库</a> / ${trail}<a href="../category-${p.category}.html">${categories[p.category]}</a>
       <button class="article-seal" type="button" aria-haspopup="dialog" aria-label="日奈的便笺"><img src="../assets/hina.svg" alt=""></button>
     </div>
     <h1>${e(p.title)}</h1>
@@ -131,13 +135,13 @@ for (const key of ['',...tracks]) await library(key);
 for (const p of posts) await post(p);
 const tags = [...new Set(posts.flatMap(p=>p.tags))].sort();
 const index = posts.map(({slug,category,level,type,tags,text,title,summary})=>({
-  slug,category,level,type,tags,words:[title,summary,categories[category],level,type,...tags,text].join(' ').toLowerCase()
+  slug,category,parent:parentCategory(category)||'',level,type,tags,words:[title,summary,categories[category],level,type,...tags,text].join(' ').toLowerCase()
 }));
 await page('articles.html','全部文章','搜索标题、标签和正文。',
   intro('全部文章','搜索标题、标签、正文或代码。','<img class="mascot" src="assets/hina.svg" alt="">')+
   `<form id="filters" class="filters" role="search" action="articles.html">
     <input id="search" name="q" aria-label="搜索文章" type="search" placeholder="搜索文章或代码">
-    ${[['category','领域',Object.fromEntries(tracks.map(k=>[k,categories[k]]))],['level','阶段',asMap(levels.filter(l=>posts.some(p=>p.level===l)))],['type','类型',asMap(kinds.filter(l=>posts.some(p=>p.type===l)))],['tag','标签',asMap(tags)]].map(([k,label,opts])=>`<select name="${k}" aria-label="${label}"><option value="">全部${label}</option>${choices(opts)}</select>`).join('')}
+    ${[['category','领域',Object.fromEntries(tracks.map(k=>[k,parentCategory(k)?categories[parentCategory(k)]+' / '+categories[k]:categories[k]]))],['level','阶段',asMap(levels.filter(l=>posts.some(p=>p.level===l)))],['type','类型',asMap(kinds.filter(l=>posts.some(p=>p.type===l)))],['tag','标签',asMap(tags)]].map(([k,label,opts])=>`<select name="${k}" aria-label="${label}"><option value="">全部${label}</option>${choices(opts)}</select>`).join('')}
   </form><div class="count"><span id="matches" role="status">共 ${posts.length} 篇</span><button class="reset">清除筛选</button></div>
   ${posts.length ? '<p class="empty" hidden>没找到匹配的文章。试试缩短关键词，或清除筛选。</p>' : '<p class="empty">暂无文章</p>'}
   <section class="results" aria-label="搜索结果">${rows(posts)}</section>`,'content',`<script type="application/json" id="index">${escapeJSON(index)}</script>`);
