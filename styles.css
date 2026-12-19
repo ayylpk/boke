@@ -154,6 +154,7 @@ body:not(.cover) {
 [data-category=python] {--tone:#247059;--bright:#72e5bb}
 [data-category=stack] {--tone:#146a8a;--bright:#80daff}
 [data-category=projects] {--tone:#934c78;--bright:#f6acd8}
+[data-category=other] {--tone:#5c6577;--bright:#a9b4c8}
 [data-category] {--row-accent:var(--tone);--wash:color-mix(in srgb,var(--row-accent) 10%,var(--surface))}
 [data-mode=dark] [data-category] {--row-accent:var(--bright)}
 .sidebar a {display:flex;align-items:center;gap:12px;padding:9px 11px;text-decoration:none;color:var(--ink);font-size:14px;border-radius:8px}

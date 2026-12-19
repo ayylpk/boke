@@ -74,6 +74,7 @@ const paths = {
   algorithms:'M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 8v4M5 16v-4h14v4',
   stack:'M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
   projects:'M2 6h8l2 3h10v11H2ZM7 13l2 2-2 2m5 0h4',
+  other:'M5 12h.01M12 12h.01M19 12h.01',
   search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
   date:'M3 6h18v15H3zM3 10h18M8 3v5m8-5v5',
   clock:'M22 12a10 10 0 1 0-20 0 10 10 0 0 0 20 0ZM12 6v6l4 2',

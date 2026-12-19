@@ -42,7 +42,7 @@ draft: false
 
 | 字段 | 可用值 |
 | --- | --- |
-| `category` | `computer-basics` 计算机基础、`c` C 语言、`java` Java、`python` Python、`algorithms` 数据结构与算法、`stack` 技术栈、`projects` 项目实践 |
+| `category` | `computer-basics` 计算机基础、`c` C 语言、`java` Java、`python` Python、`algorithms` 数据结构与算法、`stack` 技术栈、`projects` 项目实践、`other` 其他 |
 | `level` | 入门、基础、进阶、实战 |
 | `type` | 概念、教程、实验、排错、速查、复盘 |
 
