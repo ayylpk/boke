@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-label="图 5 配置好后的 auth.json 与 config.toml 示例及字段说明">
+  <title>图 5 配置好后的 auth.json 与 config.toml 示例及字段说明</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="640" rx="16" fill="#fdf9fb"/>
+
+  <!-- auth.json -->
+  <rect x="48" y="36" width="330" height="346" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <path d="M48 50a14 14 0 0 1 14-14h302a14 14 0 0 1 14 14v24H48z" fill="#faf6fc"/>
+  <text x="68" y="58" class="mono" font-size="13.5" font-weight="700" fill="#302b38">auth.json</text>
+  <text x="358" y="58" text-anchor="end" class="mono" font-size="10.5" fill="#b48c82" letter-spacing="1.2">JSON</text>
+  <line x1="68" y1="74" x2="358" y2="74" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="76" y="112" class="mono" font-size="13.5" fill="#8a7a92">{</text>
+  <text x="76" y="142" class="mono" font-size="13.5"><tspan fill="#675473">  "OPENAI_API_KEY"</tspan><tspan fill="#8a7a92">: </tspan><tspan fill="#a46b5e">"......"</tspan></text>
+  <text x="76" y="172" class="mono" font-size="13.5" fill="#8a7a92">}</text>
+
+  <circle cx="334" cy="137" r="10" fill="#b48c82"/>
+  <text x="334" y="141" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">A</text>
+
+  <rect x="68" y="206" width="290" height="150" rx="12" fill="#faf6fc" stroke="#eadff0" stroke-width="1"/>
+  <text x="84" y="234" class="sans" font-size="12" font-weight="700" fill="#675473">说明</text>
+  <text x="84" y="260" class="sans" font-size="11.5" fill="#6d6374">这个文件只存 API Key，字段名固定为</text>
+  <text x="84" y="280" class="mono" font-size="11.5" fill="#675473">OPENAI_API_KEY</text>
+  <text x="84" y="302" class="sans" font-size="11.5" fill="#6d6374">值是中转站发给你的 Key；不要把这个</text>
+  <text x="84" y="322" class="sans" font-size="11.5" fill="#6d6374">文件发给别人或提交到 Git。</text>
+
+  <!-- config.toml -->
+  <rect x="398" y="36" width="514" height="346" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <path d="M398 50a14 14 0 0 1 14-14h486a14 14 0 0 1 14 14v24H398z" fill="#faf6fc"/>
+  <text x="418" y="58" class="mono" font-size="13.5" font-weight="700" fill="#302b38">config.toml</text>
+  <text x="892" y="58" text-anchor="end" class="mono" font-size="10.5" fill="#b48c82" letter-spacing="1.2">TOML</text>
+  <line x1="418" y1="74" x2="892" y2="74" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="418" y="104" class="mono" font-size="13"><tspan fill="#675473">model_provider</tspan><tspan fill="#8a7a92"> = </tspan><tspan fill="#a46b5e">"XXX"</tspan></text>
+  <circle cx="886" cy="99" r="9" fill="#b48c82"/>
+  <text x="886" y="103" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#ffffff">1</text>
+
+  <text x="418" y="126" class="mono" font-size="13"><tspan fill="#675473">model</tspan><tspan fill="#8a7a92"> = </tspan><tspan fill="#a46b5e">"gpt-6.3-astra"</tspan></text>
+  <circle cx="886" cy="121" r="9" fill="#b48c82"/>
+  <text x="886" y="125" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#ffffff">2</text>
+
+  <text x="418" y="148" class="mono" font-size="13"><tspan fill="#675473">model_reasoning_effort</tspan><tspan fill="#8a7a92"> = </tspan><tspan fill="#a46b5e">"high"</tspan></text>
+  <circle cx="886" cy="143" r="9" fill="#b48c82"/>
+  <text x="886" y="147" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#ffffff">3</text>
+
+  <text x="418" y="170" class="mono" font-size="13"><tspan fill="#675473">disable_response_storage</tspan><tspan fill="#8a7a92"> = </tspan><tspan fill="#8a5a3c">true</tspan></text>
+  <circle cx="886" cy="165" r="9" fill="#b48c82"/>
+  <text x="886" y="169" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#ffffff">4</text>
+
+  <text x="418" y="200" class="mono" font-size="13" font-weight="700" fill="#675473">[model_providers.XXX]</text>
+  <circle cx="886" cy="195" r="9" fill="#b48c82"/>
+  <text x="886" y="199" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#ffffff">5</text>
+
+  <text x="418" y="222" class="mono" font-size="13"><tspan fill="#675473">name</tspan><tspan fill="#8a7a92"> = </tspan><tspan fill="#a46b5e">"XXX"</tspan></text>
+  <text x="418" y="244" class="mono" font-size="13"><tspan fill="#675473">base_url</tspan><tspan fill="#8a7a92"> = </tspan><tspan fill="#a46b5e">"https://www.XXX.xyz"</tspan></text>
+  <text x="418" y="266" class="mono" font-size="13"><tspan fill="#675473">wire_api</tspan><tspan fill="#8a7a92"> = </tspan><tspan fill="#a46b5e">"responses"</tspan></text>
+  <circle cx="886" cy="261" r="9" fill="#b48c82"/>
+  <text x="886" y="265" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#ffffff">6</text>
+
+  <text x="418" y="288" class="mono" font-size="13"><tspan fill="#675473">requires_openai_auth</tspan><tspan fill="#8a7a92"> = </tspan><tspan fill="#8a5a3c">true</tspan></text>
+  <circle cx="886" cy="283" r="9" fill="#b48c82"/>
+  <text x="886" y="287" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#ffffff">7</text>
+
+  <text x="418" y="326" class="sans" font-size="11" fill="#8a7a92">XXX 代表供应商标识，实际是你在 CC Switch 里起的名字；示例为中转站配置。</text>
+
+  <!-- 图例 -->
+  <rect x="48" y="400" width="864" height="204" rx="14" fill="#f4ecf5" stroke="#e0d2e4" stroke-width="1"/>
+
+  <!-- 左列 -->
+  <circle cx="74" cy="438" r="10" fill="#b48c82"/>
+  <text x="74" y="442" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">A</text>
+  <text x="94" y="442" class="sans" font-size="12" fill="#4a4152"><tspan font-weight="700" fill="#302b38">OPENAI_API_KEY</tspan>：中转站发你的 API Key</text>
+
+  <circle cx="74" cy="480" r="10" fill="#b48c82"/>
+  <text x="74" y="484" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">1</text>
+  <text x="94" y="484" class="sans" font-size="12" fill="#4a4152"><tspan font-weight="700" fill="#302b38">model_provider</tspan>：选用哪家供应商，和下方段名一致</text>
+
+  <circle cx="74" cy="522" r="10" fill="#b48c82"/>
+  <text x="74" y="526" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">2</text>
+  <text x="94" y="526" class="sans" font-size="12" fill="#4a4152"><tspan font-weight="700" fill="#302b38">model</tspan>：实际请求的模型，改“模型名称”时自动更新</text>
+
+  <circle cx="74" cy="564" r="10" fill="#b48c82"/>
+  <text x="74" y="568" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">3</text>
+  <text x="94" y="568" class="sans" font-size="12" fill="#4a4152"><tspan font-weight="700" fill="#302b38">model_reasoning_effort</tspan>：思考强度，low / medium / high</text>
+
+  <!-- 右列 -->
+  <circle cx="500" cy="438" r="10" fill="#b48c82"/>
+  <text x="500" y="442" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">4</text>
+  <text x="520" y="442" class="sans" font-size="12" fill="#4a4152"><tspan font-weight="700" fill="#302b38">disable_response_storage</tspan>：不保存服务端响应，接第三方通常打开</text>
+
+  <circle cx="500" cy="480" r="10" fill="#b48c82"/>
+  <text x="500" y="484" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">5</text>
+  <text x="520" y="484" class="sans" font-size="12" fill="#4a4152"><tspan font-weight="700" fill="#302b38">[model_providers.XXX]</tspan>：连接参数段，含 name、base_url</text>
+
+  <circle cx="500" cy="522" r="10" fill="#b48c82"/>
+  <text x="500" y="526" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">6</text>
+  <text x="520" y="526" class="sans" font-size="12" fill="#4a4152"><tspan font-weight="700" fill="#302b38">wire_api</tspan>：接口协议，Codex 侧固定为 responses</text>
+
+  <circle cx="500" cy="564" r="10" fill="#b48c82"/>
+  <text x="500" y="568" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">7</text>
+  <text x="520" y="568" class="sans" font-size="12" fill="#4a4152"><tspan font-weight="700" fill="#302b38">requires_openai_auth</tspan>：要求携带认证，读取 auth.json 的 Key</text>
+
+  <text x="480" y="628" text-anchor="middle" class="sans" font-size="11.5" fill="#8a7a92">文件位于用户目录的 .codex 文件夹（Windows：C:\Users\你的用户名\.codex\）；若开启本地路由接管，地址可能被改写为本机路由</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="664" viewBox="0 0 960 664" role="img" aria-label="图 4 添加供应商：填表、获取模型列表并添加">
+  <title>图 4 添加供应商：填表、获取模型列表并添加</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="664" rx="16" fill="#fdf9fb"/>
+
+  <!-- 窗口 -->
+  <rect x="60" y="24" width="840" height="600" rx="16" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <path d="M60 40a16 16 0 0 1 16-16h808a16 16 0 0 1 16 16v18H60z" fill="#faf6fc"/>
+  <text x="88" y="48" class="serif" font-size="15" font-weight="700" fill="#302b38">添加供应商 · 自定义配置</text>
+  <circle cx="876" cy="42" r="4" fill="#e0d6e4"/>
+
+  <!-- 名称 / Key -->
+  <text x="88" y="96" class="sans" font-size="12.5" fill="#675473">供应商名称</text>
+  <circle cx="168" cy="92" r="10" fill="#b48c82"/>
+  <text x="168" y="96" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">1</text>
+  <rect x="88" y="104" width="360" height="40" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="102" y="129" class="sans" font-size="13" fill="#302b38">中转站示例</text>
+
+  <text x="516" y="96" class="sans" font-size="12.5" fill="#675473">API Key</text>
+  <rect x="516" y="104" width="356" height="40" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="530" y="129" class="mono" font-size="13" fill="#302b38">sk-••••••••••••••••</text>
+
+  <!-- 请求地址 -->
+  <text x="88" y="176" class="sans" font-size="12.5" fill="#675473">请求地址（base_url）</text>
+  <rect x="88" y="184" width="784" height="40" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="102" y="209" class="mono" font-size="13" fill="#302b38">https://www.XXX.xyz</text>
+  <text x="88" y="242" class="sans" font-size="11.5" fill="#8a7a92">按中转站文档给的地址填，不要自己加多余的路径</text>
+
+  <!-- 模型名称 -->
+  <text x="88" y="278" class="sans" font-size="12.5" fill="#675473">模型名称</text>
+  <circle cx="162" cy="274" r="11" fill="#b48c82"/>
+  <text x="162" y="278" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#ffffff">2</text>
+  <rect x="724" y="270" width="148" height="34" rx="10" fill="#ffffff" stroke="#c9b7cf" stroke-width="1.5"/>
+  <path d="M744 283v8m0 0l-4-4m4 4l4-4M738 294h12" fill="none" stroke="#675473" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="756" y="291" class="sans" font-size="12.5" fill="#302b38">获取模型列表</text>
+  <rect x="88" y="288" width="624" height="40" rx="10" fill="#ffffff" stroke="#c9b7cf" stroke-width="1.5"/>
+  <text x="102" y="313" class="mono" font-size="13" fill="#302b38">gpt-6.3-astra</text>
+
+  <!-- 模型下拉示意 -->
+  <rect x="520" y="336" width="352" height="126" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="536" y="358" class="sans" font-size="11.5" fill="#8a7a92">获取到的模型（示意）</text>
+  <text x="536" y="386" class="mono" font-size="12.5" fill="#4a4152">gpt-5.4</text>
+  <rect x="528" y="394" width="336" height="34" rx="8" fill="#f4ecf5"/>
+  <text x="536" y="416" class="mono" font-size="12.5" font-weight="700" fill="#302b38">gpt-6.3-astra</text>
+  <path d="M838 411l5 5 9-10" fill="none" stroke="#675473" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="536" y="448" class="mono" font-size="12.5" fill="#4a4152">gpt-5.4-mini</text>
+
+  <text x="88" y="356" class="sans" font-size="11.5" fill="#8a7a92">指定使用的模型，保存后会自动更新到</text>
+  <text x="88" y="376" class="sans" font-size="11.5" fill="#8a7a92">config.toml 中；列表里没有想用的模型，</text>
+  <text x="88" y="396" class="sans" font-size="11.5" fill="#8a7a92">也可以直接手动填模型名。</text>
+
+  <!-- 上游格式 -->
+  <text x="88" y="490" class="sans" font-size="12.5" fill="#675473">上游格式（高级选项）</text>
+  <rect x="88" y="500" width="784" height="40" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="102" y="525" class="sans" font-size="13" fill="#302b38">Responses（原生，可直连）</text>
+  <path d="M846 516l6 6 6-6" fill="none" stroke="#675473" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="88" y="558" class="sans" font-size="11.5" fill="#8a7a92">中转站只给 Chat Completions 时改选对应项，并到设置里开启本地路由做转换</text>
+
+  <!-- 底部按钮 -->
+  <circle cx="790" cy="560" r="11" fill="#b48c82"/>
+  <text x="790" y="564" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#ffffff">3</text>
+  <rect x="648" y="572" width="96" height="38" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="696" y="596" text-anchor="middle" class="sans" font-size="13" fill="#675473">取消</text>
+  <rect x="756" y="572" width="116" height="38" rx="10" fill="#4f7df3"/>
+  <text x="814" y="596" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#ffffff">添加</text>
+
+  <text x="480" y="648" text-anchor="middle" class="sans" font-size="12.5" fill="#675473">顺序：<tspan font-weight="700" fill="#302b38">1 填名称 / Key / 地址 → 2 获取模型列表并选模型 → 3 点“添加”，回列表点“启用”</tspan></text>
+</svg>

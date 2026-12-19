@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>通过 CC Switch 路由到 ChatGPT：从下载到接入中转站 · 栈边札记</title>
+  <meta name="description" content="在 Windows 上从微软商店装好 ChatGPT，再从 ccswitch.io 下载 CC Switch，打开本地路由与 Codex 开关，在 ChatGPT 面板添加供应商并启用，就能把请求路由到指定线路；以中转站为例附上配置后的 auth.json 与 config.toml 及逐字段说明。">
+  <meta property="og:title" content="通过 CC Switch 路由到 ChatGPT：从下载到接入中转站">
+  <meta property="og:description" content="在 Windows 上从微软商店装好 ChatGPT，再从 ccswitch.io 下载 CC Switch，打开本地路由与 Codex 开关，在 ChatGPT 面板添加供应商并启用，就能把请求路由到指定线路；以中转站为例附上配置后的 auth.json 与 config.toml 及逐字段说明。">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://www.sorasakihina.cn/posts/cc-switch.html">
+    <link rel="alternate" type="application/rss+xml" title="栈边札记" href="https://www.sorasakihina.cn/rss.xml">
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=3">
+  <script src="../assets/reader.js?v=3" defer></script>
+</head>
+<body>
+<header class="bar frame">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="../assets/mark.svg" alt="">栈边札记</a>
+  <nav aria-label="主导航"><a href="../knowledge.html" aria-current="page">知识库</a><a href="../articles.html" >搜索</a><a href="../about.html" >关于</a></nav>
+  <div class="tools"><button type="button" class="hina-watch" aria-label="日奈的便笺" title="日奈的便笺" aria-haspopup="dialog"><img src="../assets/hina-sigil.svg" alt=""></button><select class="season" aria-label="季节主题"><option value="auto">自动</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select><button class="icon mode" aria-label="切换深色模式"></button></div>
+</header>
+<main class="inner frame reader"><article class="article-page" data-category="stack">
+    <div class="crumb"><a href="../knowledge.html">知识库</a> / <a href="../category-stack.html">技术栈</a>
+      <button class="article-seal" type="button" aria-haspopup="dialog" aria-label="日奈的便笺"><img src="../assets/hina.svg" alt=""></button>
+    </div>
+    <h1>通过 CC Switch 路由到 ChatGPT：从下载到接入中转站</h1>
+    <p class="lede">在 Windows 上从微软商店装好 ChatGPT，再从 ccswitch.io 下载 CC Switch，打开本地路由与 Codex 开关，在 ChatGPT 面板添加供应商并启用，就能把请求路由到指定线路；以中转站为例附上配置后的 auth.json 与 config.toml 及逐字段说明。</p>
+    <div class="meta"><span class="article-category-chip">教程</span><span>入门</span><time>2026-12-19</time><span>约 15 分钟</span><a href="../articles.html?tag=CC%20Switch">#CC Switch</a><a href="../articles.html?tag=ChatGPT">#ChatGPT</a><a href="../articles.html?tag=Codex">#Codex</a><a href="../articles.html?tag=API%20%E8%B7%AF%E7%94%B1">#API 路由</a><a href="../articles.html?tag=%E4%B8%AD%E8%BD%AC%E7%AB%99">#中转站</a></div>
+    <div class="prose"><p>ChatGPT 桌面版默认直连 OpenAI。想让它走中转站或别的线路，需要改两个文件：<code>auth.json</code> 存 Key，<code>config.toml</code> 指定供应商、模型和协议；如果客户端和上游说的接口格式不一样，中间还得有一个本地服务做转换。CC Switch 把这两件事合在一起：在界面里点几下，它替你写这两个文件，并在需要时用本机路由转发请求。</p>
+<p>下面按实际操作顺序走一遍，从下载 ChatGPT 开始，到最后在 ChatGPT 面板里接入一个中转站、查看生成的两个配置文件。以 2026 年 12 月 CC Switch 4.x 的 Windows 版为准，不同版本按钮位置略有差别，以你界面为准。</p>
+<h2 id="part-1">先看全流程</h2>
+<p>整件事一共六步，其中第三步和第四步都在 CC Switch 里完成：</p>
+<ol>
+<li>在微软商店下载并安装 <strong>ChatGPT</strong>；</li>
+<li>到 <code>ccswitch.io/zh</code> 下载 <strong>CC Switch</strong>；</li>
+<li>打开 CC Switch，左上角齿轮 → 设置 → 路由，打开<strong>路由总开关</strong>、<strong>在主页面显示本地路由开关</strong>，以及“路由启用”里的 <strong>Codex</strong>；</li>
+<li>回到主页面，选中图标栏里<strong>从左往右第三个</strong>（ChatGPT 图标）面板；</li>
+<li>点右上角“+”，填好名称、Key、地址，点“获取模型列表”确认有想用的模型，再点“添加”；</li>
+<li>回列表点“启用”，重开 ChatGPT 验证。</li>
+</ol>
+<p><a href="../assets/cc-switch/fig-1-flow.svg"><img src="../assets/cc-switch/fig-1-flow.svg" alt="图 1 通过 CC Switch 路由到 ChatGPT 的六个步骤"></a></p>
+<h2 id="part-2">第一步：下载 ChatGPT</h2>
+<p>Windows 打开微软商店（Microsoft Store），搜索“ChatGPT”，选 OpenAI 发布的官方应用，下载并安装，登录账号。</p>
+<p>这一步装的是客户端，真正发出请求的是它；CC Switch 不改 ChatGPT 的功能，只改它的配置文件。如果你用的是 Codex CLI 而不是桌面版，后面的步骤完全一样——两者读的是同一套 <code>auth.json</code> 和 <code>config.toml</code>。</p>
+<h2 id="part-3">第二步：下载 CC Switch</h2>
+<p>打开官网 <code>https://ccswitch.io/zh/</code>，按自己的系统版本下载：</p>
+<ul>
+<li><strong>Windows 10 及以上</strong>：选 Windows 安装包（<code>.msi</code>）或免安装的 Portable 压缩包（解压后双击运行）。</li>
+<li><strong>macOS 10.15 及以上</strong>：下载 <code>.zip</code>，或 <code>brew tap farion1231/ccswitch &amp;&amp; brew install --cask cc-switch</code>。</li>
+<li><strong>Linux</strong>：<code>.deb</code>（Ubuntu 22.04+ / Debian 11+）或 <code>.AppImage</code>（Fedora 34+ 等）。</li>
+</ul>
+<p>CC Switch 免费开源，官方渠道只有官网 <code>ccswitch.io</code> 和源码仓库 <code>github.com/farion1231/cc-switch</code>（安装包在 GitHub Releases）。任何收费、或者要你输入账号密码的“CC Switch”都是假的。</p>
+<p>首次打开时，它会把本机已有的 Claude Code、Codex 等配置导入成一个叫 <code>default</code> 的供应商，原有配置不会丢。</p>
+<h2 id="part-4">第三步：打开本地路由，并把 Codex 打开</h2>
+<p>双击打开 CC Switch。主界面左上角是绿色的 CC Switch 标题，右边一排小图标：<strong>齿轮</strong>（设置）、向上箭头、柱状图；最右侧是本地路由开关。</p>
+<ol>
+<li>
+<p>点左上角的<strong>齿轮</strong>进入“设置”。顶部标签依次是：通用、<strong>路由</strong>、认证、高级、使用统计、关于。</p>
+</li>
+<li>
+<p>点<strong>路由</strong>，在“本地路由”卡片里确认状态是“运行中”（默认服务地址 <code>127.0.0.1:15721</code>），然后打开三个开关：</p>
+<ul>
+<li><strong>路由总开关</strong>：启动本机的路由服务；</li>
+<li><strong>在主页面显示本地路由开关</strong>：开启后主页面顶部会显示路由和故障转移开关，方便随时看；</li>
+<li><strong>路由启用 → Codex</strong>：让 ChatGPT / Codex 的请求通过本地路由转发。Claude、Gemini 用到时再开。</li>
+</ul>
+</li>
+</ol>
+<p><a href="../assets/cc-switch/fig-2-settings-route.svg"><img src="../assets/cc-switch/fig-2-settings-route.svg" alt="图 2 设置 → 路由：打开路由总开关、主页面显示和 Codex 路由启用"></a></p>
+<p>这里容易被绕住的是名字：主页面上的图标是 ChatGPT，但路由开关和配置文件里写的是 <strong>Codex</strong>。原因是 ChatGPT 桌面版和 Codex CLI 共用同一套配置（用户目录下的 <code>.codex</code> 文件夹，里面就是 <code>auth.json</code> 和 <code>config.toml</code>）。所以要让 ChatGPT 走路由，这里勾的是 Codex。</p>
+<h2 id="part-5">第四步：回到主页面，选中 ChatGPT 面板</h2>
+<p>在设置页左上角点返回箭头回到主页面。顶部是一排应用图标：Claude Code、Claude Desktop、<strong>ChatGPT</strong>、Gemini……，<strong>从左往右数第三个</strong>（ChatGPT 图标，选中时是白色圆角高亮）就是本文要配置的面板。右侧工具区最右边那个橙色圆形“+”是添加供应商。</p>
+<p><a href="../assets/cc-switch/fig-3-main-bar.svg"><img src="../assets/cc-switch/fig-3-main-bar.svg" alt="图 3 主页面顶栏：左数第三个 ChatGPT 面板与右上角加号"></a></p>
+<h2 id="part-6">第五步：点“+”，添加供应商</h2>
+<p>在 ChatGPT 面板右上角点“+”，根据自己的账号或 Key 选择接入方式：</p>
+<table>
+<thead>
+<tr>
+<th>手里有什么</th>
+<th>怎么加</th>
+<th>要填什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>官方账号（如 ChatGPT 订阅）</td>
+<td>预设 → 账号登录</td>
+<td>登录授权，不用 API Key</td>
+</tr>
+<tr>
+<td>官方 API 或模型厂商的 Key</td>
+<td>预设 → 模型厂商</td>
+<td>多数预设只填 API Key</td>
+</tr>
+<tr>
+<td>中转站（二手贩子）</td>
+<td>自定义配置</td>
+<td>名称、API Key、请求地址、模型</td>
+</tr>
+<tr>
+<td>本机跑的模型（Ollama 等）</td>
+<td>预设 → 本地</td>
+<td>先启动本地服务并下载模型，Key 填占位值</td>
+</tr>
+</tbody>
+</table>
+<p>下面以<strong>中转站</strong>为例，走一遍自定义配置：</p>
+<ol>
+<li><strong>供应商名称</strong>：自己认得出就行，比如对方的名字。</li>
+<li><strong>API Key</strong>：中转站发给你的 Key，原样粘贴，不要带空格。</li>
+<li><strong>请求地址（<code>base_url</code>）</strong>：中转站文档给的地址，例如 <code>https://www.XXX.xyz</code>，按它的写法填，不要自己多加路径。</li>
+<li><strong>模型名称</strong>：点输入框右侧的<strong>获取模型列表</strong>。CC Switch 会按 OpenAI 兼容的 <code>/v1/models</code> 把中转站可用的模型拉下来，在列表里看有没有想用的（例如 <code>gpt-5.4</code>、<code>gpt-6.3-astra</code>），有就点选；拉取失败或列表里没有，就直接手动填模型名。输入框下方写着“指定使用的模型，将自动更新到 config.toml 中”。</li>
+<li><strong>上游格式</strong>（高级选项）：中转站支持 Responses 就保持 <code>Responses</code>（原生，可直连）；只给 Chat Completions 就选对应项，这时要靠第三步打开的本地路由做格式转换。</li>
+<li>填完点右下角<strong>添加</strong>，回到供应商列表，找到新卡片点<strong>启用</strong>。</li>
+</ol>
+<p><a href="../assets/cc-switch/fig-4-add-provider.svg"><img src="../assets/cc-switch/fig-4-add-provider.svg" alt="图 4 添加供应商：填表、获取模型列表并添加"></a></p>
+<p>如果启用时提示需要路由服务，回到 设置 → 路由 检查第三步的三个开关是不是都开着。</p>
+<h2 id="part-7">第六步：配置好后，文件里是什么样</h2>
+<p>启用之后，ChatGPT（Codex）读的是用户目录下 <code>.codex</code> 文件夹里的两个文件：<code>C:\Users\你的用户名\.codex\auth.json</code> 和 <code>config.toml</code>。以接入中转站 <code>XXX</code>、模型 <code>gpt-6.3-astra</code> 为例，配置好后的内容如下：</p>
+<p><code>auth.json</code>（JSON）：</p>
+<section class="snippet"><header>json<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;OPENAI_API_KEY&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;......&quot;</span>
+<span class="hljs-punctuation">}</span>
+</code></pre></section><p><code>config.toml</code>（TOML）：</p>
+<section class="snippet"><header>toml<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-attr">model_provider</span> = <span class="hljs-string">&quot;XXX&quot;</span>
+<span class="hljs-attr">model</span> = <span class="hljs-string">&quot;gpt-6.3-astra&quot;</span>
+<span class="hljs-attr">model_reasoning_effort</span> = <span class="hljs-string">&quot;high&quot;</span>
+<span class="hljs-attr">disable_response_storage</span> = <span class="hljs-literal">true</span>
+
+<span class="hljs-section">[model_providers.XXX]</span>
+<span class="hljs-attr">name</span> = <span class="hljs-string">&quot;XXX&quot;</span>
+<span class="hljs-attr">base_url</span> = <span class="hljs-string">&quot;https://www.XXX.xyz&quot;</span>
+<span class="hljs-attr">wire_api</span> = <span class="hljs-string">&quot;responses&quot;</span>
+<span class="hljs-attr">requires_openai_auth</span> = <span class="hljs-literal">true</span>
+</code></pre></section><p><a href="../assets/cc-switch/fig-5-config-files.svg"><img src="../assets/cc-switch/fig-5-config-files.svg" alt="图 5 配置好后的 auth.json 与 config.toml 示例及字段说明"></a></p>
+<p>逐字段说明：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>auth.json</code> 的 <code>OPENAI_API_KEY</code></td>
+<td>你的 API Key，字段名固定，值是中转站发你的那串 Key</td>
+</tr>
+<tr>
+<td><code>model_provider = &quot;XXX&quot;</code></td>
+<td>选用哪家供应商；值要和下面 <code>[model_providers.XXX]</code> 的段名一致</td>
+</tr>
+<tr>
+<td><code>model = &quot;gpt-6.3-astra&quot;</code></td>
+<td>实际请求的模型名；在界面里换“模型名称”时这里自动更新</td>
+</tr>
+<tr>
+<td><code>model_reasoning_effort = &quot;high&quot;</code></td>
+<td>思考强度，取 <code>low</code> / <code>medium</code> / <code>high</code>，越高越慢也越耗 token</td>
+</tr>
+<tr>
+<td><code>disable_response_storage = true</code></td>
+<td>不让服务端保存响应记录；接第三方接口通常打开，避免对方不支持存储参数</td>
+</tr>
+<tr>
+<td><code>[model_providers.XXX]</code></td>
+<td>这一家供应商的连接参数段</td>
+</tr>
+<tr>
+<td><code>name = &quot;XXX&quot;</code></td>
+<td>供应商显示名</td>
+</tr>
+<tr>
+<td><code>base_url = &quot;https://www.XXX.xyz&quot;</code></td>
+<td>请求地址，中转站给的根地址</td>
+</tr>
+<tr>
+<td><code>wire_api = &quot;responses&quot;</code></td>
+<td>使用的接口协议，Codex 侧固定为 <code>responses</code></td>
+</tr>
+<tr>
+<td><code>requires_openai_auth = true</code></td>
+<td>要求携带认证，读取 <code>auth.json</code> 里的 Key</td>
+</tr>
+</tbody>
+</table>
+<p>两点提醒：</p>
+<ul>
+<li><code>XXX</code> 是你在 CC Switch 里起的供应商标识，<code>......</code> 处是你的真实 Key。这两个文件不要发给别人，也不要提交进 Git。</li>
+<li>上面的示例是直连形态（<code>base_url</code> 直接指向中转站）的写法。如果你开着本地路由并已接管 Codex，<code>base_url</code> 可能被改写成 <code>http://127.0.0.1:15721/v1</code>，认证项变成占位符，真实 Key 留在 CC Switch 里、由转发时注入。以 CC Switch 实际写入的内容为准，不要手改这两个文件——改界面里的配置即可。</li>
+</ul>
+<h2 id="part-8">第七步：验证是否生效</h2>
+<ol>
+<li>把 ChatGPT 完全退出（任务栏托盘里也退出），再重新打开；用 Codex CLI 的话，重开一个终端会话。Codex 系在启动时读 <code>config.toml</code>，不重开不生效。</li>
+<li>发一条消息，确认能正常回复。</li>
+<li>回到 CC Switch，在 设置 → 路由 页看当前 Provider 是不是刚启用的那家、总请求数有没有上涨。</li>
+<li>改完的生效规则：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>客户端</th>
+<th>改完什么时候生效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT / Codex</td>
+<td>退出并重开应用，或重开终端会话</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>即时生效（热重载）</td>
+</tr>
+<tr>
+<td>Claude Desktop / Gemini CLI / Grok Build</td>
+<td>重启对应客户端</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-9">排错速查</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>启用后没反应，还在用旧模型</td>
+<td>客户端没重开</td>
+<td>完全退出 ChatGPT / 重开终端会话</td>
+</tr>
+<tr>
+<td>401 / 403</td>
+<td>Key 填错、带了空格，或认证字段不对</td>
+<td>重新粘贴 Key；自定义配置里的认证字段保持默认</td>
+</tr>
+<tr>
+<td>404 / 模型不存在</td>
+<td>模型名不在中转站可用列表里</td>
+<td>用“获取模型列表”重新选，或核对中转站给的模型名</td>
+</tr>
+<tr>
+<td>提示需要路由服务，或请求连不上</td>
+<td>路由总开关或 Codex 开关没开；端口被占</td>
+<td>设置 → 路由 确认“运行中”、Codex 已开；报 <code>Address already in use</code> 就换一个 1024–65535 的端口</td>
+</tr>
+<tr>
+<td>“获取模型列表”失败或为空</td>
+<td>中转站没实现 <code>/v1/models</code>，或地址写错</td>
+<td>手动填模型名，核对 <code>base_url</code></td>
+</tr>
+<tr>
+<td>关掉 CC Switch 后 ChatGPT 用不了</td>
+<td>配置还指着本机路由，服务已停</td>
+<td>重新打开 CC Switch，或把路由启用关掉让其恢复直连</td>
+</tr>
+<tr>
+<td>在 WSL2 里连不上本机路由</td>
+<td>路由只监听 <code>127.0.0.1</code></td>
+<td>监听地址改 <code>0.0.0.0</code>，连接地址填 WSL 能访问的 Windows 主机 IP，防火墙放行端口</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-10">延伸：Claude Code 用 GPT，Codex 用 Claude</h2>
+<p>这套界面不只服务 ChatGPT 面板。CC Switch 还有两种连接方式，以及反向的用法：</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>做什么</th>
+<th>适合什么时候</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直连</td>
+<td>启用哪个供应商就把哪家的地址和 Key 写进客户端配置，请求不经过 CC Switch</td>
+<td>只用一家，且客户端和上游协议对得上</td>
+</tr>
+<tr>
+<td>路由</td>
+<td>客户端只连本机 <code>127.0.0.1:15721</code>，CC Switch 转发并做格式转换、故障转移、用量记录</td>
+<td>跨协议（如 Claude Code 用 GPT），或需要换线路</td>
+</tr>
+<tr>
+<td>聚合</td>
+<td>把多家模型放进同一个模型列表，选哪个就发给哪家；不做故障转移</td>
+<td>想在一个 <code>/model</code> 菜单里切多家模型</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>在 Claude Code 里用 GPT 模型</strong>：Claude Code 面板 → “+” → 自定义配置 → 请求地址填网关根地址 → API 格式选 <code>OpenAI Responses API（需开启路由）</code> → 认证字段保持默认的 <code>ANTHROPIC_AUTH_TOKEN</code> → 填模型映射（至少填默认兜底模型）→ 保存后启用 → 设置 → 路由 里把 Claude 打开 → 重开终端会话，<code>/model</code> 里应出现映射的显示名。</li>
+<li><strong>在 Codex 里用 Claude 模型</strong>：ChatGPT 面板 → “+” → 自定义配置 → 上游格式选 Anthropic Messages，Key 只留在 CC Switch 里由路由注入；若网关限制只能从 Claude Code 使用，再打开“模拟 Claude Code 客户端”。</li>
+</ul>
+<h2 id="part-11">安全与合规</h2>
+<ul>
+<li>中转站是“二手贩子”：你的请求内容、Key 都会经过对方服务器，模型来源、数据留存和计费都以对方为准。主力 Key 不要交给来源不明的中转站，重要代码也别走不可信线路。</li>
+<li>用 ChatGPT 订阅的 OAuth 凭据给其他客户端使用，可能违反 OpenAI 的服务条款，也存在风控风险，自行权衡。</li>
+<li>只从官网和 GitHub Releases 下载 CC Switch；用量看板里的金额是本地估算，不等于实际账单。</li>
+</ul>
+<h2 id="part-12">一页速查</h2>
+<ol>
+<li>微软商店搜“ChatGPT”，安装并登录。</li>
+<li>打开 <code>https://ccswitch.io/zh/</code>，按自己的系统下载 CC Switch。</li>
+<li>左上角齿轮 → 设置 → 路由：开<strong>路由总开关</strong>、<strong>在主页面显示本地路由开关</strong>、<strong>路由启用里的 Codex</strong>。</li>
+<li>回主页面，点图标栏左数第三个（ChatGPT 面板）。</li>
+<li>点右上角“+”：选预设或<strong>自定义配置</strong>，填名称、API Key、请求地址、模型；点<strong>获取模型列表</strong>确认模型，再点<strong>添加</strong>。</li>
+<li>回列表点<strong>启用</strong>，彻底重开 ChatGPT；配置写入 <code>~/.codex/auth.json</code> 与 <code>config.toml</code>，路由页请求数上涨即生效。</li>
+</ol>
+</div>
+    <nav class="pager" aria-label="继续阅读"><a href="../category-stack.html">技术栈分类</a><a href="../articles.html">全部文章 →</a></nav>
+  </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">先看全流程</a><a href="#part-2">第一步：下载 ChatGPT</a><a href="#part-3">第二步：下载 CC Switch</a><a href="#part-4">第三步：打开本地路由，并把 Codex 打开</a><a href="#part-5">第四步：回到主页面，选中 ChatGPT 面板</a><a href="#part-6">第五步：点“+”，添加供应商</a><a href="#part-7">第六步：配置好后，文件里是什么样</a><a href="#part-8">第七步：验证是否生效</a><a href="#part-9">排错速查</a><a href="#part-10">延伸：Claude Code 用 GPT，Codex 用 Claude</a><a href="#part-11">安全与合规</a><a href="#part-12">一页速查</a></details></main>
+<footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
+<dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">
+  <form method="dialog"><button class="hina-close" aria-label="关闭">×</button></form>
+  <img width="130" src="../assets/hina.svg" alt="空崎日奈">
+  <h2 id="greeting">辛苦了，老师。</h2><p>忙里也要记得喝口茶。剩下的代码，明天再一起慢慢看吧。</p><small>—— 空崎日奈</small>
+</dialog>
+
+</body>
+</html>
