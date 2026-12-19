@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="图 1 关系型数据库、文档数据库与 Redis 键值存储的对比">
+  <title>图 1 关系型数据库、文档数据库与 Redis 键值存储的对比</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="600" rx="16" fill="#fdf9fb"/>
+
+  <!-- 左：关系型 -->
+  <rect x="40" y="40" width="276" height="520" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="62" y="78" class="serif" font-size="19" font-weight="700" fill="#302b38">关系型（SQL）</text>
+  <text x="294" y="76" text-anchor="end" class="mono" font-size="10.5" fill="#b48c82">表 + 关联</text>
+  <line x1="62" y1="92" x2="294" y2="92" stroke="#eee5f0" stroke-width="1"/>
+
+  <!-- users 表 -->
+  <text x="62" y="112" class="sans" font-size="11" fill="#8a7a92">users 表</text>
+  <rect x="62" y="118" width="232" height="90" rx="6" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <rect x="62" y="118" width="232" height="30" rx="6" fill="#f4ecf5"/>
+  <line x1="62" y1="148" x2="294" y2="148" stroke="#e5dbe9" stroke-width="1"/>
+  <line x1="62" y1="178" x2="294" y2="178" stroke="#e5dbe9" stroke-width="1"/>
+  <line x1="112" y1="118" x2="112" y2="208" stroke="#e5dbe9" stroke-width="1"/>
+  <text x="74" y="138" class="mono" font-size="11.5" fill="#675473">id</text>
+  <text x="124" y="138" class="sans" font-size="11.5" fill="#675473">name</text>
+  <text x="74" y="168" class="mono" font-size="11.5" fill="#4a4152">1</text>
+  <text x="124" y="168" class="sans" font-size="12" fill="#302b38">日奈</text>
+  <text x="74" y="198" class="mono" font-size="11.5" fill="#4a4152">2</text>
+  <text x="124" y="198" class="sans" font-size="12" fill="#302b38">小夏</text>
+  <rect x="62" y="118" width="232" height="90" rx="6" fill="none" stroke="#d9cfdd" stroke-width="1.3"/>
+
+  <!-- 关联箭头 -->
+  <line x1="110" y1="208" x2="110" y2="240" stroke="#b48c82" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <path d="M110 248l-5-10h10z" fill="#b48c82"/>
+  <text x="122" y="232" class="sans" font-size="10.5" fill="#8a7a92">user_id 指向 users.id</text>
+
+  <!-- orders 表 -->
+  <text x="62" y="256" class="sans" font-size="11" fill="#8a7a92">orders 表</text>
+  <rect x="62" y="262" width="232" height="120" rx="6" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <rect x="62" y="262" width="232" height="30" rx="6" fill="#f4ecf5"/>
+  <line x1="62" y1="292" x2="294" y2="292" stroke="#e5dbe9" stroke-width="1"/>
+  <line x1="62" y1="322" x2="294" y2="322" stroke="#e5dbe9" stroke-width="1"/>
+  <line x1="62" y1="352" x2="294" y2="352" stroke="#e5dbe9" stroke-width="1"/>
+  <line x1="108" y1="262" x2="108" y2="382" stroke="#e5dbe9" stroke-width="1"/>
+  <line x1="182" y1="262" x2="182" y2="382" stroke="#e5dbe9" stroke-width="1"/>
+  <text x="70" y="282" class="mono" font-size="11" fill="#675473">id</text>
+  <text x="116" y="282" class="mono" font-size="11" fill="#675473">user_id</text>
+  <text x="190" y="282" class="mono" font-size="11" fill="#675473">amount</text>
+  <text x="70" y="312" class="mono" font-size="11.5" fill="#4a4152">101</text>
+  <text x="116" y="312" class="mono" font-size="11.5" fill="#4a4152">1</text>
+  <text x="190" y="312" class="mono" font-size="11.5" fill="#4a4152">59</text>
+  <text x="70" y="342" class="mono" font-size="11.5" fill="#4a4152">102</text>
+  <text x="116" y="342" class="mono" font-size="11.5" fill="#4a4152">1</text>
+  <text x="190" y="342" class="mono" font-size="11.5" fill="#4a4152">128</text>
+  <text x="70" y="372" class="mono" font-size="11.5" fill="#4a4152">103</text>
+  <text x="116" y="372" class="mono" font-size="11.5" fill="#4a4152">2</text>
+  <text x="190" y="372" class="mono" font-size="11.5" fill="#4a4152">39</text>
+  <rect x="62" y="262" width="232" height="120" rx="6" fill="none" stroke="#d9cfdd" stroke-width="1.3"/>
+
+  <text x="62" y="412" class="sans" font-size="12.5" fill="#4a4152">· 拆成多张表，靠 id 关联</text>
+  <text x="62" y="438" class="sans" font-size="12.5" fill="#4a4152">· 查某人的订单要 JOIN 多张表</text>
+  <text x="62" y="464" class="sans" font-size="12.5" fill="#4a4152">· 结构提前定好，约束、事务强</text>
+  <text x="62" y="490" class="sans" font-size="12.5" fill="#4a4152">· 数据不重复，改一处就生效</text>
+  <text x="62" y="524" class="mono" font-size="10" fill="#8a7a92">SELECT * FROM orders</text>
+  <text x="62" y="540" class="mono" font-size="10" fill="#8a7a92">JOIN users ON orders.user_id = users.id</text>
+
+  <!-- 中：文档 -->
+  <rect x="340" y="40" width="276" height="520" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="362" y="78" class="serif" font-size="19" font-weight="700" fill="#302b38">文档（NoSQL）</text>
+  <text x="594" y="76" text-anchor="end" class="mono" font-size="10.5" fill="#b48c82">JSON 文档</text>
+  <line x1="362" y1="92" x2="594" y2="92" stroke="#eee5f0" stroke-width="1"/>
+
+  <rect x="360" y="106" width="236" height="230" rx="10" fill="#faf6fc" stroke="#e5dbe9" stroke-width="1"/>
+  <g class="mono" font-size="10.8">
+    <text x="372" y="130" fill="#8a7a92">{</text>
+    <text x="372" y="149" fill="#8a7a92">  <tspan fill="#675473">"user_id"</tspan>: <tspan fill="#8a5a3c">1</tspan>,</text>
+    <text x="372" y="168" fill="#8a7a92">  <tspan fill="#675473">"name"</tspan>: <tspan fill="#a46b5e">"日奈"</tspan>,</text>
+    <text x="372" y="187" fill="#8a7a92">  <tspan fill="#675473">"orders"</tspan>: [</text>
+    <text x="372" y="206" fill="#8a7a92">    { <tspan fill="#675473">"id"</tspan>: <tspan fill="#8a5a3c">101</tspan>, <tspan fill="#675473">"amount"</tspan>: <tspan fill="#8a5a3c">59</tspan>,</text>
+    <text x="372" y="225" fill="#8a7a92">      <tspan fill="#675473">"items"</tspan>: [<tspan fill="#a46b5e">"键盘"</tspan>] },</text>
+    <text x="372" y="244" fill="#8a7a92">    { <tspan fill="#675473">"id"</tspan>: <tspan fill="#8a5a3c">102</tspan>, <tspan fill="#675473">"amount"</tspan>: <tspan fill="#8a5a3c">128</tspan>,</text>
+    <text x="372" y="263" fill="#8a7a92">      <tspan fill="#675473">"items"</tspan>: [<tspan fill="#a46b5e">"鼠标"</tspan>] }</text>
+    <text x="372" y="282" fill="#8a7a92">  ]</text>
+    <text x="372" y="301" fill="#8a7a92">}</text>
+  </g>
+
+  <text x="362" y="374" class="sans" font-size="12.5" fill="#4a4152">· 一个用户的订单装进一个文档</text>
+  <text x="362" y="400" class="sans" font-size="12.5" fill="#4a4152">· 读一次就拿全，不用 JOIN</text>
+  <text x="362" y="426" class="sans" font-size="12.5" fill="#4a4152">· 用户、商品信息会在多个文档</text>
+  <text x="374" y="446" class="sans" font-size="12.5" fill="#4a4152">重复出现，改一处要更新多份</text>
+  <text x="362" y="472" class="sans" font-size="12.5" fill="#4a4152">· 字段灵活，增删方便</text>
+  <text x="362" y="498" class="sans" font-size="12.5" fill="#4a4152">· 跨文档一致性由程序自己保证</text>
+
+  <!-- 右：键值 Redis -->
+  <rect x="640" y="40" width="276" height="520" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="662" y="78" class="serif" font-size="19" font-weight="700" fill="#302b38">键值（Redis）</text>
+  <text x="894" y="76" text-anchor="end" class="mono" font-size="10.5" fill="#b48c82">Key → Value</text>
+  <line x1="662" y1="92" x2="894" y2="92" stroke="#eee5f0" stroke-width="1"/>
+
+  <rect x="660" y="106" width="236" height="56" rx="9" fill="#faf6fc" stroke="#e5dbe9" stroke-width="1"/>
+  <text x="672" y="127" class="mono" font-size="11" font-weight="700" fill="#675473">user:1:name</text>
+  <text x="672" y="148" class="mono" font-size="11" fill="#a46b5e">"日奈"</text>
+  <text x="886" y="148" text-anchor="end" class="sans" font-size="10" fill="#8a7a92">String</text>
+
+  <rect x="660" y="170" width="236" height="56" rx="9" fill="#faf6fc" stroke="#e5dbe9" stroke-width="1"/>
+  <text x="672" y="191" class="mono" font-size="11" font-weight="700" fill="#675473">user:1</text>
+  <text x="672" y="212" class="mono" font-size="11" fill="#a46b5e">{ name, level }</text>
+  <text x="886" y="212" text-anchor="end" class="sans" font-size="10" fill="#8a7a92">Hash</text>
+
+  <rect x="660" y="234" width="236" height="56" rx="9" fill="#faf6fc" stroke="#e5dbe9" stroke-width="1"/>
+  <text x="672" y="255" class="mono" font-size="11" font-weight="700" fill="#675473">rank:score</text>
+  <text x="672" y="276" class="mono" font-size="11" fill="#a46b5e">小夏 4200 · 日奈 3500</text>
+  <text x="886" y="276" text-anchor="end" class="sans" font-size="10" fill="#8a7a92">ZSet</text>
+
+  <rect x="660" y="298" width="236" height="56" rx="9" fill="#faf6fc" stroke="#e5dbe9" stroke-width="1"/>
+  <text x="672" y="319" class="mono" font-size="11" font-weight="700" fill="#675473">code:138xxxx</text>
+  <text x="672" y="340" class="mono" font-size="11" fill="#a46b5e">123456</text>
+  <text x="886" y="340" text-anchor="end" class="sans" font-size="10" fill="#8a7a92">EX 300 秒</text>
+
+  <rect x="660" y="370" width="236" height="82" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="672" y="394" class="sans" font-size="11.5" fill="#675473">Redis 是键值数据库，不是文档数据库；</text>
+  <text x="672" y="413" class="sans" font-size="11.5" fill="#675473">Value 除字符串，还能是哈希、列表、</text>
+  <text x="672" y="432" class="sans" font-size="11.5" fill="#675473">集合、有序集合、Stream 等</text>
+
+  <text x="662" y="482" class="sans" font-size="12.5" fill="#4a4152">· 按 Key 直接读写，不靠表</text>
+  <text x="662" y="508" class="sans" font-size="12.5" fill="#4a4152">· 数据主要在内存里，读写快</text>
+  <text x="662" y="534" class="sans" font-size="12.5" fill="#4a4152">· 多条件查询、关联查询不是强项</text>
+</svg>

@@ -17,7 +17,7 @@
       const terms = values.q.trim().toLowerCase().split(/\s+/);
       let count = 0;
       for (const entry of entries) {
-        const show = filters.every(k=> !values[k] || values[k]===entry[k])
+        const show = filters.every(k=> !values[k] || (k==='category' ? (values[k]===entry.category || values[k]===entry.parent) : values[k]===entry[k]))
           && (!values.tag || entry.tags.includes(values.tag)) && terms.every(term=>entry.words.includes(term));
         rows.get(entry.slug).hidden = !show;
         if (show) count++;
