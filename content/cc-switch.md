@@ -1,7 +1,7 @@
 ---
 title: "通过 CC Switch 路由到 ChatGPT：从下载到接入中转站"
 summary: "在 Windows 上从微软商店装好 ChatGPT，再从 ccswitch.io 下载 CC Switch，打开本地路由与 Codex 开关，在 ChatGPT 面板添加供应商并启用，就能把请求路由到指定线路；以中转站为例附上配置后的 auth.json 与 config.toml 及逐字段说明。"
-category: stack
+category: other
 date: 2026-12-19
 level: 入门
 type: 教程
