@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="图 8 ZSet 按 score 排序的排行榜">
+  <title>图 8 ZSet 按 score 排序的排行榜</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="600" rx="16" fill="#fdf9fb"/>
+
+  <!-- 上：排行榜条 -->
+  <rect x="36" y="36" width="888" height="240" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="60" y="74" class="sans" font-size="14" font-weight="600" fill="#302b38">ZSet：每个成员带一个 score，按 score 自动排序</text>
+  <text x="900" y="74" text-anchor="end" class="mono" font-size="9.5" fill="#b48c82">底层：跳表 + 哈希表</text>
+
+  <!-- 第 0 名 -->
+  <text x="64" y="115" class="mono" font-size="10" fill="#b48c82">#0</text>
+  <rect x="104" y="94" width="470" height="30" rx="8" fill="#1b1823"/>
+  <text x="120" y="114" class="mono" font-size="11.5" fill="#f4effa">user:2</text>
+  <text x="590" y="114" class="mono" font-size="11" fill="#675473">4200</text>
+
+  <!-- 第 1 名 -->
+  <text x="64" y="161" class="mono" font-size="10" fill="#b48c82">#1</text>
+  <rect x="104" y="140" width="436" height="30" rx="8" fill="#1b1823"/>
+  <text x="120" y="160" class="mono" font-size="11.5" fill="#f4effa">user:4</text>
+  <text x="556" y="160" class="mono" font-size="11" fill="#675473">3900</text>
+
+  <!-- 第 2 名 -->
+  <text x="64" y="207" class="mono" font-size="10" fill="#b48c82">#2</text>
+  <rect x="104" y="186" width="414" height="30" rx="8" fill="#1b1823"/>
+  <text x="120" y="206" class="mono" font-size="11.5" fill="#f4effa">user:1</text>
+  <text x="534" y="206" class="mono" font-size="11" fill="#675473">3700</text>
+
+  <!-- 第 3 名 -->
+  <text x="64" y="253" class="mono" font-size="10" fill="#b48c82">#3</text>
+  <rect x="104" y="232" width="313" height="30" rx="8" fill="#1b1823"/>
+  <text x="120" y="252" class="mono" font-size="11.5" fill="#f4effa">user:3</text>
+  <text x="433" y="252" class="mono" font-size="11" fill="#675473">2800</text>
+
+  <!-- 右侧说明 -->
+  <rect x="648" y="94" width="252" height="166" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="666" y="122" class="sans" font-size="11" font-weight="600" fill="#302b38">排名怎么算</text>
+  <text x="666" y="146" class="sans" font-size="10.6" fill="#4a4152">· score 大的排前面（榜单）</text>
+  <text x="666" y="168" class="sans" font-size="10.6" fill="#4a4152">· score 相同按成员字典序</text>
+  <text x="666" y="190" class="sans" font-size="10.6" fill="#4a4152">· ZRANGE：score 从小到大</text>
+  <text x="666" y="212" class="sans" font-size="10.6" fill="#4a4152">· ZREVRANGE：从大到小</text>
+  <text x="666" y="234" class="sans" font-size="10.6" fill="#4a4152">· 排名从 0 开始，第 1 名 = 0</text>
+
+  <!-- 左下：终端 写 -->
+  <rect x="36" y="296" width="440" height="268" rx="12" fill="#1b1823"/>
+  <path d="M48,296 H464 A12,12 0 0 1 476,308 V324 H36 V308 A12,12 0 0 1 48,296 Z" fill="#282234"/>
+  <circle cx="52" cy="310" r="3.4" fill="#ff6b61"/>
+  <circle cx="64" cy="310" r="3.4" fill="#f7c04a"/>
+  <circle cx="76" cy="310" r="3.4" fill="#4fc76a"/>
+  <text x="256" y="313.5" text-anchor="middle" class="mono" font-size="9" fill="#9a8fb0">redis-cli · 加成员、改分数、查分数与名次</text>
+
+  <text x="54" y="344" class="mono" font-size="9.9" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>ZADD rank:score 3500 user:1 4200 user:2</text>
+  <text x="54" y="359.9" class="mono" font-size="9.9" fill="#b9b2c9">(integer) <tspan fill="#ffc897">2</tspan></text>
+  <text x="54" y="375.8" class="mono" font-size="9.9" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>ZADD rank:score 2800 user:3 3900 user:4</text>
+  <text x="54" y="391.7" class="mono" font-size="9.9" fill="#b9b2c9">(integer) <tspan fill="#ffc897">2</tspan></text>
+  <text x="54" y="407.6" class="mono" font-size="9.9" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>ZINCRBY rank:score 100 user:1</text>
+  <text x="54" y="423.5" class="mono" font-size="9.9" fill="#9be3c4">"3600"</text>
+  <text x="54" y="439.4" class="mono" font-size="9.9" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>ZADD rank:score 3700 user:1</text>
+  <text x="54" y="455.3" class="mono" font-size="9.9" fill="#b9b2c9">(integer) <tspan fill="#ffc897">0</tspan>   <tspan fill="#8a82a0">← 成员已存在：改分</tspan></text>
+  <text x="54" y="471.2" class="mono" font-size="9.9" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>ZSCORE rank:score user:1</text>
+  <text x="54" y="487.1" class="mono" font-size="9.9" fill="#9be3c4">"3700"</text>
+  <text x="54" y="503" class="mono" font-size="9.9" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>ZREVRANK rank:score user:1</text>
+  <text x="54" y="518.9" class="mono" font-size="9.9" fill="#b9b2c9">(integer) <tspan fill="#ffc897">2</tspan>   <tspan fill="#8a82a0">← 从大到小排第 3</tspan></text>
+  <text x="54" y="534.8" class="mono" font-size="9.9" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>ZCOUNT rank:score (3700 4000</text>
+  <text x="54" y="550.7" class="mono" font-size="9.9" fill="#b9b2c9">(integer) <tspan fill="#ffc897">1</tspan>   <tspan fill="#8a82a0">← ( 表示不包含 3700</tspan></text>
+
+  <!-- 右下：终端 读 -->
+  <rect x="496" y="296" width="428" height="268" rx="12" fill="#1b1823"/>
+  <path d="M508,296 H912 A12,12 0 0 1 924,308 V324 H496 V308 A12,12 0 0 1 508,296 Z" fill="#282234"/>
+  <circle cx="512" cy="310" r="3.4" fill="#ff6b61"/>
+  <circle cx="524" cy="310" r="3.4" fill="#f7c04a"/>
+  <circle cx="536" cy="310" r="3.4" fill="#4fc76a"/>
+  <text x="710" y="313.5" text-anchor="middle" class="mono" font-size="9" fill="#9a8fb0">redis-cli · 按排名取、按分数范围取</text>
+
+  <text x="514" y="344" class="mono" font-size="9.9" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>ZREVRANGE rank:score 0 2 WITHSCORES</text>
+  <text x="514" y="359.9" class="mono" font-size="9.9" fill="#b9b2c9">1) <tspan fill="#9be3c4">"user:2"</tspan></text>
+  <text x="514" y="375.8" class="mono" font-size="9.9" fill="#b9b2c9">2) <tspan fill="#ffc897">"4200"</tspan></text>
+  <text x="514" y="391.7" class="mono" font-size="9.9" fill="#b9b2c9">3) <tspan fill="#9be3c4">"user:4"</tspan></text>
+  <text x="514" y="407.6" class="mono" font-size="9.9" fill="#b9b2c9">4) <tspan fill="#ffc897">"3900"</tspan></text>
+  <text x="514" y="423.5" class="mono" font-size="9.9" fill="#b9b2c9">5) <tspan fill="#9be3c4">"user:1"</tspan></text>
+  <text x="514" y="439.4" class="mono" font-size="9.9" fill="#b9b2c9">6) <tspan fill="#ffc897">"3700"</tspan></text>
+  <text x="514" y="455.3" class="mono" font-size="9.9" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>ZRANGE rank:score 0 1</text>
+  <text x="514" y="471.2" class="mono" font-size="9.9" fill="#b9b2c9">1) <tspan fill="#9be3c4">"user:3"</tspan></text>
+  <text x="514" y="487.1" class="mono" font-size="9.9" fill="#b9b2c9">2) <tspan fill="#9be3c4">"user:1"</tspan></text>
+  <text x="514" y="503" class="mono" font-size="9.9" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>ZRANGEBYSCORE rank:score 3500 4000</text>
+  <text x="514" y="518.9" class="mono" font-size="9.9" fill="#b9b2c9">1) <tspan fill="#9be3c4">"user:1"</tspan></text>
+  <text x="514" y="534.8" class="mono" font-size="9.9" fill="#b9b2c9">2) <tspan fill="#9be3c4">"user:4"</tspan></text>
+</svg>

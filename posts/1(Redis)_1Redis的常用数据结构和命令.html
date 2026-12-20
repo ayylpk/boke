@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Redis 的常用数据结构和命令 · 栈边札记</title>
+  <meta name="description" content="把 Redis 的五类常用数据结构（String、Hash、List、Set、Sorted Set）和通用命令逐条拆开：每条命令一句话说明，配一段 redis-cli 的命令与输出，再点出容易踩的返回值、版本差异和适用场景。">
+  <meta property="og:title" content="Redis 的常用数据结构和命令">
+  <meta property="og:description" content="把 Redis 的五类常用数据结构（String、Hash、List、Set、Sorted Set）和通用命令逐条拆开：每条命令一句话说明，配一段 redis-cli 的命令与输出，再点出容易踩的返回值、版本差异和适用场景。">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://www.sorasakihina.cn/posts/1(Redis)_1Redis%E7%9A%84%E5%B8%B8%E7%94%A8%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E5%92%8C%E5%91%BD%E4%BB%A4.html">
+    <link rel="alternate" type="application/rss+xml" title="栈边札记" href="https://www.sorasakihina.cn/rss.xml">
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=5">
+  <script src="../assets/reader.js?v=4" defer></script>
+</head>
+<body>
+<header class="bar frame">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="../assets/mark.svg" alt="">栈边札记</a>
+  <nav aria-label="主导航"><a href="../knowledge.html" aria-current="page">知识库</a><a href="../articles.html" >搜索</a><a href="../about.html" >关于</a></nav>
+  <div class="tools"><button type="button" class="hina-watch" aria-label="日奈的便笺" title="日奈的便笺" aria-haspopup="dialog"><img src="../assets/hina-sigil.svg" alt=""></button><select class="season" aria-label="季节主题"><option value="auto">自动</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select><button class="icon mode" aria-label="切换深色模式"></button></div>
+</header>
+<main class="inner frame reader"><article class="article-page" data-category="redis">
+    <div class="crumb"><a href="../knowledge.html">知识库</a> / <a href="../category-stack.html">技术栈</a> / <a href="../category-redis.html">Redis</a>
+      <button class="article-seal" type="button" aria-haspopup="dialog" aria-label="日奈的便笺"><img src="../assets/hina.svg" alt=""></button>
+    </div>
+    <h1>Redis 的常用数据结构和命令</h1>
+    <p class="lede">把 Redis 的五类常用数据结构（String、Hash、List、Set、Sorted Set）和通用命令逐条拆开：每条命令一句话说明，配一段 redis-cli 的命令与输出，再点出容易踩的返回值、版本差异和适用场景。</p>
+    <div class="meta"><span class="article-category-chip">速查</span><span>基础</span><time>2026-12-20</time><span>约 41 分钟</span><a href="../articles.html?tag=Redis">#Redis</a><a href="../articles.html?tag=Redis%20%E5%91%BD%E4%BB%A4">#Redis 命令</a><a href="../articles.html?tag=%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84">#数据结构</a><a href="../articles.html?tag=redis-cli">#redis-cli</a><a href="../articles.html?tag=%E7%BC%93%E5%AD%98">#缓存</a></div>
+    <div class="prose"><p>上一篇讲了 Redis 是什么、能用来做什么。这一篇把日常最常用的东西过一遍：一组和类型无关的通用命令，五种数据类型 String、Hash、List、Set、Sorted Set，还有 Key 的命名方式。</p>
+<p>格式约定：<strong>一个类型一节，一条命令一条</strong>。每条命令先用一句话说清它做什么，再给一段在 redis-cli 里敲出来的命令和输出，最后补一句容易踩的坑。所有命令和输出统一用下面这种终端样式：以 <code>127.0.0.1:6379&gt;</code> 开头的行是输入，其余行是 Redis 的返回。</p>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SET hina:user:4 Mike
+OK
+127.0.0.1:6379&gt; GET hina:user:4
+<span class="hljs-string">&quot;Mike&quot;</span>
+</code></pre></section><p>例子里的 Key 是按顺序延续的，后一条可能建立在前一条的结果上。示例基于 Redis 7.x，旧版本没有的选项会单独标出来。</p>
+<h2 id="part-1">先学会查帮助</h2>
+<p>记不住命令不用背。redis-cli 自带帮助：<code>HELP</code> 后面跟命令名，看这一条命令的完整语法；<code>HELP @</code> 后面跟类型名，看这一类下面的全部命令。</p>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; HELP SET
+  SET key value [NX | XX] [GET] [EX seconds | PX milliseconds |
+  EXAT unix-time-seconds | PXAT unix-time-milliseconds | KEEPTTL]
+  summary: Set the string value of a key
+  since: 1.0.0
+  group: string
+</code></pre></section><p><code>summary</code> 是一句话说明，<code>since</code> 是这个命令从哪个版本开始有，<code>group</code> 是它属于哪一类。<code>HELP @string</code>、<code>HELP @hash</code>、<code>HELP @list</code>、<code>HELP @set</code>、<code>HELP @sorted_set</code> 分别列出五类数据结构的全部命令；不知道命令全名时，也可以直接敲 <code>HELP </code> 再按 Tab 补全。</p>
+<p><a href="../assets/1-1/fig-1-help-types.svg"><img src="../assets/1-1/fig-1-help-types.svg" alt="图 1 用 HELP 查命令，以及五种数据类型的 Value 形状"></a></p>
+<h2 id="part-2">通用命令</h2>
+<p>通用命令不绑定某一种 Value 类型，对所有 Key 都能用：查有哪些 Key、判断存不存在、删除、设置过期时间和查看剩余时间。</p>
+<h3>KEYS：查看符合模板的所有 key</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; KEYS hina:user:*
+1) <span class="hljs-string">&quot;hina:user:1&quot;</span>
+2) <span class="hljs-string">&quot;hina:user:2&quot;</span>
+127.0.0.1:6379&gt; KEYS *
+1) <span class="hljs-string">&quot;hina:user:1&quot;</span>
+2) <span class="hljs-string">&quot;hina:user:2&quot;</span>
+3) <span class="hljs-string">&quot;hina:product:1&quot;</span>
+</code></pre></section><p>模板支持通配符：<code>*</code> 匹配任意多个字符，<code>?</code> 匹配一个字符，<code>[abc]</code> 匹配括号里的某一个字符，<code>[a-c]</code> 匹配一个范围。</p>
+<blockquote>
+<p>坑：KEYS 会把整个库扫一遍，执行期间 Redis 忙着找 Key，其他请求都得等着。生产环境不要用 <code>KEYS *</code>，要遍历用 SCAN 分批拿：</p>
+</blockquote>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SCAN 0 MATCH hina:user:* COUNT 10
+1) <span class="hljs-string">&quot;0&quot;</span>
+2) 1) <span class="hljs-string">&quot;hina:user:1&quot;</span>
+   2) <span class="hljs-string">&quot;hina:user:2&quot;</span>
+</code></pre></section><p>SCAN 返回的第一项是下一次要带的游标，回到 <code>&quot;0&quot;</code> 就表示遍历完了；<code>COUNT</code> 只是给 Redis 的建议值，不保证每次正好返回 10 个。SCAN 不阻塞，但在遍历过程中新增或删除的 Key 不保证一定被看到，这个取舍用之前要清楚。</p>
+<h3>EXISTS：判断 key 是否存在</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; EXISTS hina:user:1
+(<span class="hljs-built_in">integer</span>) 1
+127.0.0.1:6379&gt; EXISTS hina:user:99
+(<span class="hljs-built_in">integer</span>) 0
+127.0.0.1:6379&gt; EXISTS hina:user:1 hina:user:2 hina:user:99
+(<span class="hljs-built_in">integer</span>) 2
+</code></pre></section><p>存在返回 1，不存在返回 0；一次传多个 Key 时，返回其中存在的个数。注意它返回的是<strong>数量</strong>，不是 true / false。</p>
+<h3>DEL：删除 key</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; DEL hina:user:2 hina:user:99
+(<span class="hljs-built_in">integer</span>) 1
+</code></pre></section><p>返回真正被删掉的 Key 个数，不存在的忽略。DEL 不分类型，String、Hash、List 都能删。</p>
+<blockquote>
+<p>坑：删除一个很大的 Key（比如几十万个元素的 List）会占住主线程。Redis 4.0 起可以用 <code>UNLINK</code>，把释放内存的操作交给后台线程。</p>
+</blockquote>
+<h3>EXPIRE：给 key 设置有效期</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; EXPIRE hina:user:1 60
+(<span class="hljs-built_in">integer</span>) 1
+127.0.0.1:6379&gt; EXPIRE hina:user:99 60
+(<span class="hljs-built_in">integer</span>) 0
+</code></pre></section><p>单位是秒，到期后这个 Key 自动消失；设置成功返回 1，Key 不存在返回 0。对已经有过期时间的 Key 再执行一次，会把时间覆盖成新的。毫秒版是 <code>PEXPIRE</code>。Redis 7 之后 EXPIRE 还可以带 <code>NX</code>（只在没设过期时设）、<code>XX</code>（只在已设过期时设）、<code>GT</code> / <code>LT</code>（只在更大 / 更小时才更新）选项。</p>
+<h3>TTL：查看 key 的剩余有效期</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; TTL hina:user:1
+(<span class="hljs-built_in">integer</span>) 54
+127.0.0.1:6379&gt; SET hina:user:3 Lucy
+OK
+127.0.0.1:6379&gt; TTL hina:user:3
+(<span class="hljs-built_in">integer</span>) <span class="hljs-attr">-1</span>
+127.0.0.1:6379&gt; TTL hina:user:2
+(<span class="hljs-built_in">integer</span>) <span class="hljs-attr">-2</span>
+</code></pre></section><p>正数是剩余秒数；<strong>-1 表示 Key 存在但没设过期时间，也就是永久；-2 表示 Key 不存在</strong>（没创建过，或者已经过期被删了）。想取消过期让 Key 变回永久，用 <code>PERSIST key</code>，取消成功返回 1。毫秒版是 <code>PTTL</code>。</p>
+<blockquote>
+<p>坑：过期不是“到点立刻从内存里抹掉”。Redis 用的是惰性删除（下次访问这个 Key 时才发现过期）加定期抽样删除，所以 TTL 已经是 0 的 Key 可能还占一会儿内存，直到被访问或被抽样到。</p>
+</blockquote>
+<p><a href="../assets/1-1/fig-2-general-ttl.svg"><img src="../assets/1-1/fig-2-general-ttl.svg" alt="图 2 通用命令，以及一个 Key 从设置过期到被删除的时间线"></a></p>
+<h2 id="part-3">String 类型</h2>
+<p>String 是最简单的类型：一个 Key 对应一个字符串 Value。按内容的格式，又可以把 Value 看成三类：</p>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>是什么</th>
+<th>例子</th>
+<th>能做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>string</td>
+<td>普通字符串</td>
+<td><code>&quot;Tom&quot;</code>、一段 JSON</td>
+<td>读写、当缓存</td>
+</tr>
+<tr>
+<td>int</td>
+<td>整数</td>
+<td><code>100</code>、<code>-5</code></td>
+<td>自增、自减</td>
+</tr>
+<tr>
+<td>float</td>
+<td>浮点数</td>
+<td><code>19.9</code>、<code>0.5</code></td>
+<td>按小数自增、自减</td>
+</tr>
+</tbody>
+</table>
+<p>后两类并不是单独的类型，只是“长得像数字的字符串”，Redis 在执行 <code>INCR</code> 这类命令时把内容当数字解释。单个 String 最大能存 512MB。</p>
+<h3>SET：设置或修改 key 的值</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SET hina:user:4 Mike
+OK
+127.0.0.1:6379&gt; GET hina:user:4
+<span class="hljs-string">&quot;Mike&quot;</span>
+127.0.0.1:6379&gt; SET hina:user:4 Mike2
+OK
+127.0.0.1:6379&gt; GET hina:user:4
+<span class="hljs-string">&quot;Mike2&quot;</span>
+</code></pre></section><p>Key 不存在就新建，存在就覆盖，覆盖时不看原来的类型（原来是 Hash 也照样被变成 String）。SET 后面可以带选项：<code>EX</code> 秒 / <code>PX</code> 毫秒指定过期时间，<code>NX</code> 只在 Key 不存在时写入，<code>XX</code> 只在 Key 存在时写入。</p>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SET hina:user:4 Again NX
+(nil)
+127.0.0.1:6379&gt; SET hina:user:5 Mike NX
+OK
+</code></pre></section><p>NX 没执行成功时返回 <code>nil</code>，成功返回 <code>OK</code>。Redis 6.2 之后 SET 能带 <code>EX</code>、<code>NX</code>，SETNX、SETEX 能做的事基本都能用它一条完成。</p>
+<h3>GET：根据 key 获取 String 类型的 value</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; GET hina:user:4
+<span class="hljs-string">&quot;Mike2&quot;</span>
+127.0.0.1:6379&gt; GET hina:user:99
+(nil)
+</code></pre></section><p>Key 不存在返回 nil。如果 Key 存在但 Value 不是 String（比如是个 Hash），会报错 <code>WRONGTYPE</code>，不会硬转。</p>
+<h3>MSET：批量设置多个 key</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; MSET hina:user:1 Tom hina:user:2 Jerry hina:user:3 Lucy
+OK
+</code></pre></section><p>一次设置多个键值对，Key 和 Value 成对交替写。<strong>MSET 是原子执行的</strong>，要么都成功，要么都不生效，不会出现一半成功一半失败。</p>
+<h3>MGET：批量获取多个 key</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; MGET hina:user:1 hina:user:2 hina:user:99
+1) <span class="hljs-string">&quot;Tom&quot;</span>
+2) <span class="hljs-string">&quot;Jerry&quot;</span>
+3) (nil)
+</code></pre></section><p>按你传入的顺序返回，不存在的 Key 给 nil。和 GET 不同，MGET 遇到不是 String 类型的 Key 不报错，直接返回 nil。批量读用 MGET 比循环 GET 少很多次网络往返。</p>
+<h3>INCR：让一个整型的 key 自增 1</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SET article:1001:views 100
+OK
+127.0.0.1:6379&gt; INCR article:1001:views
+(<span class="hljs-built_in">integer</span>) 101
+127.0.0.1:6379&gt; INCR article:1001:views
+(<span class="hljs-built_in">integer</span>) 102
+127.0.0.1:6379&gt; SET hina:user:1 Tom
+OK
+127.0.0.1:6379&gt; INCR hina:user:1
+(error) ERR value is not an <span class="hljs-built_in">integer</span> or out of range
+</code></pre></section><p>把值当整数加 1，返回加完后的结果。Key 不存在时按 0 开始，所以第一次 INCR 得到 1；值不是整数会报错。</p>
+<p><strong>要点</strong>：INCR 是一条命令完成“读出来、加一、写回去”，中间不会插进别的请求，所以并发下做计数不会丢数据。这是它和“先用 GET 读、在程序里加一、再 SET 写回”最大的区别。减 1 用 <code>DECR</code>；超出 64 位有符号整数的范围也会报错。</p>
+<h3>INCRBY：让一个整型的 key 自增并指定步长</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; INCRBY article:1001:views 10
+(<span class="hljs-built_in">integer</span>) 112
+127.0.0.1:6379&gt; INCRBY article:1001:views <span class="hljs-attr">-2</span>
+(<span class="hljs-built_in">integer</span>) 110
+</code></pre></section><p>第二个参数是步长，例如 <code>INCRBY num 2</code> 让 num 自增 2。步长可以是负数，等于减；但必须是整数。专门做减法的命令是 <code>DECRBY key 步长</code>。</p>
+<h3>INCRBYFLOAT：让一个浮点类型的数字自增并指定步长</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SET product:1:price 19.9
+OK
+127.0.0.1:6379&gt; INCRBYFLOAT product:1:price 0.1
+<span class="hljs-string">&quot;20&quot;</span>
+127.0.0.1:6379&gt; INCRBYFLOAT product:1:price <span class="hljs-attr">-0</span>.5
+<span class="hljs-string">&quot;19.5&quot;</span>
+</code></pre></section><p>返回的是字符串（带引号），末尾多余的 0 会被去掉，所以 19.9 加 0.1 显示为 <code>&quot;20&quot;</code>。</p>
+<blockquote>
+<p>坑：价格、金额这类对精度敏感的数字，不要用浮点数累加，工程里通常换成整数按“分”存，或者用定点小数。INCRBYFLOAT 内部用 long double 计算，不是给财务场景设计的。</p>
+</blockquote>
+<h3>SETNX：添加 String 类型的键值对，前提是 key 不存在</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SETNX hina:user:1 Jerry
+(<span class="hljs-built_in">integer</span>) 0
+127.0.0.1:6379&gt; SETNX hina:user:6 Jenny
+(<span class="hljs-built_in">integer</span>) 1
+</code></pre></section><p>Key 不存在才设置，返回 1；Key 已存在就什么都不做，返回 0，原来的值不变。它等价于 <code>SET key value NX</code>。常用来做“只创建一次”的标记或抢锁；但它不能顺手设过期时间，做分布式锁要写成 <code>SET lock:1001 唯一标识 NX PX 10000</code>（上一篇 2.2 节讲过）。</p>
+<h3>SETEX：添加键值对并指定有效期</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SETEX code:13800000000 300 123456
+OK
+127.0.0.1:6379&gt; TTL code:13800000000
+(<span class="hljs-built_in">integer</span>) 300
+127.0.0.1:6379&gt; GET code:13800000000
+<span class="hljs-string">&quot;123456&quot;</span>
+</code></pre></section><p>语法是 <code>SETEX key 秒数 value</code>，注意秒数在 value 前面。它等价于 <code>SET key value EX 300</code>，并且“写入”和“设置过期”是一条命令做完的，不会出现写完值还没来得及设过期就出问题的半截状态。毫秒版是 <code>PSETEX</code>。验证码、登录 Token 是最典型的用法。</p>
+<p><a href="../assets/1-1/fig-3-string.svg"><img src="../assets/1-1/fig-3-string.svg" alt="图 3 String 的三种 value 与常用命令"></a></p>
+<h2 id="part-4">Key 的命名</h2>
+<p>Redis 的 Key 允许由多个单词组成层级结构，单词之间用英文冒号 <code>:</code> 隔开，常见的格式是：</p>
+<section class="snippet"><header>text<button type="button">复制代码</button></header><pre tabindex="0"><code>项目名:业务名:类型:id
+</code></pre></section><p>这个格式不是强制的，可以按自己的需求增删词段。比如项目名叫 hina，有 user 和 product 两种数据，可以这样命名：</p>
+<ul>
+<li>user 相关：<code>hina:user:1</code>、<code>hina:user:2</code></li>
+<li>product 相关：<code>hina:product:1</code></li>
+</ul>
+<p>如果 Value 是一个 Java 对象，比如 User，就把对象序列化成 JSON 字符串再存进去：</p>
+<table>
+<thead>
+<tr>
+<th>KEY</th>
+<th>VALUE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hina:user:1</code></td>
+<td><code>{&quot;id&quot;:1,&quot;name&quot;:&quot;Tom&quot;,&quot;age&quot;:18}</code></td>
+</tr>
+<tr>
+<td><code>hina:product:1</code></td>
+<td><code>{&quot;id&quot;:1,&quot;name&quot;:&quot;Cat&quot;,&quot;price&quot;:9999}</code></td>
+</tr>
+</tbody>
+</table>
+<p>敲出来是这样：</p>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SET hina:user:1 <span class="hljs-string">&#x27;{&quot;id&quot;:1,&quot;name&quot;:&quot;Tom&quot;,&quot;age&quot;:18}&#x27;</span>
+OK
+127.0.0.1:6379&gt; SET hina:product:1 <span class="hljs-string">&#x27;{&quot;id&quot;:1,&quot;name&quot;:&quot;Cat&quot;,&quot;price&quot;:9999}&#x27;</span>
+OK
+127.0.0.1:6379&gt; KEYS hina:*
+1) <span class="hljs-string">&quot;hina:user:1&quot;</span>
+2) <span class="hljs-string">&quot;hina:product:1&quot;</span>
+</code></pre></section><p>冒号只是大家约定俗成的分隔符，Redis 并不靠它做什么，但很多客户端和可视化工具会按冒号把 Key 显示成树形目录。统一前缀的好处是：看名字就知道存的是什么，同一业务的 Key 排在一起，按前缀查不容易误伤别的业务。</p>
+<blockquote>
+<p>坑：这样用 String 存对象，改一个字段也要读出整个 JSON、改完再写回去，而且并发改不同字段会互相覆盖。要单独改某个字段，用下面的 Hash。另外 Key 本身也占内存，别把一大段内容当 Key。</p>
+</blockquote>
+<p><a href="../assets/1-1/fig-4-key-naming.svg"><img src="../assets/1-1/fig-4-key-naming.svg" alt="图 4 Key 的层级命名与 JSON 值"></a></p>
+<h2 id="part-5">Hash 类型</h2>
+<p>Hash 也叫散列，它的 Value 是一个无序字典，结构类似 Java 里的 HashMap：一个 Key 下面挂着若干对 field 和 value。<strong>Hash 可以把对象里的每个字段独立存起来</strong>，针对单个字段做增删改查，不用整个对象读出来再写回去。比如购物车：Key 用购物车 id，field 用商品 id，value 用数量。</p>
+<h3>HSET：添加或修改 hash 类型 key 的 field 的值</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; HSET hina:user:1 name Tom age 18 city Tianjin
+(<span class="hljs-built_in">integer</span>) 3
+127.0.0.1:6379&gt; HSET hina:user:1 age 19
+(<span class="hljs-built_in">integer</span>) 0
+127.0.0.1:6379&gt; HSET hina:cart:1 1001 2 1002 1
+(<span class="hljs-built_in">integer</span>) 2
+</code></pre></section><p>语法是 <code>HSET key field value [field value ...]</code>，可以一次写一对，也可以一次写多对。返回的是<strong>新增的 field 个数</strong>；field 已经存在时就是修改它的值，返回 0。后面的例子会接着用 <code>hina:user:1</code>（name=Tom，age=19，city=Tianjin）和 <code>hina:cart:1</code>（1001=2，1002=1）。</p>
+<h3>HGET：获取一个 hash 类型 key 的 field 的值</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; HGET hina:user:1 name
+<span class="hljs-string">&quot;Tom&quot;</span>
+127.0.0.1:6379&gt; HGET hina:user:1 age
+<span class="hljs-string">&quot;19&quot;</span>
+127.0.0.1:6379&gt; HGET hina:user:1 email
+(nil)
+</code></pre></section><p>一次只能取一个 field，不存在返回 nil。返回的 <code>&quot;19&quot;</code> 是字符串，不是数字，要让程序当数字用得自己转。</p>
+<h3>HMSET：批量设置多个 field</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; HMSET hina:user:2 name Jerry age 20
+OK
+</code></pre></section><p>一次设置多个 field，成功返回 OK。Redis 4.0 起官方已把它标为<strong>弃用</strong>（deprecated），因为它和 HSET 的多字段写法完全等价，新代码统一写 HSET 就行，不用专门记它。</p>
+<h3>HMGET：批量获取多个 field 的值</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; HMGET hina:user:1 name age email
+1) <span class="hljs-string">&quot;Tom&quot;</span>
+2) <span class="hljs-string">&quot;19&quot;</span>
+3) (nil)
+</code></pre></section><p>按请求的顺序返回，不存在的 field 给 nil。HGET 只能取一个，要一次取多个字段就用 HMGET。</p>
+<h3>HGETALL：获取 hash 类型 key 中的所有 field 和 value</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; HGETALL hina:user:1
+1) <span class="hljs-string">&quot;name&quot;</span>
+2) <span class="hljs-string">&quot;Tom&quot;</span>
+3) <span class="hljs-string">&quot;age&quot;</span>
+4) <span class="hljs-string">&quot;19&quot;</span>
+5) <span class="hljs-string">&quot;city&quot;</span>
+6) <span class="hljs-string">&quot;Tianjin&quot;</span>
+</code></pre></section><p>把整个 Hash 都取回来，field 和 value 交替排列，返回的条目数是 field 数的两倍。Hash 是无序的，别依赖返回的先后顺序。</p>
+<blockquote>
+<p>坑：一个 Hash 有几千个 field 时，HGETALL 一次全取会慢、也占网络带宽。只取需要的字段用 HMGET；要遍历全部用 <code>HSCAN</code> 分批。</p>
+</blockquote>
+<h3>HKEYS：获取 hash 类型 key 中的所有 field</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; HKEYS hina:user:1
+1) <span class="hljs-string">&quot;name&quot;</span>
+2) <span class="hljs-string">&quot;age&quot;</span>
+3) <span class="hljs-string">&quot;city&quot;</span>
+</code></pre></section><p>只要 field 名，不要值。</p>
+<h3>HVALS：获取 hash 类型 key 中的所有 value</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; HVALS hina:user:1
+1) <span class="hljs-string">&quot;Tom&quot;</span>
+2) <span class="hljs-string">&quot;19&quot;</span>
+3) <span class="hljs-string">&quot;Tianjin&quot;</span>
+</code></pre></section><p>只要值，不要 field 名。和 HKEYS 一样都是把整个 Hash 取回来，field 多时同样要小心。</p>
+<h3>HDEL：删除 hash 类型 key 的一个或多个 field</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; HDEL hina:user:1 city
+(<span class="hljs-built_in">integer</span>) 1
+127.0.0.1:6379&gt; HDEL hina:user:1 city
+(<span class="hljs-built_in">integer</span>) 0
+</code></pre></section><p>返回真正删掉的 field 个数，不存在的忽略。HDEL 删的是 field；要删整个 Hash 还是用 <code>DEL hina:user:1</code>。当一个 Hash 的最后一个 field 被删掉，这个 Key 也会自动消失（再用 TTL 查就是 -2）。这里的 <code>hina:user:1</code> 只剩 name=Tom、age=19。</p>
+<h3>HINCRBY：让一个 hash 类型 key 的字段自增并指定步长</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; HINCRBY hina:cart:1 1001 1
+(<span class="hljs-built_in">integer</span>) 3
+127.0.0.1:6379&gt; HINCRBY hina:cart:1 1001 <span class="hljs-attr">-2</span>
+(<span class="hljs-built_in">integer</span>) 1
+127.0.0.1:6379&gt; HINCRBY hina:user:1 name 1
+(error) ERR <span class="hljs-built_in">hash</span> value is not an <span class="hljs-built_in">integer</span>
+</code></pre></section><p>给 Hash 里某个 field 的值加指定步长，返回加完后的结果。field 不存在时按 0 开始，所以新字段第一次就能加出步长来；值是整数才能加，否则报错。购物车里“加一件、减两件”就是它。浮点版是 <code>HINCRBYFLOAT</code>。加完的结果：<code>hina:cart:1</code> 里 1001 的数量是 1。</p>
+<h3>HSETNX：添加 field，前提是这个 field 不存在</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; HSETNX hina:user:1 name Jerry
+(<span class="hljs-built_in">integer</span>) 0
+127.0.0.1:6379&gt; HSETNX hina:user:1 email tom@hina.cn
+(<span class="hljs-built_in">integer</span>) 1
+</code></pre></section><p>field 不存在才设置，返回 1；field 已存在就不覆盖、返回 0。整个 Key 不存在时会新建 Hash 再写入。它相当于 Hash 版的 SETNX。注意拼写是 <strong>HSETNX</strong>（H + SET + NX），很容易手滑多敲一个 T。</p>
+<p><a href="../assets/1-1/fig-5-string-vs-hash.svg"><img src="../assets/1-1/fig-5-string-vs-hash.svg" alt="图 5 String 存整个 JSON 与 Hash 按字段存储的对比"></a></p>
+<h2 id="part-6">List 类型</h2>
+<p>Redis 的 List 可以看成一个<strong>双向链表</strong>：两头都能进出，既支持正向索引（0、1、2…），也支持反向索引（-1、-2…）。特征和 Java 的 LinkedList 类似：</p>
+<ul>
+<li><strong>有序</strong>：元素按插入位置排好。</li>
+<li><strong>元素可以重复</strong>。</li>
+<li><strong>插入和删除快</strong>：在头尾加、删元素是常数时间。</li>
+<li><strong>查询速度一般</strong>：按索引找中间的元素要从头或尾一个个数过去。</li>
+</ul>
+<p>常用来存有序数据，比如朋友圈点赞列表、评论列表。因为两头都能进出，同一个类型既能当栈用（同一边进、同一边出），也能当队列用（一边进、另一边出）。底层实现：Redis 3.2 之后用 quicklist，可以理解为把多段紧凑存储的 listpack 串成一条双向链表，既省内存，也避免了超大链表节点带来的卡顿。</p>
+<h3>LPUSH：向列表左侧插入一个或多个元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; LPUSH hina:like:1001 user:1 user:2 user:3
+(<span class="hljs-built_in">integer</span>) 3
+127.0.0.1:6379&gt; LRANGE hina:like:1001 0 <span class="hljs-attr">-1</span>
+1) <span class="hljs-string">&quot;user:3&quot;</span>
+2) <span class="hljs-string">&quot;user:2&quot;</span>
+3) <span class="hljs-string">&quot;user:1&quot;</span>
+</code></pre></section><p>从左边（头部）依次插入，返回插入后的列表长度。注意顺序：先插 user:1，再插 user:2 它俩排在 user:1 的左边，所以结果是 3、2、1。想要“最新点赞排最前面”，就用 LPUSH。</p>
+<h3>LPOP：移除并返回列表左侧的第一个元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; LPOP hina:like:1001
+<span class="hljs-string">&quot;user:3&quot;</span>
+127.0.0.1:6379&gt; LPOP hina:like:1001 2
+1) <span class="hljs-string">&quot;user:2&quot;</span>
+2) <span class="hljs-string">&quot;user:1&quot;</span>
+</code></pre></section><p>弹出左边第一个元素，<strong>弹出即从列表里删掉</strong>；列表为空时返回 nil。第二条带了个数（<code>LPOP key count</code>），返回一组元素。count 参数是 Redis 6.2 才有的，旧版本一次只能弹一个。弹完这个列表就空了。</p>
+<h3>RPUSH：向列表右侧插入一个或多个元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; RPUSH hina:like:1001 user:1 user:2 user:3
+(<span class="hljs-built_in">integer</span>) 3
+127.0.0.1:6379&gt; LRANGE hina:like:1001 0 <span class="hljs-attr">-1</span>
+1) <span class="hljs-string">&quot;user:1&quot;</span>
+2) <span class="hljs-string">&quot;user:2&quot;</span>
+3) <span class="hljs-string">&quot;user:3&quot;</span>
+</code></pre></section><p>从右边（尾部）依次插入，返回长度。和 LPUSH 对比：同样插 1、2、3，LPUSH 得到倒序，RPUSH 得到正序。队列常见的写法是 LPUSH 进、RPOP 出，或者 RPUSH 进、LPOP 出，两种都能先进先出。</p>
+<h3>RPOP：移除并返回列表右侧的第一个元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; RPOP hina:like:1001
+<span class="hljs-string">&quot;user:3&quot;</span>
+127.0.0.1:6379&gt; LRANGE hina:like:1001 0 <span class="hljs-attr">-1</span>
+1) <span class="hljs-string">&quot;user:1&quot;</span>
+2) <span class="hljs-string">&quot;user:2&quot;</span>
+</code></pre></section><p>从右边弹出，弹出即删除；空列表返回 nil，同样支持 <code>RPOP key count</code>（6.2+）。</p>
+<h3>LRANGE：返回一段下标范围内的所有元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; RPUSH hina:like:1001 user:3 user:4 user:5
+(<span class="hljs-built_in">integer</span>) 5
+127.0.0.1:6379&gt; LRANGE hina:like:1001 0 <span class="hljs-attr">-1</span>
+1) <span class="hljs-string">&quot;user:1&quot;</span>
+2) <span class="hljs-string">&quot;user:2&quot;</span>
+3) <span class="hljs-string">&quot;user:3&quot;</span>
+4) <span class="hljs-string">&quot;user:4&quot;</span>
+5) <span class="hljs-string">&quot;user:5&quot;</span>
+127.0.0.1:6379&gt; LRANGE hina:like:1001 1 3
+1) <span class="hljs-string">&quot;user:2&quot;</span>
+2) <span class="hljs-string">&quot;user:3&quot;</span>
+3) <span class="hljs-string">&quot;user:4&quot;</span>
+127.0.0.1:6379&gt; LRANGE hina:like:1001 <span class="hljs-attr">-1</span> <span class="hljs-attr">-1</span>
+1) <span class="hljs-string">&quot;user:5&quot;</span>
+</code></pre></section><p>语法是 <code>LRANGE key start stop</code>，下标从 0 开始，<strong>start 和 stop 都包含在内</strong>；-1 表示最后一个，-2 是倒数第二个，所以 <code>0 -1</code> 就是全部。范围越界不报错，会截到实际存在的下标上（比如 <code>0 99</code> 只返回有的那些）。</p>
+<p>LRANGE 不是 O(1)，取很靠后的范围或一次取很多元素会慢，分页可以每次取 <code>0 9</code>、<code>10 19</code> 这样的小段。</p>
+<h3>BLPOP：阻塞式地弹出列表左侧第一个元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; DEL task:queue
+(<span class="hljs-built_in">integer</span>) 0
+127.0.0.1:6379&gt; BLPOP task:queue 3
+(nil)
+(3.03s)
+</code></pre></section><p>和 LPOP 类似，但列表里没有元素时不立刻返回，而是等着，最多等 timeout 秒；等到别的客户端往这个列表里放了元素，就马上弹出并返回；等满超时还没等到，返回 nil，redis-cli 会在下一行显示实际等了多久。timeout 写 0 表示一直等下去。</p>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-comment"># 另一个客户端此时执行：</span>
+LPUSH task:queue task:1
+<span class="hljs-comment"># 被阻塞的 BLPOP 立刻返回：</span>
+1) <span class="hljs-string">&quot;task:queue&quot;</span>
+2) <span class="hljs-string">&quot;task:1&quot;</span>
+</code></pre></section><p>返回值是两个元素的数组：第一个是 Key 名，第二个是弹出的元素。之所以要返回 Key 名，是因为 BLPOP 可以同时监听多个 Key，比如 <code>BLPOP q1 q2 5</code>，从左到右检查，哪个先有元素就弹哪个；第一个元素告诉你数据来自哪个队列。</p>
+<p><strong>要点</strong>：阻塞期间客户端被挂起，不会空转占 CPU，也不会挡住其他客户端执行命令。但在 MULTI 事务里 BLPOP 不会阻塞，取不到就直接返回 nil，拿它做队列时要注意这一点。</p>
+<h3>BRPOP：阻塞式地弹出列表右侧第一个元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; RPUSH task:queue task:1 task:2
+(<span class="hljs-built_in">integer</span>) 2
+127.0.0.1:6379&gt; BRPOP task:queue 3
+1) <span class="hljs-string">&quot;task:queue&quot;</span>
+2) <span class="hljs-string">&quot;task:2&quot;</span>
+</code></pre></section><p>阻塞版的 RPOP，从右边弹，其余和 BLPOP 一样。简单的消息队列就是：生产者 LPUSH 任务，消费者 BRPOP 阻塞等待。</p>
+<blockquote>
+<p>坑：消费者拿到任务后进程挂了，任务就丢了（弹出即删除，没有确认机制）。要可靠的消息队列得用 Stream 的消费者组 + ACK，或者专业 MQ。</p>
+</blockquote>
+<p><a href="../assets/1-1/fig-6-list.svg"><img src="../assets/1-1/fig-6-list.svg" alt="图 6 List 的双向链表结构与两端进出"></a></p>
+<h2 id="part-7">Set 类型</h2>
+<p>Redis 的 Set 结构和 Java 中的 HashSet 类似，可以看成是一个 value 为 null 的 HashMap。因为底层也是哈希表，所以具备和 HashSet 类似的特征：</p>
+<ul>
+<li><strong>无序</strong>：元素没有先后位置。</li>
+<li><strong>元素不可重复</strong>：同一个元素放多次只算一个。</li>
+<li><strong>查找快</strong>：判断某个元素在不在是近似 O(1)。</li>
+<li><strong>支持交集、并集、差集</strong>等集合运算。</li>
+</ul>
+<p>常见用途：去重（点赞、抽奖的用户 id 丢进集合）、标签、共同关注（两个关注列表求交集）。</p>
+<h3>SADD：向 set 中添加一个或多个元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SADD hina:post:1001:tags redis cache nosql
+(<span class="hljs-built_in">integer</span>) 3
+127.0.0.1:6379&gt; SADD hina:post:1001:tags redis mysql
+(<span class="hljs-built_in">integer</span>) 1
+</code></pre></section><p>返回新增的元素个数。第二条里 redis 已经存在被忽略、mysql 是新的，所以只返回 1。元素重复不报错，直接忽略，所以去重就交给 SADD：返回值小于你传入的个数，就说明有重复。</p>
+<h3>SREM：移除 set 中的指定元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SREM hina:post:1001:tags mysql redis
+(<span class="hljs-built_in">integer</span>) 2
+</code></pre></section><p>移除一个或多个元素，返回真正移除的个数，不存在的忽略。删完这个集合只剩 cache、nosql。</p>
+<h3>SCARD：返回 set 中元素的个数</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SCARD hina:post:1001:tags
+(<span class="hljs-built_in">integer</span>) 2
+</code></pre></section><p>集合的“基数”，Key 不存在返回 0。</p>
+<h3>SISMEMBER：判断一个元素是否存在于 set 中</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SISMEMBER hina:post:1001:tags cache
+(<span class="hljs-built_in">integer</span>) 1
+127.0.0.1:6379&gt; SISMEMBER hina:post:1001:tags redis
+(<span class="hljs-built_in">integer</span>) 0
+</code></pre></section><p>在返回 1，不在返回 0。底层是哈希查找，集合里有几十万个元素也很快。</p>
+<h3>SMEMBERS：获取 set 中的所有元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SMEMBERS hina:post:1001:tags
+1) <span class="hljs-string">&quot;cache&quot;</span>
+2) <span class="hljs-string">&quot;nosql&quot;</span>
+</code></pre></section><p>取出全部元素，Set 无序，输出顺序不代表任何含义。元素很多时 SMEMBERS 会一次全取回来，遍历用 <code>SSCAN</code>，想随机取几个用 <code>SRANDMEMBER</code>，想随机取一个并删掉（抽奖）用 <code>SPOP</code>。</p>
+<h3>SINTER：求多个 set 的交集</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SADD s1 a b c
+(<span class="hljs-built_in">integer</span>) 3
+127.0.0.1:6379&gt; SADD s2 b c d
+(<span class="hljs-built_in">integer</span>) 3
+127.0.0.1:6379&gt; SINTER s1 s2
+1) <span class="hljs-string">&quot;b&quot;</span>
+2) <span class="hljs-string">&quot;c&quot;</span>
+</code></pre></section><p>交集，返回同时属于所有集合的元素。比如“我的关注”和“他的关注”求交集就是共同关注。想把结果存成一个新集合，用 <code>SINTERSTORE 新key s1 s2</code>。</p>
+<h3>SDIFF：求多个 set 的差集</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SDIFF s1 s2
+1) <span class="hljs-string">&quot;a&quot;</span>
+127.0.0.1:6379&gt; SDIFF s2 s1
+1) <span class="hljs-string">&quot;d&quot;</span>
+</code></pre></section><p>差集，返回“属于第一个集合、且不属于后面任何集合”的元素。<strong>注意方向</strong>：<code>SDIFF s1 s2</code> 是 s1 减 s2，反过来结果是另一个。想把结果存起来用 <code>SDIFFSTORE</code>。</p>
+<h3>SUNION：求多个 set 的并集</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SUNION s1 s2
+1) <span class="hljs-string">&quot;a&quot;</span>
+2) <span class="hljs-string">&quot;b&quot;</span>
+3) <span class="hljs-string">&quot;c&quot;</span>
+4) <span class="hljs-string">&quot;d&quot;</span>
+</code></pre></section><p>并集，把几个集合合在一起，重复的只留一个。想把结果存起来用 <code>SUNIONSTORE</code>。</p>
+<blockquote>
+<p>注：SINTER、SDIFF、SUNION 的示例输出是按小集合常见顺序写的，Set 无序，你那里顺序不同是正常的。</p>
+</blockquote>
+<p><a href="../assets/1-1/fig-7-set.svg"><img src="../assets/1-1/fig-7-set.svg" alt="图 7 Set 的交集、差集、并集"></a></p>
+<h2 id="part-8">Sorted Set 类型</h2>
+<p>Sorted Set（ZSet，有序集合）可以看成在 Set 的基础上，给每个元素挂了一个分数（score）。Redis 会按 score 从小到大自动排好序。和 Set 对比：</p>
+<ul>
+<li>元素（member）仍然不能重复，但 <strong>score 可以重复</strong>；score 相同的元素按成员的字典序排。</li>
+<li>每个元素都带着 score，随时可以改，改完位置自动调整。</li>
+<li>按 rank（排名）取一段、按 score（分数）取一段都很快。底层是<strong>跳表 + 哈希表</strong>：跳表负责排序和范围查询，哈希表负责按成员快速找 score。</li>
+</ul>
+<p>普通 Set 无序，凡是要“排序、排名、按分数范围取”的，就用 ZSet。典型用途：排行榜（积分榜、热搜榜）、延迟队列（score 存到期时间戳）。</p>
+<h3>ZADD：添加元素；成员已存在时更新它的 score</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZADD rank:score 3500 user:1 4200 user:2 2800 user:3 3900 user:4
+(<span class="hljs-built_in">integer</span>) 4
+127.0.0.1:6379&gt; ZADD rank:score 3600 user:1
+(<span class="hljs-built_in">integer</span>) 0
+</code></pre></section><p>语法是 <code>ZADD key score member [score member ...]</code>，<strong>score 在前、member 在后</strong>，成对出现。返回新增的成员数；成员已存在时是更新它的分数，返回 0，位置会自动按新分数调整。所以这里是 user:1 从 3500 改成 3600。</p>
+<p>Redis 6.2 起 ZADD 支持选项 <code>NX</code>（只新增）、<code>XX</code>（只更新）、<code>GT</code> / <code>LT</code>（新分数更大 / 更小时才更新）、<code>CH</code>（返回值改成“新增 + 被修改”的个数）。注意 score 是双精度浮点数，排行榜、时间戳用整数没问题，不要拿它做需要精确的小数累加。</p>
+<h3>ZINCRBY：让指定元素的 score 自增，步长为指定的增量</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZINCRBY rank:score 100 user:1
+<span class="hljs-string">&quot;3700&quot;</span>
+</code></pre></section><p>给某个成员的 score 加上增量，返回加完后的分数（字符串形式，带引号）。成员不存在时从 0 开始加并创建它。点赞加一、赢一局加分就是它。现在分数是：user:3 2800、user:1 3700、user:4 3900、user:2 4200。</p>
+<h3>ZSCORE：获取指定元素的 score 值</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZSCORE rank:score user:1
+<span class="hljs-string">&quot;3700&quot;</span>
+127.0.0.1:6379&gt; ZSCORE rank:score user:99
+(nil)
+</code></pre></section><p>返回字符串，成员不存在返回 nil。</p>
+<h3>ZRANK：获取指定元素的排名（从低到高）</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZRANK rank:score user:1
+(<span class="hljs-built_in">integer</span>) 1
+</code></pre></section><p>按 score 从小到大排，<strong>排名从 0 开始</strong>，成员不存在返回 nil。当前顺序：user:3（2800）第 0、user:1（3700）第 1、user:4（3900）第 2、user:2（4200）第 3。</p>
+<h3>ZREVRANK：获取指定元素的排名（从高到低）</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZREVRANK rank:score user:1
+(<span class="hljs-built_in">integer</span>) 2
+</code></pre></section><p>按 score 从大到小排时的名次。榜单一般分数越高越靠前，展示“第几名”用 ZREVRANK，而且它从 0 开始，给用户看要加 1。</p>
+<h3>ZCARD：获取有序集合的元素个数</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZCARD rank:score
+(<span class="hljs-built_in">integer</span>) 4
+</code></pre></section><p>Key 不存在返回 0。</p>
+<h3>ZCOUNT：统计 score 值在给定范围内的元素个数</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZCOUNT rank:score 3500 4000
+(<span class="hljs-built_in">integer</span>) 2
+127.0.0.1:6379&gt; ZCOUNT rank:score (3700 4000
+(<span class="hljs-built_in">integer</span>) 1
+</code></pre></section><p>min 和 max 默认都包含在内：第一条 3500 到 4000 包含 user:1（3700）和 user:4（3900）。在数字前加半角括号 <code>(</code> 表示<strong>开区间</strong>，不包含这个端点：第二条是大于 3700 且小于等于 4000，只剩 user:4。min / max 也可以写 <code>-inf</code>、<code>+inf</code> 表示负无穷和正无穷。</p>
+<h3>ZRANGE：按 score 从小到大取指定排名范围内的元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZRANGE rank:score 0 2 WITHSCORES
+1) <span class="hljs-string">&quot;user:3&quot;</span>
+2) <span class="hljs-string">&quot;2800&quot;</span>
+3) <span class="hljs-string">&quot;user:1&quot;</span>
+4) <span class="hljs-string">&quot;3700&quot;</span>
+5) <span class="hljs-string">&quot;user:4&quot;</span>
+6) <span class="hljs-string">&quot;3900&quot;</span>
+127.0.0.1:6379&gt; ZRANGE rank:score 0 <span class="hljs-attr">-1</span>
+1) <span class="hljs-string">&quot;user:3&quot;</span>
+2) <span class="hljs-string">&quot;user:1&quot;</span>
+3) <span class="hljs-string">&quot;user:4&quot;</span>
+4) <span class="hljs-string">&quot;user:2&quot;</span>
+</code></pre></section><p>start、stop 是排名下标，从 0 开始，闭区间，-1 表示最后一个，和 LRANGE 的下标规则一样。<code>WITHSCORES</code> 会带上分数，按“成员、分数”交替返回，条数翻倍；不加就只返回成员。</p>
+<p>Redis 6.2 起 ZRANGE 还支持 <code>REV</code>（倒序，等于 ZREVRANGE）、<code>BYSCORE</code>（按分数范围取，等于 ZRANGEBYSCORE）、<code>LIMIT offset count</code>（分页），旧的那几个命令仍然可以用。</p>
+<h3>ZREVRANGE：按 score 从大到小取指定排名范围内的元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZREVRANGE rank:score 0 2 WITHSCORES
+1) <span class="hljs-string">&quot;user:2&quot;</span>
+2) <span class="hljs-string">&quot;4200&quot;</span>
+3) <span class="hljs-string">&quot;user:4&quot;</span>
+4) <span class="hljs-string">&quot;3900&quot;</span>
+5) <span class="hljs-string">&quot;user:1&quot;</span>
+6) <span class="hljs-string">&quot;3700&quot;</span>
+</code></pre></section><p>从高到低排着取。取积分榜前 3 名就是 <code>ZREVRANGE rank:score 0 2 WITHSCORES</code>。</p>
+<h3>ZRANGEBYSCORE：按 score 范围取元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZRANGEBYSCORE rank:score 3500 4000
+1) <span class="hljs-string">&quot;user:1&quot;</span>
+2) <span class="hljs-string">&quot;user:4&quot;</span>
+127.0.0.1:6379&gt; ZRANGEBYSCORE rank:score 3500 4000 WITHSCORES LIMIT 0 1
+1) <span class="hljs-string">&quot;user:1&quot;</span>
+2) <span class="hljs-string">&quot;3700&quot;</span>
+</code></pre></section><p>和 ZCOUNT 的范围写法一样（闭区间，加 <code>(</code> 是开区间，<code>-inf</code> / <code>+inf</code> 可用），区别是返回元素本身，并且按 score 从小到大排好。<code>WITHSCORES</code> 带上分数，<code>LIMIT offset count</code> 在结果里分页：第一条是取范围内全部，第二条是从第 0 个起只取 1 个。</p>
+<p>上一篇的延迟队列（4.2 节）就是 score 存到期时间戳，用 <code>ZRANGEBYSCORE delay:orders 0 &lt;当前时间戳&gt; LIMIT 0 10</code> 取到时间的任务。</p>
+<h3>ZREM：删除有序集合中的一个或多个指定元素</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZREM rank:score user:4 user:99
+(<span class="hljs-built_in">integer</span>) 1
+</code></pre></section><p>只比成员名，和 score 无关；返回真正删掉的个数，user:99 不存在不计。删掉后其他成员的排名自动前移。删完剩 user:3（2800）、user:1（3700）、user:2（4200）。</p>
+<h3>ZDIFF：求多个有序集合的差集</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZADD z1 1 a 2 b 3 c
+(<span class="hljs-built_in">integer</span>) 3
+127.0.0.1:6379&gt; ZADD z2 2 b 3 c 4 d
+(<span class="hljs-built_in">integer</span>) 3
+127.0.0.1:6379&gt; ZDIFF 2 z1 z2
+1) <span class="hljs-string">&quot;a&quot;</span>
+127.0.0.1:6379&gt; ZDIFF 2 z1 z2 WITHSCORES
+1) <span class="hljs-string">&quot;a&quot;</span>
+2) <span class="hljs-string">&quot;1&quot;</span>
+</code></pre></section><p>第一个参数 <code>numkeys</code> 是要参与运算的集合个数，后面紧跟这么多个 Key（所以是 <code>ZDIFF 2 z1 z2</code>，不是 <code>ZDIFF z1 z2</code>）。返回在 z1 里、不在 z2 里的成员（差集只看成员在不在，不看分数），结果按 score 从小到大排；<code>WITHSCORES</code> 带上分数。</p>
+<h3>ZINTER：求多个有序集合的交集</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZINTER 2 z1 z2 WITHSCORES
+1) <span class="hljs-string">&quot;b&quot;</span>
+2) <span class="hljs-string">&quot;4&quot;</span>
+3) <span class="hljs-string">&quot;c&quot;</span>
+4) <span class="hljs-string">&quot;6&quot;</span>
+</code></pre></section><p>只保留所有集合里都有的成员。和 Set 的交集不同，<strong>ZSet 求交集时每个成员的分数要按规则合并</strong>：默认 <code>AGGREGATE SUM</code>，把各个集合里的分数相加，所以 b 是 2 + 2 = 4，c 是 3 + 3 = 6。可以改成 <code>MIN</code>（取最小）、<code>MAX</code>（取最大），还能用 <code>WEIGHTS</code> 给每个集合的分数乘权重（例如 <code>ZINTER 2 z1 z2 WEIGHTS 1 2</code>）。结果按合并后的 score 排序。</p>
+<h3>ZUNION：求多个有序集合的并集</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; ZUNION 2 z1 z2 WITHSCORES
+1) <span class="hljs-string">&quot;a&quot;</span>
+2) <span class="hljs-string">&quot;1&quot;</span>
+3) <span class="hljs-string">&quot;b&quot;</span>
+4) <span class="hljs-string">&quot;4&quot;</span>
+5) <span class="hljs-string">&quot;d&quot;</span>
+6) <span class="hljs-string">&quot;4&quot;</span>
+7) <span class="hljs-string">&quot;c&quot;</span>
+8) <span class="hljs-string">&quot;6&quot;</span>
+</code></pre></section><p>并集，所有成员都保留；同时出现在多个集合的成员，分数按和 ZINTER 一样的规则合并（默认相加），所以 b 是 2 + 2 = 4，c 是 3 + 3 = 6，只在 z2 里的 d 保持 4。分数相同按成员字典序排，所以 b 排在 d 前面。</p>
+<blockquote>
+<p>注：ZDIFF、ZINTER、ZUNION 是 Redis 6.2 新增的只读命令，不会改动原来的 Key；更早的版本只有 ZDIFFSTORE、ZINTERSTORE、ZUNIONSTORE，会把结果写到一个新 Key 里，需要再读出来。</p>
+</blockquote>
+<p><a href="../assets/1-1/fig-8-zset.svg"><img src="../assets/1-1/fig-8-zset.svg" alt="图 8 ZSet 按 score 排序的排行榜"></a></p>
+<h2 id="part-9">怎么选数据类型</h2>
+<p>先问一句“这个 Value 是什么形状”，不同形状对应不同类型的 Key：</p>
+<table>
+<thead>
+<tr>
+<th>形状</th>
+<th>类型</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>就一个值：字符串、数字、一整段 JSON</td>
+<td>String</td>
+<td>缓存、计数、验证码、分布式锁</td>
+</tr>
+<tr>
+<td>一个对象、有多个字段，而且会单独改某个字段</td>
+<td>Hash</td>
+<td>用户资料、购物车</td>
+</tr>
+<tr>
+<td>有顺序、可以有重复、从两端进出</td>
+<td>List</td>
+<td>简单队列、时间线、最近 N 条记录</td>
+</tr>
+<tr>
+<td>不重复，要判断在不在，要做交并差</td>
+<td>Set</td>
+<td>去重、标签、共同关注</td>
+</tr>
+<tr>
+<td>不重复，还要排序、排名、按分数范围取</td>
+<td>Sorted Set</td>
+<td>排行榜、延迟队列</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../assets/1-1/fig-9-choose.svg"><img src="../assets/1-1/fig-9-choose.svg" alt="图 9 按需求选数据类型的决策图"></a></p>
+<p>几条容易踩的坑：</p>
+<ol>
+<li><strong>用 String 存整个对象</strong>，改一个字段也要全量反序列化再写回，并发改不同字段还会互相覆盖；字段多、要单独改，用 Hash。</li>
+<li><strong>一个 Key 的类型由第一次写入决定</strong>，之后不能直接改类型，只能先删再建；不要前面当 String 用、后面又当 Hash 用。</li>
+<li><strong>List 当消息队列</strong>可以，但弹出即删除，消费者崩溃会丢任务，要可靠用 Stream。</li>
+<li><strong>集合元素多的时候</strong>，<code>SMEMBERS</code>、<code>ZRANGE key 0 -1</code>、<code>HGETALL</code> 这种全量读很危险，要分批或分页。</li>
+<li><strong>单条命令是原子的</strong>，但“先读出来再写回去”是两条命令，中间可能被别的请求插进来；需要组合原子性，用 Lua 脚本或事务。</li>
+</ol>
+<h2 id="part-10">一页速查</h2>
+<p>通用命令：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+<th>返回值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KEYS pattern</code></td>
+<td>匹配模板的所有 Key（生产慎用）</td>
+<td>Key 列表</td>
+</tr>
+<tr>
+<td><code>SCAN cursor MATCH ... COUNT ...</code></td>
+<td>分批遍历 Key</td>
+<td>游标 + 本批 Key</td>
+</tr>
+<tr>
+<td><code>EXISTS key ...</code></td>
+<td>判断是否存在</td>
+<td>存在的个数（0/1/…）</td>
+</tr>
+<tr>
+<td><code>DEL key ...</code></td>
+<td>删除</td>
+<td>实际删除的个数</td>
+</tr>
+<tr>
+<td><code>EXPIRE key 秒</code></td>
+<td>设置过期时间</td>
+<td>1 成功 / 0 Key 不存在</td>
+</tr>
+<tr>
+<td><code>TTL key</code></td>
+<td>查看剩余有效期</td>
+<td>正数秒数 / -1 永久 / -2 不存在</td>
+</tr>
+<tr>
+<td><code>PERSIST key</code></td>
+<td>取消过期，变成永久</td>
+<td>1 成功 / 0</td>
+</tr>
+</tbody>
+</table>
+<p>五种数据类型：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>新增 / 修改</th>
+<th>查询</th>
+<th>删除</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>String</td>
+<td><code>SET</code> <code>MSET</code> <code>INCR</code> <code>INCRBY</code> <code>INCRBYFLOAT</code> <code>SETNX</code> <code>SETEX</code></td>
+<td><code>GET</code> <code>MGET</code></td>
+<td><code>DEL</code></td>
+</tr>
+<tr>
+<td>Hash</td>
+<td><code>HSET</code> <code>HMSET</code>（已弃用）<code>HINCRBY</code> <code>HSETNX</code></td>
+<td><code>HGET</code> <code>HMGET</code> <code>HGETALL</code> <code>HKEYS</code> <code>HVALS</code> <code>HLEN</code> <code>HSCAN</code></td>
+<td><code>HDEL</code> <code>DEL</code></td>
+</tr>
+<tr>
+<td>List</td>
+<td><code>LPUSH</code> <code>RPUSH</code></td>
+<td><code>LPOP</code> <code>RPOP</code> <code>LRANGE</code> <code>LLEN</code> <code>BLPOP</code> <code>BRPOP</code></td>
+<td><code>LPOP</code> <code>RPOP</code>（弹出即删）<code>LREM</code></td>
+</tr>
+<tr>
+<td>Set</td>
+<td><code>SADD</code></td>
+<td><code>SISMEMBER</code> <code>SCARD</code> <code>SMEMBERS</code> <code>SINTER</code> <code>SDIFF</code> <code>SUNION</code> <code>SSCAN</code></td>
+<td><code>SREM</code> <code>SPOP</code></td>
+</tr>
+<tr>
+<td>Sorted Set</td>
+<td><code>ZADD</code> <code>ZINCRBY</code></td>
+<td><code>ZSCORE</code> <code>ZRANK</code> <code>ZREVRANK</code> <code>ZCARD</code> <code>ZCOUNT</code> <code>ZRANGE</code> <code>ZREVRANGE</code> <code>ZRANGEBYSCORE</code> <code>ZDIFF</code> <code>ZINTER</code> <code>ZUNION</code></td>
+<td><code>ZREM</code> <code>ZPOPMIN</code> <code>ZPOPMAX</code></td>
+</tr>
+</tbody>
+</table>
+<p>返回值怎么看：<code>(integer)</code> 后面是整数，多为个数或 0/1；<code>&quot;xxx&quot;</code> 是字符串；<code>nil</code> 是没有；<code>OK</code> 是成功；<code>error</code> 开头是报错，常见的是类型不对（<code>WRONGTYPE</code>）和值不是整数（<code>not an integer</code>）。</p>
+<p>一句话对应：<strong>String 一个值、Hash 一个对象、List 一个有序列表、Set 一个不重复的集合、Sorted Set 一个带分数的排行榜。</strong></p>
+</div>
+    <nav class="pager" aria-label="继续阅读"><a href="../category-redis.html">Redis分类</a><a href="../posts/1(Redis)_0Redis是什么，可以用来做什么.html"><small>下一篇 →</small>Redis 是什么，可以用来做什么？</a></nav>
+  </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">先学会查帮助</a><a href="#part-2">通用命令</a><a href="#part-3">String 类型</a><a href="#part-4">Key 的命名</a><a href="#part-5">Hash 类型</a><a href="#part-6">List 类型</a><a href="#part-7">Set 类型</a><a href="#part-8">Sorted Set 类型</a><a href="#part-9">怎么选数据类型</a><a href="#part-10">一页速查</a></details></main>
+<footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
+<dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">
+  <form method="dialog"><button class="hina-close" aria-label="关闭">×</button></form>
+  <img width="130" src="../assets/hina.svg" alt="空崎日奈">
+  <h2 id="greeting">辛苦了，老师。</h2><p>忙里也要记得喝口茶。剩下的代码，明天再一起慢慢看吧。</p><small>—— 空崎日奈</small>
+</dialog>
+
+</body>
+</html>

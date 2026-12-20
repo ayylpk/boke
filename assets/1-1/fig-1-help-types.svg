@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-label="图 1 用 HELP 查命令，以及五种数据类型的 Value 形状">
+  <title>图 1 用 HELP 查命令，以及五种数据类型的 Value 形状</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="660" rx="16" fill="#fdf9fb"/>
+
+  <!-- 左上：HELP 说明 -->
+  <rect x="36" y="36" width="430" height="264" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="60" y="76" class="serif" font-size="19" font-weight="700" fill="#302b38">记不住命令？先问 HELP</text>
+  <text x="60" y="108" class="sans" font-size="11.5" fill="#4a4152">HELP 命令名 → 看这一条命令的语法与说明</text>
+  <text x="60" y="129" class="sans" font-size="11.5" fill="#4a4152">HELP @类型名 → 列出这一类下面的全部命令</text>
+
+  <rect x="60" y="148" width="58" height="26" rx="13" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="89" y="165" text-anchor="middle" class="mono" font-size="9.5" fill="#675473">@string</text>
+  <rect x="126" y="148" width="48" height="26" rx="13" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="150" y="165" text-anchor="middle" class="mono" font-size="9.5" fill="#675473">@hash</text>
+  <rect x="182" y="148" width="46" height="26" rx="13" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="205" y="165" text-anchor="middle" class="mono" font-size="9.5" fill="#675473">@list</text>
+  <rect x="236" y="148" width="42" height="26" rx="13" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="257" y="165" text-anchor="middle" class="mono" font-size="9.5" fill="#675473">@set</text>
+  <rect x="286" y="148" width="96" height="26" rx="13" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="334" y="165" text-anchor="middle" class="mono" font-size="9.5" fill="#675473">@sorted_set</text>
+
+  <line x1="60" y1="200" x2="442" y2="200" stroke="#eee5f0" stroke-width="1"/>
+  <text x="60" y="226" class="sans" font-size="11" fill="#675473">返回里每一段都有含义：</text>
+  <text x="60" y="248" class="mono" font-size="10" fill="#4a4152">summary</text>
+  <text x="128" y="248" class="sans" font-size="11" fill="#4a4152">一句话说明</text>
+  <text x="222" y="248" class="mono" font-size="10" fill="#4a4152">since</text>
+  <text x="268" y="248" class="sans" font-size="11" fill="#4a4152">起始版本</text>
+  <text x="342" y="248" class="mono" font-size="10" fill="#4a4152">group</text>
+  <text x="392" y="248" class="sans" font-size="11" fill="#4a4152">所属分组</text>
+  <text x="60" y="276" class="sans" font-size="11" fill="#675473">HELP 后面敲个空格再按 Tab，还能补全命令名。</text>
+
+  <!-- 右上：终端 -->
+  <rect x="486" y="36" width="438" height="264" rx="12" fill="#1b1823"/>
+  <path d="M498,36 H912 A12,12 0 0 1 924,48 V64 H486 V48 A12,12 0 0 1 498,36 Z" fill="#282234"/>
+  <circle cx="502" cy="50" r="3.4" fill="#ff6b61"/>
+  <circle cx="514" cy="50" r="3.4" fill="#f7c04a"/>
+  <circle cx="526" cy="50" r="3.4" fill="#4fc76a"/>
+  <text x="705" y="53.5" text-anchor="middle" class="mono" font-size="9" fill="#9a8fb0">redis-cli</text>
+
+  <text x="506" y="92" class="mono" font-size="10.5" fill="#f2edf9"><tspan fill="#8f85a8">127.0.0.1:6379&gt; </tspan>HELP SET</text>
+  <text x="506" y="111" class="mono" font-size="10.5" fill="#b9b2c9">  SET key value [NX | XX] [EX seconds | PX ms]</text>
+  <text x="506" y="130" class="mono" font-size="10.5" fill="#b9b2c9">  summary: <tspan fill="#c7c0d6">Set the string value of a key</tspan></text>
+  <text x="506" y="149" class="mono" font-size="10.5" fill="#b9b2c9">  since: <tspan fill="#ffc897">1.0.0</tspan></text>
+  <text x="506" y="168" class="mono" font-size="10.5" fill="#b9b2c9">  group: string</text>
+  <text x="506" y="196" class="mono" font-size="10.5" fill="#f2edf9"><tspan fill="#8f85a8">127.0.0.1:6379&gt; </tspan>HELP @string</text>
+  <text x="506" y="215" class="mono" font-size="10.5" fill="#b9b2c9">  APPEND GET SET ...</text>
+  <text x="506" y="234" class="mono" font-size="10.5" fill="#8a82a0">  # 按分组列出每一条命令的语法</text>
+  <text x="506" y="270" class="mono" font-size="10" fill="#8a82a0"># 忘了语法先 HELP，比翻网页快</text>
+
+  <!-- 下：五种 Value 形状 -->
+  <rect x="36" y="320" width="888" height="304" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="60" y="354" class="sans" font-size="14" font-weight="600" fill="#302b38">五种数据类型的 Value 长什么样</text>
+  <text x="900" y="354" text-anchor="end" class="mono" font-size="9.5" fill="#b48c82">一个 Key 只属于一种类型</text>
+
+  <!-- String -->
+  <text x="60" y="400" class="sans" font-size="14" font-weight="600" fill="#302b38">String</text>
+  <rect x="160" y="374" width="452" height="38" rx="8" fill="#1b1823"/>
+  <text x="176" y="398" class="mono" font-size="10.5" fill="#ded8ea">hina:user:1  <tspan fill="#c9a59b">→</tspan>  <tspan fill="#9be3c4">"Tom"</tspan></text>
+  <text x="632" y="398" class="sans" font-size="11" fill="#4a4152">一个值：字符串 / 整数 / JSON</text>
+
+  <!-- Hash -->
+  <text x="60" y="450" class="sans" font-size="14" font-weight="600" fill="#302b38">Hash</text>
+  <rect x="160" y="424" width="452" height="38" rx="8" fill="#1b1823"/>
+  <text x="176" y="448" class="mono" font-size="10.5" fill="#ded8ea">hina:user:1  <tspan fill="#c9a59b">→</tspan>  { name: <tspan fill="#9be3c4">"Tom"</tspan>, age: <tspan fill="#ffc897">19</tspan> }</text>
+  <text x="632" y="448" class="sans" font-size="11" fill="#4a4152">一个对象：按 field 单独读写</text>
+
+  <!-- List -->
+  <text x="60" y="500" class="sans" font-size="14" font-weight="600" fill="#302b38">List</text>
+  <rect x="160" y="474" width="452" height="38" rx="8" fill="#1b1823"/>
+  <text x="176" y="498" class="mono" font-size="10.5" fill="#ded8ea">hina:like:1001  <tspan fill="#c9a59b">→</tspan>  [ user:3, user:2, user:1 ]</text>
+  <text x="632" y="498" class="sans" font-size="11" fill="#4a4152">有序、可重复，两头进出</text>
+
+  <!-- Set -->
+  <text x="60" y="550" class="sans" font-size="14" font-weight="600" fill="#302b38">Set</text>
+  <rect x="160" y="524" width="452" height="38" rx="8" fill="#1b1823"/>
+  <text x="176" y="548" class="mono" font-size="10.5" fill="#ded8ea">hina:post:1001:tags  <tspan fill="#c9a59b">→</tspan>  { <tspan fill="#9be3c4">"cache"</tspan>, <tspan fill="#9be3c4">"nosql"</tspan> }</text>
+  <text x="632" y="548" class="sans" font-size="11" fill="#4a4152">无序、不重复，可交并差</text>
+
+  <!-- ZSet -->
+  <text x="60" y="600" class="sans" font-size="14" font-weight="600" fill="#302b38">Sorted Set</text>
+  <rect x="160" y="574" width="452" height="38" rx="8" fill="#1b1823"/>
+  <text x="176" y="598" class="mono" font-size="10.5" fill="#ded8ea">rank:score  <tspan fill="#c9a59b">→</tspan>  (user:3, <tspan fill="#ffc897">2800</tspan>) … (user:2, <tspan fill="#ffc897">4200</tspan>)</text>
+  <text x="632" y="598" class="sans" font-size="11" fill="#4a4152">不重复 + score 排序</text>
+</svg>
