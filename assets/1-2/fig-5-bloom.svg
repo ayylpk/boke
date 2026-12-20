@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="图 5 布隆过滤器的位数组与查询判定">
+  <title>图 5 布隆过滤器的位数组与查询判定</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="540" rx="16" fill="#fdf9fb"/>
+
+  <!-- 顶部：写入 -->
+  <rect x="36" y="30" width="888" height="200" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+
+  <!-- 写入的 Key -->
+  <rect x="56" y="64" width="160" height="44" rx="10" fill="#1b1823"/>
+  <text x="136" y="91" text-anchor="middle" class="mono" font-size="11" fill="#f4effa">article:1002</text>
+  <text x="136" y="126" text-anchor="middle" class="sans" font-size="10" fill="#b48c82">写入的 Key</text>
+
+  <!-- k 个哈希的总线 -->
+  <path d="M136,64 V48 H683 V58" fill="none" stroke="#675473" stroke-width="1.6"/>
+  <polygon points="683,64 678.5,55 687.5,55" fill="#675473"/>
+  <path d="M277,48 V58" fill="none" stroke="#675473" stroke-width="1.6"/>
+  <polygon points="277,64 272.5,55 281.5,55" fill="#675473"/>
+  <path d="M509,48 V58" fill="none" stroke="#675473" stroke-width="1.6"/>
+  <polygon points="509,64 504.5,55 513.5,55" fill="#675473"/>
+  <text x="700" y="52" class="sans" font-size="10.5" fill="#675473">k = 3 个哈希函数，各算一个下标</text>
+
+  <!-- 三个哈希盒子 -->
+  <rect x="244" y="64" width="66" height="34" rx="9" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="277" y="86" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#302b38">h1</text>
+  <rect x="476" y="64" width="66" height="34" rx="9" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="509" y="86" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#302b38">h2</text>
+  <rect x="650" y="64" width="66" height="34" rx="9" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="683" y="86" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#302b38">h3</text>
+
+  <!-- 哈希到位的箭头 -->
+  <line x1="277" y1="98" x2="277" y2="143" stroke="#b48c82" stroke-width="1.6"/>
+  <polygon points="277,150 272.5,141 281.5,141" fill="#b48c82"/>
+  <line x1="509" y1="98" x2="509" y2="143" stroke="#b48c82" stroke-width="1.6"/>
+  <polygon points="509,150 504.5,141 513.5,141" fill="#b48c82"/>
+  <line x1="683" y1="98" x2="683" y2="143" stroke="#b48c82" stroke-width="1.6"/>
+  <polygon points="683,150 678.5,141 687.5,141" fill="#b48c82"/>
+
+  <!-- 位数组 12 位：0 1 1 0 0 0 1 0 0 1 0 0 -->
+  <!-- 0 -->
+  <rect x="136" y="150" width="50" height="46" rx="9" fill="#231f2d" stroke="#3a3348" stroke-width="1.2"/>
+  <text x="161" y="179" text-anchor="middle" class="mono" font-size="14" fill="#6f6886">0</text>
+  <text x="161" y="214" text-anchor="middle" class="mono" font-size="9" fill="#b48c82">0</text>
+  <!-- 1 -->
+  <rect x="194" y="150" width="50" height="46" rx="9" fill="#1b1823" stroke="#b48c82" stroke-width="2"/>
+  <text x="219" y="179" text-anchor="middle" class="mono" font-size="14" fill="#ffc897">1</text>
+  <text x="219" y="214" text-anchor="middle" class="mono" font-size="9" fill="#b48c82">1</text>
+  <!-- 2 -->
+  <rect x="252" y="150" width="50" height="46" rx="9" fill="#1b1823" stroke="#b48c82" stroke-width="2"/>
+  <text x="277" y="179" text-anchor="middle" class="mono" font-size="14" fill="#ffc897">1</text>
+  <text x="277" y="214" text-anchor="middle" class="mono" font-size="9" fill="#b48c82">2</text>
+  <!-- 3 -->
+  <rect x="310" y="150" width="50" height="46" rx="9" fill="#231f2d" stroke="#3a3348" stroke-width="1.2"/>
+  <text x="335" y="179" text-anchor="middle" class="mono" font-size="14" fill="#6f6886">0</text>
+  <text x="335" y="214" text-anchor="middle" class="mono" font-size="9" fill="#b48c82">3</text>
+  <!-- 4 -->
+  <rect x="368" y="150" width="50" height="46" rx="9" fill="#231f2d" stroke="#3a3348" stroke-width="1.2"/>
+  <text x="393" y="179" text-anchor="middle" class="mono" font-size="14" fill="#6f6886">0</text>
+  <text x="393" y="214" text-anchor="middle" class="mono" font-size="9" fill="#b48c82">4</text>
+  <!-- 5 -->
+  <rect x="426" y="150" width="50" height="46" rx="9" fill="#231f2d" stroke="#3a3348" stroke-width="1.2"/>
+  <text x="451" y="179" text-anchor="middle" class="mono" font-size="14" fill="#6f6886">0</text>
+  <text x="451" y="214" text-anchor="middle" class="mono" font-size="9" fill="#b48c82">5</text>
+  <!-- 6 -->
+  <rect x="484" y="150" width="50" height="46" rx="9" fill="#1b1823" stroke="#b48c82" stroke-width="2"/>
+  <text x="509" y="179" text-anchor="middle" class="mono" font-size="14" fill="#ffc897">1</text>
+  <text x="509" y="214" text-anchor="middle" class="mono" font-size="9" fill="#b48c82">6</text>
+  <!-- 7 -->
+  <rect x="542" y="150" width="50" height="46" rx="9" fill="#231f2d" stroke="#3a3348" stroke-width="1.2"/>
+  <text x="567" y="179" text-anchor="middle" class="mono" font-size="14" fill="#6f6886">0</text>
+  <text x="567" y="214" text-anchor="middle" class="mono" font-size="9" fill="#b48c82">7</text>
+  <!-- 8 -->
+  <rect x="600" y="150" width="50" height="46" rx="9" fill="#231f2d" stroke="#3a3348" stroke-width="1.2"/>
+  <text x="625" y="179" text-anchor="middle" class="mono" font-size="14" fill="#6f6886">0</text>
+  <text x="625" y="214" text-anchor="middle" class="mono" font-size="9" fill="#b48c82">8</text>
+  <!-- 9 -->
+  <rect x="658" y="150" width="50" height="46" rx="9" fill="#1b1823" stroke="#b48c82" stroke-width="2"/>
+  <text x="683" y="179" text-anchor="middle" class="mono" font-size="14" fill="#ffc897">1</text>
+  <text x="683" y="214" text-anchor="middle" class="mono" font-size="9" fill="#b48c82">9</text>
+  <!-- 10 -->
+  <rect x="716" y="150" width="50" height="46" rx="9" fill="#231f2d" stroke="#3a3348" stroke-width="1.2"/>
+  <text x="741" y="179" text-anchor="middle" class="mono" font-size="14" fill="#6f6886">0</text>
+  <text x="741" y="214" text-anchor="middle" class="mono" font-size="9" fill="#b48c82">10</text>
+  <!-- 11 -->
+  <rect x="774" y="150" width="50" height="46" rx="9" fill="#231f2d" stroke="#3a3348" stroke-width="1.2"/>
+  <text x="799" y="179" text-anchor="middle" class="mono" font-size="14" fill="#6f6886">0</text>
+  <text x="799" y="214" text-anchor="middle" class="mono" font-size="9" fill="#b48c82">11</text>
+
+  <text x="852" y="179" class="mono" font-size="9.5" fill="#b48c82">位数组</text>
+  <text x="852" y="196" class="mono" font-size="9.5" fill="#b48c82">m 位</text>
+
+  <!-- 查询 A -->
+  <rect x="36" y="246" width="430" height="200" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="278" class="sans" font-size="12.5" font-weight="600" fill="#302b38">查询 article:1001（真实存在）</text>
+  <text x="56" y="304" class="mono" font-size="10" fill="#675473">h1 → 位[1]    h2 → 位[6]    h3 → 位[9]</text>
+  <rect x="52" y="320" width="398" height="44" rx="8" fill="#1b1823"/>
+  <text x="251" y="347" text-anchor="middle" class="mono" font-size="10.5" fill="#f2edf9">位[1]=<tspan fill="#ffc897">1</tspan>   位[6]=<tspan fill="#ffc897">1</tspan>   位[9]=<tspan fill="#ffc897">1</tspan>   → 全为 1</text>
+  <text x="56" y="392" class="sans" font-size="12.5" font-weight="600" fill="#2f7a57">判定：可能存在 → 放行，继续查 Redis / 数据库</text>
+  <text x="56" y="416" class="sans" font-size="10.5" fill="#8a7a92">也可能是误判：这 3 个 1 是别的元素留下的。</text>
+
+  <!-- 查询 B -->
+  <rect x="494" y="246" width="430" height="200" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="514" y="278" class="sans" font-size="12.5" font-weight="600" fill="#302b38">查询 article:-1（不存在）</text>
+  <text x="514" y="304" class="mono" font-size="10" fill="#675473">h1 → 位[2]    h2 → 位[5]    h3 → 位[9]</text>
+  <rect x="510" y="320" width="398" height="44" rx="8" fill="#1b1823"/>
+  <text x="709" y="347" text-anchor="middle" class="mono" font-size="10.5" fill="#f2edf9">位[2]=<tspan fill="#ffc897">1</tspan>   位[5]=<tspan fill="#ff9a9a">0</tspan>   位[9]=<tspan fill="#ffc897">1</tspan>   → 有一位是 0</text>
+  <text x="514" y="392" class="sans" font-size="12.5" font-weight="600" fill="#b05050">判定：一定不存在 → 拦截，直接返回 null</text>
+  <text x="514" y="416" class="sans" font-size="10.5" fill="#8a7a92">不查 Redis，也不查数据库：一个位数组就挡住了。</text>
+
+  <!-- 底部参数 -->
+  <rect x="36" y="464" width="888" height="58" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="0.8"/>
+  <text x="480" y="488" text-anchor="middle" class="sans" font-size="11" fill="#675473">按 n = 100 万、p = 1% 算：位数组 m ≈ 958 万 bit（约 1.2MB），哈希函数 k = 7</text>
+  <text x="480" y="509" text-anchor="middle" class="sans" font-size="11" fill="#675473">1 亿个元素按每个 10 bit 估算 ≈ 120MB：用极小的空间换 1% 的误判</text>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-label="图 7 互斥锁与逻辑过期对比">
+  <title>图 7 互斥锁与逻辑过期对比</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="660" rx="16" fill="#fdf9fb"/>
+
+  <!-- ============ 左：互斥锁 ============ -->
+  <rect x="36" y="36" width="420" height="596" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="60" y="76" class="serif" font-size="20" font-weight="700" fill="#302b38">互斥锁</text>
+  <text x="436" y="76" text-anchor="end" class="mono" font-size="9.5" fill="#b48c82">强一致</text>
+  <text x="60" y="102" class="sans" font-size="11.3" fill="#675473">只放一个请求去查库重建，其他请求等它建好</text>
+
+  <rect x="52" y="118" width="388" height="130" rx="10" fill="#1b1823"/>
+  <text x="66" y="144" class="mono" font-size="9.8" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>SET lock:article:1001 3f6b2c NX PX 10000</text>
+  <text x="66" y="160.4" class="mono" font-size="9.8" fill="#9be3c4">OK</text>
+  <text x="66" y="176.8" class="mono" font-size="9.8" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>SET lock:article:1001 9a41d0 NX PX 10000</text>
+  <text x="66" y="193.2" class="mono" font-size="9.8" fill="#b9b2c9">(nil)     <tspan fill="#8a82a0">← 没抢到，不查库</tspan></text>
+  <text x="66" y="215" class="mono" font-size="9.6" fill="#8a82a0"># 释放：Lua 比较 value 再 DEL，防止删掉别人的锁</text>
+  <text x="66" y="235" class="mono" font-size="9.6" fill="#8a82a0"># 锁 10 秒自动过期：防拿到锁的进程挂掉</text>
+
+  <circle cx="70" cy="280" r="9" fill="#b48c82"/>
+  <text x="70" y="284" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#ffffff">1</text>
+  <text x="90" y="284" class="sans" font-size="11.3" fill="#4a4152">缓存未命中 (nil)：进入抢锁流程</text>
+
+  <circle cx="70" cy="316" r="9" fill="#b48c82"/>
+  <text x="70" y="320" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#ffffff">2</text>
+  <text x="90" y="320" class="sans" font-size="11.3" fill="#4a4152">抢到锁的线程：再 GET 一次（双重检查）→ 查库</text>
+
+  <circle cx="70" cy="352" r="9" fill="#b48c82"/>
+  <text x="70" y="356" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#ffffff">3</text>
+  <text x="90" y="356" class="sans" font-size="11.3" fill="#4a4152">查库 → SET 回填 30 分钟 → finally 里释放锁</text>
+
+  <circle cx="70" cy="388" r="9" fill="#b48c82"/>
+  <text x="70" y="392" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#ffffff">4</text>
+  <text x="90" y="392" class="sans" font-size="11.3" fill="#4a4152">没抢到锁：sleep 50ms，回到开头再查缓存</text>
+
+  <circle cx="70" cy="424" r="9" fill="#b48c82"/>
+  <text x="70" y="428" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#ffffff">5</text>
+  <text x="90" y="428" class="sans" font-size="11.3" fill="#4a4152">重试有上限（如 10 次），超了直接查一次库兜底</text>
+
+  <line x1="60" y1="454" x2="432" y2="454" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="60" y="480" class="sans" font-size="11.5" font-weight="600" fill="#2f7a57">优点</text>
+  <text x="60" y="500" class="sans" font-size="11.2" fill="#4a4152">强一致：数据库只查一次，等到的是重建后的新值</text>
+
+  <text x="60" y="530" class="sans" font-size="11.5" font-weight="600" fill="#b05a4a">缺点</text>
+  <text x="60" y="550" class="sans" font-size="11.2" fill="#4a4152">· 其他线程自旋等待，吞吐量下降</text>
+  <text x="60" y="570" class="sans" font-size="11.2" fill="#4a4152">· 锁过期时间难定：重建超过 10 秒会提前放锁</text>
+  <text x="60" y="590" class="sans" font-size="11.2" fill="#4a4152">· 要防死锁：用过期的锁 + finally 释放</text>
+
+  <rect x="52" y="602" width="388" height="26" rx="8" fill="#f4ecf5" stroke="#d8c6da" stroke-width="0.8"/>
+  <text x="246" y="619" text-anchor="middle" class="sans" font-size="10.2" fill="#675473">生产直接用 Redisson 锁：看门狗自动续期</text>
+
+  <!-- ============ 右：逻辑过期 ============ -->
+  <rect x="504" y="36" width="420" height="596" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="528" y="76" class="serif" font-size="20" font-weight="700" fill="#302b38">逻辑过期</text>
+  <text x="904" y="76" text-anchor="end" class="mono" font-size="9.5" fill="#b48c82">不阻塞</text>
+  <text x="528" y="102" class="sans" font-size="11.3" fill="#675473">不设 Redis TTL，把过期时间写进 value，先返回旧值</text>
+
+  <rect x="520" y="118" width="388" height="130" rx="10" fill="#1b1823"/>
+  <text x="534" y="144" class="mono" font-size="9.8" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>GET article:1001</text>
+  <text x="534" y="160.4" class="mono" font-size="9.4" fill="#9be3c4">"{\"data\":{...},\"expireTime\":\"2026-12-20T21:30:00\"}"</text>
+  <text x="534" y="176.8" class="mono" font-size="9.8" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>TTL article:1001</text>
+  <text x="534" y="193.2" class="mono" font-size="9.8" fill="#b9b2c9">(integer) -1     <tspan fill="#8a82a0">← 没设 Redis TTL</tspan></text>
+  <text x="534" y="215" class="mono" font-size="9.6" fill="#8a82a0"># 过期不过期，交给业务代码看 expireTime</text>
+  <text x="534" y="235" class="mono" font-size="9.6" fill="#8a82a0"># 重建锁 lock:rebuild:{id}，过期时间 10 秒</text>
+
+  <circle cx="538" cy="280" r="9" fill="#b48c82"/>
+  <text x="538" y="284" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#ffffff">1</text>
+  <text x="558" y="284" class="sans" font-size="11.3" fill="#4a4152">读 value，取出 expireTime 和 data</text>
+
+  <circle cx="538" cy="316" r="9" fill="#b48c82"/>
+  <text x="538" y="320" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#ffffff">2</text>
+  <text x="558" y="320" class="sans" font-size="11.3" fill="#4a4152">expireTime 没到：没过期，直接返回 data</text>
+
+  <circle cx="538" cy="352" r="9" fill="#b48c82"/>
+  <text x="538" y="356" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#ffffff">3</text>
+  <text x="558" y="356" class="sans" font-size="11.3" fill="#4a4152">已过期：先返回旧 data，不阻塞</text>
+
+  <circle cx="538" cy="388" r="9" fill="#b48c82"/>
+  <text x="538" y="392" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#ffffff">4</text>
+  <text x="558" y="392" class="sans" font-size="11.3" fill="#4a4152">同时 SET lock:rebuild:{id} NX 抢重建锁</text>
+
+  <circle cx="538" cy="424" r="9" fill="#b48c82"/>
+  <text x="538" y="428" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#ffffff">5</text>
+  <text x="558" y="428" class="sans" font-size="11.3" fill="#4a4152">抢到：异步线程查库，写回新值 + 新 expireTime</text>
+
+  <circle cx="538" cy="460" r="9" fill="#b48c82"/>
+  <text x="538" y="464" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#ffffff">6</text>
+  <text x="558" y="464" class="sans" font-size="11.3" fill="#4a4152">没抢到：不做别的，返回旧值等别人建好</text>
+
+  <line x1="528" y1="486" x2="900" y2="486" stroke="#e5d9e8" stroke-width="1"/>
+
+  <text x="528" y="508" class="sans" font-size="11.5" font-weight="600" fill="#2f7a57">优点</text>
+  <text x="528" y="526" class="sans" font-size="11.2" fill="#4a4152">不阻塞，所有请求立刻有响应；缓存永远存在</text>
+
+  <text x="528" y="550" class="sans" font-size="11.5" font-weight="600" fill="#b05a4a">缺点</text>
+  <text x="528" y="568" class="sans" font-size="11.2" fill="#4a4152">· 过期到重建完成之间，有一部分请求读到旧数据</text>
+  <text x="528" y="586" class="sans" font-size="11.2" fill="#4a4152">· Key 永不过期：只给热点用，要想好内存管理</text>
+
+  <rect x="520" y="602" width="388" height="26" rx="8" fill="#ffffff" stroke="#d8c6da" stroke-width="0.8"/>
+  <text x="714" y="619" text-anchor="middle" class="sans" font-size="10.2" fill="#675473">冷启动（Key 不在）：另走预热或互斥锁回源</text>
+</svg>

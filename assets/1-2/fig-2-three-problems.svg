@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 2 缓存穿透、击穿、雪崩对照">
+  <title>图 2 缓存穿透、击穿、雪崩对照</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <!-- ===== 01 穿透 ===== -->
+  <rect x="36" y="36" width="276" height="488" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="70" class="mono" font-size="11" fill="#b48c82" letter-spacing="1.2">01</text>
+  <text x="292" y="70" text-anchor="end" class="mono" font-size="9.5" fill="#b48c82">查不存在的 Key</text>
+  <text x="56" y="106" class="serif" font-size="21" font-weight="700" fill="#302b38">缓存穿透</text>
+  <text x="56" y="132" class="sans" font-size="11.5" fill="#675473">查的是数据库里没有的数据</text>
+
+  <rect x="52" y="150" width="244" height="92" rx="10" fill="#1b1823"/>
+  <text x="66" y="174" class="mono" font-size="9.6" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>GET article:-1</text>
+  <text x="66" y="190" class="mono" font-size="9.6" fill="#b9b2c9">(nil)</text>
+  <text x="66" y="206" class="mono" font-size="9.4" fill="#8a82a0"># 库里也没有 → 没东西可回填</text>
+  <text x="66" y="222" class="mono" font-size="9.4" fill="#8a82a0"># 下一个同样的请求继续打 DB</text>
+
+  <text x="56" y="272" class="sans" font-size="10.5" fill="#b48c82">数据在不在</text>
+  <text x="56" y="292" class="sans" font-size="12" font-weight="600" fill="#302b38">数据库里根本没有</text>
+  <text x="56" y="322" class="sans" font-size="10.5" fill="#b48c82">典型触发</text>
+  <text x="56" y="342" class="sans" font-size="11.5" fill="#4a4152">恶意刷 id = -1、下架数据被反复访问</text>
+  <text x="56" y="372" class="sans" font-size="10.5" fill="#b48c82">常见解法</text>
+
+  <rect x="52" y="390" width="96" height="28" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="100" y="408" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">缓存空值</text>
+  <rect x="156" y="390" width="112" height="28" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="212" y="408" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">布隆过滤器</text>
+
+  <line x1="56" y1="462" x2="292" y2="462" stroke="#eee5f0" stroke-width="1"/>
+  <text x="56" y="486" class="sans" font-size="11" fill="#675473">不存在的数据没法被缓存，</text>
+  <text x="56" y="504" class="sans" font-size="11" fill="#675473">请求每次都穿过缓存直达数据库。</text>
+
+  <!-- ===== 02 击穿 ===== -->
+  <rect x="342" y="36" width="276" height="488" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="362" y="70" class="mono" font-size="11" fill="#b48c82" letter-spacing="1.2">02</text>
+  <text x="598" y="70" text-anchor="end" class="mono" font-size="9.5" fill="#b48c82">热点 Key 失效</text>
+  <text x="362" y="106" class="serif" font-size="21" font-weight="700" fill="#302b38">缓存击穿</text>
+  <text x="362" y="132" class="sans" font-size="11.5" fill="#675473">热点 Key 过期的一瞬间，并发全回源</text>
+
+  <rect x="358" y="150" width="244" height="92" rx="10" fill="#1b1823"/>
+  <text x="372" y="174" class="mono" font-size="9.6" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>GET article:1001</text>
+  <text x="372" y="190" class="mono" font-size="9.6" fill="#b9b2c9">(nil)   <tspan fill="#8a82a0">← 刚好到期</tspan></text>
+  <text x="372" y="206" class="mono" font-size="9.4" fill="#8a82a0"># 20 个并发同时没命中</text>
+  <text x="372" y="222" class="mono" font-size="9.4" fill="#8a82a0"># → 数据库挨了 20 次查询</text>
+
+  <text x="362" y="272" class="sans" font-size="10.5" fill="#b48c82">数据在不在</text>
+  <text x="362" y="292" class="sans" font-size="12" font-weight="600" fill="#302b38">有，但缓存刚好过期</text>
+  <text x="362" y="322" class="sans" font-size="10.5" fill="#b48c82">典型触发</text>
+  <text x="362" y="342" class="sans" font-size="11.5" fill="#4a4152">秒杀商品、热搜第一条</text>
+  <text x="362" y="372" class="sans" font-size="10.5" fill="#b48c82">常见解法</text>
+
+  <rect x="358" y="390" width="84" height="28" rx="14" fill="#ffffff" stroke="#d8c6da" stroke-width="1"/>
+  <text x="400" y="408" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">互斥锁</text>
+  <rect x="450" y="390" width="96" height="28" rx="14" fill="#ffffff" stroke="#d8c6da" stroke-width="1"/>
+  <text x="498" y="408" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">逻辑过期</text>
+
+  <line x1="362" y1="462" x2="598" y2="462" stroke="#e5d9e8" stroke-width="1"/>
+  <text x="362" y="486" class="sans" font-size="11" fill="#675473">只有一个 Key 出问题，</text>
+  <text x="362" y="504" class="sans" font-size="11" fill="#675473">难在“这一瞬间”的并发量。</text>
+
+  <!-- ===== 03 雪崩 ===== -->
+  <rect x="648" y="36" width="276" height="488" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="668" y="70" class="mono" font-size="11" fill="#b48c82" letter-spacing="1.2">03</text>
+  <text x="904" y="70" text-anchor="end" class="mono" font-size="9.5" fill="#b48c82">成片的 Key</text>
+  <text x="668" y="106" class="serif" font-size="21" font-weight="700" fill="#302b38">缓存雪崩</text>
+  <text x="668" y="132" class="sans" font-size="11.5" fill="#675473">大批 Key 同时失效，或 Redis 宕机</text>
+
+  <rect x="664" y="150" width="244" height="92" rx="10" fill="#1b1823"/>
+  <text x="678" y="174" class="mono" font-size="9.4" fill="#8a82a0"># 08:00 一批 Key 同时过期</text>
+  <text x="678" y="190" class="mono" font-size="9.4" fill="#8a82a0"># 或 Redis 整个挂了</text>
+  <text x="678" y="206" class="mono" font-size="9.4" fill="#8a82a0"># → 请求全部压到数据库</text>
+  <text x="678" y="222" class="mono" font-size="9.4" fill="#b9b2c9"># → DB 被压垮，服务整体变慢</text>
+
+  <text x="668" y="272" class="sans" font-size="10.5" fill="#b48c82">数据在不在</text>
+  <text x="668" y="292" class="sans" font-size="12" font-weight="600" fill="#302b38">有，但缓存层大面积不可用</text>
+  <text x="668" y="322" class="sans" font-size="10.5" fill="#b48c82">典型触发</text>
+  <text x="668" y="342" class="sans" font-size="11.5" fill="#4a4152">同一批 TTL、Redis 宕机、冷启动</text>
+  <text x="668" y="372" class="sans" font-size="10.5" fill="#b48c82">常见解法</text>
+
+  <rect x="664" y="384" width="104" height="28" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="716" y="402" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">TTL 加随机值</text>
+  <rect x="776" y="384" width="96" height="28" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="824" y="402" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">降级限流</text>
+  <rect x="664" y="420" width="88" height="28" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="708" y="438" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">多级缓存</text>
+  <rect x="760" y="420" width="116" height="28" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="818" y="438" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">哨兵 / Cluster</text>
+
+  <line x1="668" y1="462" x2="904" y2="462" stroke="#eee5f0" stroke-width="1"/>
+  <text x="668" y="486" class="sans" font-size="11" fill="#675473">不是单个 Key，而是一片，或者</text>
+  <text x="668" y="504" class="sans" font-size="11" fill="#675473">整个缓存层都没了：要防也要兜底。</text>
+</svg>

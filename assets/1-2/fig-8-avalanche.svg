@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="766" viewBox="0 0 960 766" role="img" aria-label="图 8 缓存雪崩的两种成因与对策">
+  <title>图 8 缓存雪崩的两种成因与对策</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="766" rx="16" fill="#fdf9fb"/>
+
+  <!-- ================= 上半：两种成因 ================= -->
+  <rect x="32" y="28" width="896" height="300" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="64" class="serif" font-size="20" font-weight="700" fill="#302b38">雪崩的两种成因：一片 Key 同时没了</text>
+  <text x="56" y="88" class="sans" font-size="11.5" fill="#675473">击穿是一个热点 Key，雪崩是一批 Key 或整个缓存层</text>
+
+  <!-- 成因 A -->
+  <text x="52" y="116" class="mono" font-size="10" fill="#b48c82" letter-spacing="0.8">A · 同一批 TTL 集中失效</text>
+  <rect x="52" y="126" width="420" height="92" rx="10" fill="#1b1823"/>
+  <text x="66" y="150" class="mono" font-size="9.6" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>SET article:1001 &lt;json&gt; EX 1800</text>
+  <text x="66" y="168" class="mono" font-size="9.6" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>SET article:1002 &lt;json&gt; EX 1800</text>
+  <text x="66" y="186" class="mono" font-size="9.6" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>SET article:1003 &lt;json&gt; EX 1800</text>
+  <text x="66" y="204" class="mono" font-size="9.4" fill="#8a82a0"># 08:00 批量预热 → 08:30 这一批一起过期</text>
+
+  <text x="52" y="238" class="sans" font-size="11" fill="#4a4152">批量预热、或重启后同时回填，TTL 又设成同一个值，</text>
+  <text x="52" y="256" class="sans" font-size="11" fill="#4a4152">到点集体失效，请求一次性全压到数据库。</text>
+
+  <!-- 成因 B -->
+  <text x="488" y="116" class="mono" font-size="10" fill="#b48c82" letter-spacing="0.8">B · Redis 宕机 / 网络抖动</text>
+  <rect x="488" y="126" width="420" height="92" rx="10" fill="#1b1823"/>
+  <text x="502" y="150" class="mono" font-size="9.6" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>GET article:1001</text>
+  <text x="502" y="168" class="mono" font-size="9.4" fill="#ff9a9a">(error) Could not connect to Redis at 127.0.0.1:6379</text>
+  <text x="502" y="186" class="mono" font-size="9.6" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>GET article:1002</text>
+  <text x="502" y="204" class="mono" font-size="9.4" fill="#ff9a9a">(error) Connection refused</text>
+
+  <text x="488" y="238" class="sans" font-size="11" fill="#4a4152">单机宕掉、主节点故障或网络断掉，缓存整体不可用；</text>
+  <text x="488" y="256" class="sans" font-size="11" fill="#4a4152">热 Key / 大 Key 打满带宽和 CPU，效果也一样。</text>
+
+  <!-- 后果 -->
+  <rect x="52" y="272" width="856" height="40" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="72" y="297" class="sans" font-size="11.5" fill="#4a4152"><tspan fill="#b48c82" font-weight="700">后果 </tspan>请求全部压到 MySQL → 连接池打满、慢查询堆积 → 整个服务变慢甚至不可用</text>
+
+  <!-- ================= 下半：预防 + 兜底 ================= -->
+  <rect x="32" y="340" width="896" height="406" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="374" class="serif" font-size="20" font-weight="700" fill="#302b38">怎么防：先预防，再兜底</text>
+  <text x="56" y="396" class="sans" font-size="11.5" fill="#675473">预防是不让它发生，兜底是已经发生了也别把数据库打死</text>
+
+  <!-- 预防 标题 -->
+  <text x="52" y="424" class="mono" font-size="10" fill="#b48c82" letter-spacing="0.8">预防 · 让它别发生</text>
+
+  <!-- 预防卡片 1：TTL 加随机值 -->
+  <rect x="52" y="434" width="272" height="132" rx="12" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="68" y="454" class="mono" font-size="9.4" fill="#b48c82">针对：同一批 TTL 集中失效</text>
+  <text x="68" y="478" class="serif" font-size="15" font-weight="700" fill="#302b38">TTL 加随机值</text>
+  <rect x="68" y="490" width="240" height="44" rx="8" fill="#1b1823"/>
+  <text x="78" y="508" class="mono" font-size="9.2" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>SET article:1 &lt;json&gt; EX <tspan fill="#ffc897">1857</tspan></text>
+  <text x="78" y="524" class="mono" font-size="9.2" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>SET article:2 &lt;json&gt; EX <tspan fill="#ffc897">1923</tspan></text>
+  <text x="68" y="552" class="sans" font-size="11" fill="#4a4152">把 1800 秒打散成 1800~2100，不再同一秒失效</text>
+
+  <!-- 预防卡片 2：哨兵 / Cluster -->
+  <rect x="344" y="434" width="272" height="132" rx="12" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="360" y="454" class="mono" font-size="9.4" fill="#b48c82">针对：Redis 单机宕机</text>
+  <text x="360" y="478" class="serif" font-size="15" font-weight="700" fill="#302b38">哨兵 / Cluster</text>
+  <rect x="360" y="490" width="240" height="44" rx="8" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="370" y="509" class="mono" font-size="9.2" fill="#4a4152">主从 + 哨兵 → 自动故障转移</text>
+  <text x="370" y="525" class="mono" font-size="9.2" fill="#4a4152">Cluster 分片 → 单节点只影响部分槽</text>
+  <text x="360" y="552" class="sans" font-size="11" fill="#4a4152">Redis 挂了，缓存层不整体瘫痪</text>
+
+  <!-- 预防卡片 3：缓存预热 -->
+  <rect x="636" y="434" width="272" height="132" rx="12" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="652" y="454" class="mono" font-size="9.4" fill="#b48c82">针对：冷启动瞬间全穿透</text>
+  <text x="652" y="478" class="serif" font-size="15" font-weight="700" fill="#302b38">缓存预热</text>
+  <rect x="652" y="490" width="240" height="44" rx="8" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="662" y="509" class="mono" font-size="9.2" fill="#4a4152">上线 / 大促前：热点数据先灌 Redis</text>
+  <text x="662" y="525" class="mono" font-size="9.2" fill="#4a4152">重启后：加载持久化数据</text>
+  <text x="652" y="552" class="sans" font-size="11" fill="#4a4152">避免冷启动时所有请求都未命中</text>
+
+  <!-- 兜底 标题 -->
+  <text x="52" y="596" class="mono" font-size="10" fill="#b48c82" letter-spacing="0.8">兜底 · 已经打过来了，保证 DB 不被打死</text>
+
+  <!-- 兜底卡片 1：降级限流 -->
+  <rect x="52" y="606" width="418" height="94" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="68" y="628" class="serif" font-size="15" font-weight="700" fill="#302b38">降级限流</text>
+  <text x="68" y="652" class="sans" font-size="11" fill="#4a4152">网关层限流（Nginx / Gateway），数据库前加熔断</text>
+  <text x="68" y="670" class="sans" font-size="11" fill="#4a4152">缓存全挂时返回兜底默认值或静态页，保住数据库</text>
+
+  <!-- 兜底卡片 2：多级缓存 -->
+  <rect x="490" y="606" width="418" height="94" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="506" y="628" class="serif" font-size="15" font-weight="700" fill="#302b38">多级缓存 Caffeine + Redis</text>
+  <text x="506" y="652" class="sans" font-size="11" fill="#4a4152">Redis 挂了，本地缓存还能挡一层（只对热数据有效）</text>
+  <text x="506" y="670" class="sans" font-size="11" fill="#4a4152">代价：本地与 Redis 有一致性问题，要小容量、短过期</text>
+
+  <!-- 底部一句话 -->
+  <rect x="52" y="712" width="856" height="30" rx="15" fill="#ffffff" stroke="#d8c6da" stroke-width="1"/>
+  <text x="480" y="731" text-anchor="middle" class="sans" font-size="11" fill="#675473">预防管“别让一片 Key 同时没”，兜底管“没的时候数据库还活着”</text>
+</svg>
