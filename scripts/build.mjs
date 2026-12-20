@@ -42,7 +42,7 @@ async function page(path,title,description,main,cls='',extra='') {
   ${path==='404.html'?'<meta name="robots" content="noindex">':metadata(path)}
   <link rel="icon" href="${base}assets/mark.svg">
   <script src="${base}theme.js"></script>
-  <link rel="stylesheet" href="${base}styles.css?v=4">
+  <link rel="stylesheet" href="${base}styles.css?v=5">
   <script src="${base}assets/reader.js?v=4" defer></script>
 </head>
 <body>

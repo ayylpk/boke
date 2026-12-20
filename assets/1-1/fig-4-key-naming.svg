@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="图 4 Key 的层级命名与 JSON 值">
+  <title>图 4 Key 的层级命名与 JSON 值</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#fdf9fb"/>
+
+  <!-- 上：层级拆解 -->
+  <rect x="36" y="36" width="888" height="222" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="60" y="74" class="sans" font-size="14" font-weight="600" fill="#302b38">Key 的层级：用冒号分段</text>
+  <text x="900" y="74" text-anchor="end" class="mono" font-size="9.5" fill="#b48c82">项目名 : 业务名 : 类型 : id</text>
+
+  <!-- 第一行示例 -->
+  <text x="64" y="104" class="sans" font-size="10.5" fill="#b48c82">项目名</text>
+  <text x="228" y="104" class="sans" font-size="10.5" fill="#b48c82">业务名</text>
+  <text x="408" y="104" class="sans" font-size="10.5" fill="#b48c82">id</text>
+
+  <rect x="64" y="114" width="130" height="44" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="129" y="143" text-anchor="middle" class="mono" font-size="18" font-weight="600" fill="#302b38">hina</text>
+  <text x="209" y="144" text-anchor="middle" class="serif" font-size="22" font-weight="700" fill="#b48c82">:</text>
+  <rect x="224" y="114" width="146" height="44" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="297" y="143" text-anchor="middle" class="mono" font-size="18" font-weight="600" fill="#302b38">user</text>
+  <text x="385" y="144" text-anchor="middle" class="serif" font-size="22" font-weight="700" fill="#b48c82">:</text>
+  <rect x="400" y="114" width="90" height="44" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="445" y="143" text-anchor="middle" class="mono" font-size="18" font-weight="600" fill="#302b38">1</text>
+
+  <!-- 第二行示例 -->
+  <rect x="64" y="174" width="130" height="40" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="129" y="200" text-anchor="middle" class="mono" font-size="15" fill="#302b38">hina</text>
+  <text x="209" y="201" text-anchor="middle" class="serif" font-size="20" font-weight="700" fill="#b48c82">:</text>
+  <rect x="224" y="174" width="146" height="40" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="297" y="200" text-anchor="middle" class="mono" font-size="15" fill="#302b38">product</text>
+  <text x="385" y="201" text-anchor="middle" class="serif" font-size="20" font-weight="700" fill="#b48c82">:</text>
+  <rect x="400" y="174" width="90" height="40" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="445" y="200" text-anchor="middle" class="mono" font-size="15" fill="#302b38">1</text>
+
+  <!-- 右侧说明 -->
+  <text x="536" y="128" class="sans" font-size="11.5" fill="#302b38" font-weight="600">词条不是死的</text>
+  <text x="536" y="150" class="sans" font-size="11" fill="#4a4152">· 常见四段：项目:业务:类型:id</text>
+  <text x="536" y="170" class="sans" font-size="11" fill="#4a4152">· 上面两例用了三段：项目:业务:id</text>
+  <text x="536" y="190" class="sans" font-size="11" fill="#4a4152">· 同一业务的 Key 前缀一致，按前缀查好找</text>
+  <text x="536" y="210" class="sans" font-size="11" fill="#4a4152">· 客户端 / 可视化工具会按冒号显示成树</text>
+
+  <line x1="60" y1="228" x2="900" y2="228" stroke="#eee5f0" stroke-width="1"/>
+  <text x="60" y="247" class="mono" font-size="10" fill="#675473">hina:user:1 · hina:user:2 · hina:product:1      → 按前缀查：KEYS hina:*</text>
+
+  <!-- 左下：KEY → VALUE -->
+  <rect x="36" y="278" width="420" height="206" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="60" y="312" class="sans" font-size="13" font-weight="600" fill="#302b38">Value 是 Java 对象？序列化成 JSON 字符串</text>
+
+  <text x="60" y="340" class="mono" font-size="9.5" fill="#b48c82">KEY</text>
+  <text x="206" y="340" class="mono" font-size="9.5" fill="#b48c82">VALUE</text>
+  <rect x="60" y="348" width="372" height="40" rx="8" fill="#1b1823"/>
+  <text x="74" y="373" class="mono" font-size="10.2" fill="#ded8ea">hina:user:1   <tspan fill="#9be3c4">{"id":1,"name":"Tom","age":18}</tspan></text>
+  <rect x="60" y="396" width="372" height="40" rx="8" fill="#1b1823"/>
+  <text x="74" y="421" class="mono" font-size="10.2" fill="#ded8ea">hina:product:1  <tspan fill="#9be3c4">{"id":1,"name":"Cat","price":9999}</tspan></text>
+
+  <text x="60" y="458" class="sans" font-size="10.8" fill="#675473">对象的字段都在同一个字符串里，改 age 也要整段读出、</text>
+  <text x="60" y="474" class="sans" font-size="10.8" fill="#675473">改完写回 —— 想按字段改，用 Hash（下一节）。</text>
+
+  <!-- 右下：终端 -->
+  <rect x="476" y="278" width="448" height="206" rx="12" fill="#1b1823"/>
+  <path d="M488,278 H912 A12,12 0 0 1 924,290 V306 H476 V290 A12,12 0 0 1 488,278 Z" fill="#282234"/>
+  <circle cx="492" cy="292" r="3.4" fill="#ff6b61"/>
+  <circle cx="504" cy="292" r="3.4" fill="#f7c04a"/>
+  <circle cx="516" cy="292" r="3.4" fill="#4fc76a"/>
+  <text x="700" y="295.5" text-anchor="middle" class="mono" font-size="9" fill="#9a8fb0">redis-cli · 存对象、按前缀看 Key</text>
+
+  <text x="494" y="328" class="mono" font-size="10" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>SET hina:user:1 <tspan fill="#9be3c4">'{"id":1,"name":"Tom","age":18}'</tspan></text>
+  <text x="494" y="344.4" class="mono" font-size="10" fill="#9be3c4">OK</text>
+  <text x="494" y="360.8" class="mono" font-size="10" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>SET hina:product:1 <tspan fill="#9be3c4">'{"id":1,"name":"Cat","price":9999}'</tspan></text>
+  <text x="494" y="377.2" class="mono" font-size="10" fill="#9be3c4">OK</text>
+  <text x="494" y="393.6" class="mono" font-size="10" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>KEYS hina:*</text>
+  <text x="494" y="410" class="mono" font-size="10" fill="#b9b2c9">1) <tspan fill="#9be3c4">"hina:user:1"</tspan></text>
+  <text x="494" y="426.4" class="mono" font-size="10" fill="#b9b2c9">2) <tspan fill="#9be3c4">"hina:product:1"</tspan></text>
+  <text x="494" y="450" class="mono" font-size="9.6" fill="#8a82a0"># 冒号只是分隔约定，Redis 不会真的建出目录</text>
+</svg>

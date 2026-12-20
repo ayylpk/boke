@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 9 按需求选数据类型的决策图">
+  <title>图 9 按需求选数据类型的决策图</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <!-- 根问题 -->
+  <rect x="350" y="40" width="260" height="48" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="480" y="70" text-anchor="middle" class="serif" font-size="16" font-weight="700" fill="#302b38">这个 Value 是什么形状？</text>
+
+  <!-- 连接线 -->
+  <line x1="480" y1="88" x2="480" y2="140" stroke="#c2b0c8" stroke-width="1.5"/>
+  <line x1="120" y1="140" x2="840" y2="140" stroke="#c2b0c8" stroke-width="1.5"/>
+
+  <!-- 五条分支 -->
+  <line x1="120" y1="140" x2="120" y2="168" stroke="#c2b0c8" stroke-width="1.5"/>
+  <rect x="45" y="168" width="150" height="28" rx="14" fill="#ffffff" stroke="#d8c6da" stroke-width="1"/>
+  <text x="120" y="186.5" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">就一个值</text>
+  <line x1="120" y1="196" x2="120" y2="238" stroke="#c2b0c8" stroke-width="1.5"/>
+  <polygon points="120,246 114.5,236 125.5,236" fill="#c2b0c8"/>
+
+  <line x1="300" y1="140" x2="300" y2="168" stroke="#c2b0c8" stroke-width="1.5"/>
+  <rect x="225" y="168" width="150" height="28" rx="14" fill="#ffffff" stroke="#d8c6da" stroke-width="1"/>
+  <text x="300" y="186.5" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">一个对象 · 按字段改</text>
+  <line x1="300" y1="196" x2="300" y2="238" stroke="#c2b0c8" stroke-width="1.5"/>
+  <polygon points="300,246 294.5,236 305.5,236" fill="#c2b0c8"/>
+
+  <line x1="480" y1="140" x2="480" y2="168" stroke="#c2b0c8" stroke-width="1.5"/>
+  <rect x="405" y="168" width="150" height="28" rx="14" fill="#ffffff" stroke="#d8c6da" stroke-width="1"/>
+  <text x="480" y="186.5" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">有顺序 · 可重复</text>
+  <line x1="480" y1="196" x2="480" y2="238" stroke="#c2b0c8" stroke-width="1.5"/>
+  <polygon points="480,246 474.5,236 485.5,236" fill="#c2b0c8"/>
+
+  <line x1="660" y1="140" x2="660" y2="168" stroke="#c2b0c8" stroke-width="1.5"/>
+  <rect x="585" y="168" width="150" height="28" rx="14" fill="#ffffff" stroke="#d8c6da" stroke-width="1"/>
+  <text x="660" y="186.5" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">不重复 · 不排序</text>
+  <line x1="660" y1="196" x2="660" y2="238" stroke="#c2b0c8" stroke-width="1.5"/>
+  <polygon points="660,246 654.5,236 665.5,236" fill="#c2b0c8"/>
+
+  <line x1="840" y1="140" x2="840" y2="168" stroke="#c2b0c8" stroke-width="1.5"/>
+  <rect x="765" y="168" width="150" height="28" rx="14" fill="#ffffff" stroke="#d8c6da" stroke-width="1"/>
+  <text x="840" y="186.5" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">不重复 · 要排序/排名</text>
+  <line x1="840" y1="196" x2="840" y2="238" stroke="#c2b0c8" stroke-width="1.5"/>
+  <polygon points="840,246 834.5,236 845.5,236" fill="#c2b0c8"/>
+
+  <!-- 卡 1：String -->
+  <rect x="36" y="250" width="168" height="228" rx="13" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="50" y="282" class="sans" font-size="16" font-weight="700" fill="#302b38">String</text>
+  <line x1="50" y1="294" x2="190" y2="294" stroke="#eee5f0" stroke-width="1"/>
+  <rect x="46" y="304" width="148" height="54" rx="8" fill="#1b1823"/>
+  <text x="58" y="324" class="mono" font-size="9.2" fill="#ded8ea">hina:user:1</text>
+  <text x="58" y="342" class="mono" font-size="9.2" fill="#c9a59b">→ <tspan fill="#9be3c4">"Tom"</tspan></text>
+  <text x="50" y="380" class="sans" font-size="10.4" fill="#4a4152">缓存、计数、验证码</text>
+  <text x="50" y="397" class="sans" font-size="10.4" fill="#4a4152">分布式锁</text>
+  <text x="50" y="426" class="mono" font-size="9" fill="#b48c82">SET · GET</text>
+  <text x="50" y="442" class="mono" font-size="9" fill="#b48c82">INCR · SETEX</text>
+
+  <!-- 卡 2：Hash -->
+  <rect x="216" y="250" width="168" height="228" rx="13" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="230" y="282" class="sans" font-size="16" font-weight="700" fill="#302b38">Hash</text>
+  <line x1="230" y1="294" x2="370" y2="294" stroke="#e5d9e8" stroke-width="1"/>
+  <rect x="226" y="304" width="148" height="54" rx="8" fill="#1b1823"/>
+  <text x="238" y="324" class="mono" font-size="9.2" fill="#ded8ea">hina:user:1</text>
+  <text x="238" y="342" class="mono" font-size="9.2" fill="#c9a59b">→ <tspan fill="#ded8ea">{ name, age }</tspan></text>
+  <text x="230" y="380" class="sans" font-size="10.4" fill="#4a4152">用户资料、购物车</text>
+  <text x="230" y="397" class="sans" font-size="10.4" fill="#4a4152">按字段读改写</text>
+  <text x="230" y="426" class="mono" font-size="9" fill="#b48c82">HSET · HGET</text>
+  <text x="230" y="442" class="mono" font-size="9" fill="#b48c82">HINCRBY · HDEL</text>
+
+  <!-- 卡 3：List -->
+  <rect x="396" y="250" width="168" height="228" rx="13" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="410" y="282" class="sans" font-size="16" font-weight="700" fill="#302b38">List</text>
+  <line x1="410" y1="294" x2="550" y2="294" stroke="#eee5f0" stroke-width="1"/>
+  <rect x="406" y="304" width="148" height="54" rx="8" fill="#1b1823"/>
+  <text x="418" y="324" class="mono" font-size="9.2" fill="#ded8ea">hina:like:1001</text>
+  <text x="418" y="342" class="mono" font-size="9.2" fill="#9be3c4">→ [ u3, u2, u1 ]</text>
+  <text x="410" y="380" class="sans" font-size="10.4" fill="#4a4152">栈、队列、时间线</text>
+  <text x="410" y="397" class="sans" font-size="10.4" fill="#4a4152">最近 N 条记录</text>
+  <text x="410" y="426" class="mono" font-size="9" fill="#b48c82">LPUSH · RPUSH</text>
+  <text x="410" y="442" class="mono" font-size="9" fill="#b48c82">LRANGE · BLPOP</text>
+
+  <!-- 卡 4：Set -->
+  <rect x="576" y="250" width="168" height="228" rx="13" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="590" y="282" class="sans" font-size="16" font-weight="700" fill="#302b38">Set</text>
+  <line x1="590" y1="294" x2="730" y2="294" stroke="#e5d9e8" stroke-width="1"/>
+  <rect x="586" y="304" width="148" height="54" rx="8" fill="#1b1823"/>
+  <text x="598" y="324" class="mono" font-size="9.2" fill="#ded8ea">hina:tags</text>
+  <text x="598" y="342" class="mono" font-size="9.2" fill="#c9a59b">→ <tspan fill="#9be3c4">{ redis, cache }</tspan></text>
+  <text x="590" y="380" class="sans" font-size="10.4" fill="#4a4152">去重、标签、抽奖</text>
+  <text x="590" y="397" class="sans" font-size="10.4" fill="#4a4152">共同关注（交集）</text>
+  <text x="590" y="426" class="mono" font-size="9" fill="#b48c82">SADD · SISMEMBER</text>
+  <text x="590" y="442" class="mono" font-size="9" fill="#b48c82">SINTER · SDIFF</text>
+
+  <!-- 卡 5：ZSet -->
+  <rect x="756" y="250" width="168" height="228" rx="13" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="770" y="282" class="sans" font-size="16" font-weight="700" fill="#302b38">Sorted Set</text>
+  <line x1="770" y1="294" x2="910" y2="294" stroke="#eee5f0" stroke-width="1"/>
+  <rect x="766" y="304" width="148" height="54" rx="8" fill="#1b1823"/>
+  <text x="778" y="324" class="mono" font-size="9.2" fill="#ded8ea">rank:score</text>
+  <text x="778" y="342" class="mono" font-size="9.2" fill="#c9a59b">→ <tspan fill="#ded8ea">(</tspan><tspan fill="#9be3c4">u2</tspan><tspan fill="#ded8ea">, </tspan><tspan fill="#ffc897">4200</tspan><tspan fill="#ded8ea">) …</tspan></text>
+  <text x="770" y="380" class="sans" font-size="10.4" fill="#4a4152">排行榜、积分榜</text>
+  <text x="770" y="397" class="sans" font-size="10.4" fill="#4a4152">延迟队列</text>
+  <text x="770" y="426" class="mono" font-size="9" fill="#b48c82">ZADD · ZINCRBY</text>
+  <text x="770" y="442" class="mono" font-size="9" fill="#b48c82">ZRANGE · ZRANK</text>
+
+  <!-- 底栏 -->
+  <rect x="36" y="496" width="888" height="36" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="0.8"/>
+  <text x="480" y="519" text-anchor="middle" class="sans" font-size="10.8" fill="#675473">一个 Key 的类型由第一次写入决定，之后不能直接改，只能先删再建；拿不准时先问形状，再问要不要排序。</text>
+</svg>
