@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 3 缓存穿透：没有防护时每次都打到数据库，以及缓存空值之后">
+  <title>图 3 缓存穿透：没有防护时每次都打到数据库，以及缓存空值之后</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <!-- 上：没有防护 -->
+  <rect x="36" y="36" width="888" height="220" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="60" y="72" class="sans" font-size="14" font-weight="600" fill="#302b38">没有防护：不存在的 Key 每次都穿过缓存打到数据库</text>
+  <text x="900" y="72" text-anchor="end" class="mono" font-size="9.5" fill="#b48c82">id = -1 被反复请求</text>
+
+  <rect x="60" y="122" width="120" height="56" rx="10" fill="#f4ecf5"/>
+  <text x="120" y="155" text-anchor="middle" class="sans" font-size="13" fill="#302b38">请求 ×N</text>
+
+  <rect x="240" y="122" width="150" height="56" rx="10" fill="#f4ecf5" stroke="#c9b7cf" stroke-width="1.6"/>
+  <text x="315" y="146" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#302b38">Redis 缓存</text>
+  <text x="315" y="164" text-anchor="middle" class="mono" font-size="9.5" fill="#8a7a92">GET article:-1</text>
+
+  <rect x="450" y="122" width="150" height="56" rx="10" fill="#faf6fc" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="525" y="146" text-anchor="middle" class="sans" font-size="13" fill="#302b38">数据库 MySQL</text>
+  <text x="525" y="164" text-anchor="middle" class="mono" font-size="9.5" fill="#8a7a92">WHERE id = -1 → 0 行</text>
+
+  <rect x="660" y="122" width="150" height="56" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="735" y="155" text-anchor="middle" class="sans" font-size="13" fill="#302b38">返回 null</text>
+
+  <line x1="180" y1="150" x2="234" y2="150" stroke="#675473" stroke-width="1.6"/>
+  <polygon points="240,150 231,145 231,155" fill="#675473"/>
+  <circle cx="208" cy="134" r="10" fill="#b48c82"/>
+  <text x="208" y="138" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">1</text>
+  <text x="210" y="118" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">查缓存</text>
+
+  <line x1="390" y1="150" x2="444" y2="150" stroke="#b48c82" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <polygon points="450,150 441,145 441,155" fill="#b48c82"/>
+  <circle cx="420" cy="134" r="10" fill="#b48c82"/>
+  <text x="420" y="138" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">2</text>
+  <text x="420" y="118" text-anchor="middle" class="sans" font-size="10.5" fill="#a46b5e">未命中 (nil)</text>
+
+  <line x1="600" y1="150" x2="654" y2="150" stroke="#675473" stroke-width="1.6"/>
+  <polygon points="660,150 651,145 651,155" fill="#675473"/>
+  <circle cx="630" cy="134" r="10" fill="#b48c82"/>
+  <text x="630" y="138" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#ffffff">3</text>
+  <text x="630" y="118" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">查库也没有</text>
+
+  <!-- 回环虚线 -->
+  <path d="M735,178 V200 H320 V186" fill="none" stroke="#b48c82" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <polygon points="320,178 315.5,187 324.5,187" fill="#b48c82"/>
+  <text x="528" y="222" text-anchor="middle" class="sans" font-size="11" fill="#a46b5e">没有值可以回填，缓存还是空的：下一次请求进来，1、2、3 再原样走一遍</text>
+
+  <!-- 下：缓存空值之后 -->
+  <rect x="36" y="272" width="888" height="252" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="60" y="308" class="sans" font-size="14" font-weight="600" fill="#302b38">缓存空值之后：查不到也写一个空串占位（短 TTL），后面的请求命中占位直接返回</text>
+
+  <!-- 左：终端 -->
+  <text x="60" y="334" class="sans" font-size="11.5" font-weight="600" fill="#4a4152">第 1 次请求：库里没有 → 写空值</text>
+  <rect x="52" y="344" width="372" height="158" rx="10" fill="#1b1823"/>
+  <text x="66" y="370" class="mono" font-size="10" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>GET article:-1</text>
+  <text x="66" y="387" class="mono" font-size="10" fill="#b9b2c9">(nil)</text>
+  <text x="66" y="404" class="mono" font-size="10" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>SET article:-1 <tspan fill="#9be3c4">""</tspan> <tspan fill="#ffc897">EX 120</tspan></text>
+  <text x="66" y="421" class="mono" font-size="10" fill="#9be3c4">OK</text>
+  <text x="66" y="440" class="mono" font-size="9.6" fill="#8a82a0"># 空串占位 120 秒，代表“确认不存在”</text>
+  <text x="66" y="458" class="mono" font-size="9.6" fill="#8a82a0"># 之后再查这个 id，就能命中它</text>
+  <text x="66" y="482" class="mono" font-size="9.6" fill="#8a82a0"># 应用判断：值是 "" → 直接返回 null</text>
+
+  <!-- 右：之后的请求 -->
+  <text x="466" y="334" class="sans" font-size="11.5" font-weight="600" fill="#4a4152">之后的请求（占位还在 TTL 内）：不再查库</text>
+
+  <rect x="466" y="350" width="86" height="52" rx="10" fill="#f4ecf5"/>
+  <text x="509" y="381" text-anchor="middle" class="sans" font-size="12.5" fill="#302b38">请求</text>
+  <rect x="582" y="350" width="148" height="52" rx="10" fill="#f4ecf5" stroke="#c9b7cf" stroke-width="1.6"/>
+  <text x="656" y="373" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#302b38">Redis 命中</text>
+  <text x="656" y="390" text-anchor="middle" class="mono" font-size="9.5" fill="#8a7a92">GET article:-1 → ""</text>
+  <rect x="760" y="350" width="164" height="52" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="842" y="373" text-anchor="middle" class="sans" font-size="12.5" fill="#302b38">返回 null</text>
+  <text x="842" y="390" text-anchor="middle" class="sans" font-size="10" fill="#8a7a92">数据库 0 次访问</text>
+
+  <line x1="552" y1="376" x2="576" y2="376" stroke="#675473" stroke-width="1.6"/>
+  <polygon points="582,376 573,371 573,381" fill="#675473"/>
+  <line x1="730" y1="376" x2="754" y2="376" stroke="#22b573" stroke-width="1.8"/>
+  <polygon points="760,376 751,371 751,381" fill="#22b573"/>
+  <text x="745" y="362" text-anchor="middle" class="sans" font-size="9.5" fill="#2f7a57">命中</text>
+
+  <rect x="466" y="422" width="440" height="80" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="482" y="446" class="sans" font-size="10.6" fill="#4a4152">· 占位 TTL 要短（30 秒 ~ 5 分钟）：数据补录后能尽快读到真值。</text>
+  <text x="482" y="466" class="sans" font-size="10.6" fill="#4a4152">· 新增 / 更新记录时主动 <tspan class="mono" fill="#302b38">DEL article:{id}</tspan>，不用等占位过期。</text>
+  <text x="482" y="486" class="sans" font-size="10.6" fill="#4a4152">· 空串只是“占位符”：真数据反序列化后不会等于空串。</text>
+</svg>

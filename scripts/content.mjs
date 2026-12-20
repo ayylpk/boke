@@ -62,5 +62,23 @@ export async function loadPosts(folder) {
     result.push({slug,title,summary,category,level,type,date,tags,body,toc,text,minutes,
       url:'posts/'+slug+'.html'});
   }
-  return result.sort((a,b)=>b.date.localeCompare(a.date) || a.title.localeCompare(b.title,'zh-CN'));
+  // 同一“分类序号(分类名)_篇序号”系列按篇序号升序（1_0 → 1_1 → 1_2）连在一起；
+  // 系列之间、以及英文短名文章之间，按最新一篇的日期倒序。
+  const byDate = (a,b)=>b.date.localeCompare(a.date) || a.title.localeCompare(b.title,'zh-CN');
+  const seriesNumber = slug => /^(\d+)\(([^)]+)\)_(\d+)/.exec(slug);
+  const groups = new Map();
+  for (const post of result) {
+    const m = seriesNumber(post.slug);
+    const key = m ? `series:${m[1]}(${m[2]})` : `single:${post.slug}`;
+    if (!groups.has(key)) groups.set(key,{m,posts:[]});
+    groups.get(key).posts.push(post);
+  }
+  const list = [...groups.values()];
+  for (const g of list) {
+    g.latest = [...g.posts].sort(byDate)[0];
+    g.posts.sort(g.m
+      ? (a,b)=>Number(seriesNumber(a.slug)[3])-Number(seriesNumber(b.slug)[3]) || a.slug.localeCompare(b.slug)
+      : byDate);
+  }
+  return list.sort((a,b)=>byDate(a.latest,b.latest)).flatMap(g=>g.posts);
 }

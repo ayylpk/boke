@@ -238,11 +238,12 @@ body:not(.cover) {
 .prose h3 {margin-top:28px}
 .prose p,.prose ul,.prose ol {margin:16px 0}
 .prose img {max-width:100%;height:auto;border-radius:8px}
-.prose code {font-family:var(--mono);font-size:.92em}
+.prose code {font-family:var(--mono);font-size:.92em;font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
 .prose :not(pre)>code {border-radius:4px;padding:2px 5px;background:var(--soft)}
 .prose blockquote {margin:24px 0;border-left:3px solid var(--accent);background:var(--soft);padding:1px 19px;border-radius:0 7px 7px 0}
 .prose table {display:block;overflow:auto;border-collapse:collapse}
 .prose th,.prose td {padding:7px 12px;border:1px solid var(--line);overflow-wrap:break-word}
+.prose th:first-child,.prose td:first-child {min-width:6.5em}
 .snippet {border-radius:10px;background:#172a41;color:#e7f1fc;overflow:hidden;margin:22px 0}
 .snippet header {font:13px var(--mono);display:flex;justify-content:space-between;padding:0 12px 0 20px;align-items:center;color:#bdd2e8;border-bottom:1px solid #35455a}
 .snippet button {font:14px var(--sans);min-height:44px}
