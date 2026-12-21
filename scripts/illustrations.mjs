@@ -74,6 +74,7 @@ const paths = {
   algorithms:'M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 8v4M5 16v-4h14v4',
   stack:'M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
   redis:'M4 7c0-2 4-4 8-4s8 2 8 4-4 4-8 4-8 2-8 4 4 4 8 4 8-2 8-4M4 7v10c0 2 4 4 8 4s8-2 8-4V7M4 12c0 2 4 4 8 4s8-2 8-4',
+  ai:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8ZM18.5 15.5l.7 2 2 1-2 1-.7 2-.7-2-2-1 2-1Z',
   projects:'M2 6h8l2 3h10v11H2ZM7 13l2 2-2 2m5 0h4',
   other:'M5 12h.01M12 12h.01M19 12h.01',
   search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
@@ -136,6 +137,14 @@ const drawings = {
     <circle cx="60" cy="39" r="10" fill="#fff8ec"/>
     <path d="M60 35v10m0 0v8m0-5h6" stroke-width="3.2"/>
     <path d="M30 25h9M26 42h7m76 10h8M91 70h7" stroke="#fff5e4" stroke-width="3"/>`,
+  ai:`<path d="M60 30V15" stroke-width="2.8"/><circle cx="60" cy="10" r="5" fill="#ffcd7c"/>
+    <rect x="33" y="29" width="58" height="48" rx="15" fill="#bfaef0"/>
+    <rect x="22" y="43" width="9" height="19" rx="4" fill="#ffb3a7"/><rect x="93" y="43" width="9" height="19" rx="4" fill="#ffb3a7"/>
+    <rect x="45" y="43" width="34" height="18" rx="9" fill="#fff8ec"/>
+    <circle cx="54" cy="52" r="4.2" fill="#3d3650" stroke="none"/><circle cx="70" cy="52" r="4.2" fill="#3d3650" stroke="none"/>
+    <path d="M53 66q7 6 14 0" stroke-width="2.8"/>
+    <path fill="#8ed4da" d="M43 81h38l6 15H37Z"/><path d="M51 86v5m8-5v5m8-5v5" stroke="#fff" stroke-width="3"/>
+    <path d="m103 20 1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6Z" fill="#ffcd7c" stroke-width="1.6"/>`,
   projects:`<path d="M19 85 7 25H49L59 36H110L102 85Z" fill="#ffc569"/><path d="M28 64V15H89V68" fill="#fff"/><path d="M37 25H67M37 34H76M37 43H60"/><path d="M17 88 22 51H115L103 88Z" fill="#ef8cac"/><path stroke="white" stroke-width="4" d="M40 62 50 69 40 76M58 76H80"/>`
 };
 export function vignette({slug,category}) {

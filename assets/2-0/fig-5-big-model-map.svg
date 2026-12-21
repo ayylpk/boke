@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="图 5 大模型按数据模态分类：语言、视觉、多模态、世界模型">
+  <title>图 5 大模型按数据模态分类：语言、视觉、多模态、世界模型</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="540" rx="16" fill="#fdf9fb"/>
+
+  <!-- ===== 顶部：三个“大” ===== -->
+  <rect x="32" y="28" width="896" height="92" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="60" class="serif" font-size="17" font-weight="700" fill="#302b38">大模型：三个“大”</text>
+  <rect x="56" y="72" width="170" height="28" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="141" y="90" text-anchor="middle" class="sans" font-size="10.4" fill="#4a4152">参数大：百亿～万亿</text>
+  <rect x="234" y="72" width="206" height="28" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="337" y="90" text-anchor="middle" class="sans" font-size="10.4" fill="#4a4152">数据大：海量文本、图像、视频</text>
+  <rect x="448" y="72" width="188" height="28" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="542" y="90" text-anchor="middle" class="sans" font-size="10.4" fill="#4a4152">算力大：成千上万张加速卡</text>
+  <text x="908" y="90" text-anchor="end" class="sans" font-size="10" fill="#8a7a92">国标参考口径：参数一般不低于 1 亿</text>
+
+  <!-- ===== 卡片 1：LLM ===== -->
+  <rect x="32" y="136" width="212" height="344" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="48" y="162" class="mono" font-size="9.2" fill="#b48c82">01 · 文本</text>
+  <text x="48" y="190" class="serif" font-size="15.5" font-weight="700" fill="#302b38">大语言模型 LLM</text>
+  <text x="48" y="220" class="mono" font-size="9" fill="#b48c82">输入</text>
+  <text x="48" y="238" class="sans" font-size="11.5" fill="#4a4152">文本</text>
+  <text x="48" y="262" class="mono" font-size="9" fill="#b48c82">输出</text>
+  <text x="48" y="280" class="sans" font-size="11.5" fill="#4a4152">文本</text>
+  <line x1="48" y1="296" x2="228" y2="296" stroke="#eee5f0" stroke-width="1"/>
+  <text x="48" y="320" class="sans" font-size="10.6" fill="#4a4152">对话、写作、问答、代码生成</text>
+  <text x="48" y="338" class="sans" font-size="10.6" fill="#4a4152">目前最面向普通用户的一支</text>
+  <text x="48" y="392" class="mono" font-size="9" fill="#b48c82">代表</text>
+  <text x="48" y="412" class="mono" font-size="9.4" fill="#4a4152">GPT · DeepSeek · Qwen</text>
+
+  <!-- ===== 卡片 2：视觉模型 ===== -->
+  <rect x="260" y="136" width="212" height="344" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="276" y="162" class="mono" font-size="9.2" fill="#b48c82">02 · 图像 / 视频</text>
+  <text x="276" y="190" class="serif" font-size="15.5" font-weight="700" fill="#302b38">视觉模型</text>
+  <text x="276" y="220" class="mono" font-size="9" fill="#b48c82">输入</text>
+  <text x="276" y="238" class="sans" font-size="11.5" fill="#4a4152">图像、视频</text>
+  <text x="276" y="262" class="mono" font-size="9" fill="#b48c82">输出</text>
+  <text x="276" y="280" class="sans" font-size="11.5" fill="#4a4152">类别、框、新图像或视频</text>
+  <line x1="276" y1="296" x2="456" y2="296" stroke="#eee5f0" stroke-width="1"/>
+  <text x="276" y="320" class="sans" font-size="10.6" fill="#4a4152">图像分类、目标检测</text>
+  <text x="276" y="338" class="sans" font-size="10.6" fill="#4a4152">图像生成、视频生成</text>
+  <text x="276" y="392" class="mono" font-size="9" fill="#b48c82">代表</text>
+  <text x="276" y="412" class="mono" font-size="9.4" fill="#4a4152">各类视觉与生成模型</text>
+
+  <!-- ===== 卡片 3：多模态模型 ===== -->
+  <rect x="488" y="136" width="212" height="344" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="504" y="162" class="mono" font-size="9.2" fill="#b48c82">03 · 两种以上数据</text>
+  <text x="504" y="190" class="serif" font-size="15.5" font-weight="700" fill="#302b38">多模态模型</text>
+  <text x="504" y="220" class="mono" font-size="9" fill="#b48c82">输入</text>
+  <text x="504" y="238" class="sans" font-size="11.5" fill="#4a4152">文本 + 图像 + 音频</text>
+  <text x="504" y="262" class="mono" font-size="9" fill="#b48c82">输出</text>
+  <text x="504" y="280" class="sans" font-size="11.5" fill="#4a4152">文本、图像等</text>
+  <line x1="504" y1="296" x2="684" y2="296" stroke="#eee5f0" stroke-width="1"/>
+  <text x="504" y="320" class="sans" font-size="10.6" fill="#4a4152">看图答问、看图写描述</text>
+  <text x="504" y="338" class="sans" font-size="10.6" fill="#4a4152">看视频总结、跨模态检索</text>
+  <text x="504" y="392" class="mono" font-size="9" fill="#b48c82">代表</text>
+  <text x="504" y="412" class="mono" font-size="9.4" fill="#4a4152">多模态对话模型</text>
+
+  <!-- ===== 卡片 4：世界模型（深色） ===== -->
+  <rect x="716" y="136" width="212" height="344" rx="14" fill="#1b1823"/>
+  <text x="732" y="162" class="mono" font-size="9.2" fill="#ffc897">04 · 三维空间 / 视频帧</text>
+  <text x="732" y="190" class="serif" font-size="15.5" font-weight="700" fill="#f2edf9">世界模型</text>
+  <text x="732" y="220" class="mono" font-size="9" fill="#8f85a8">输入</text>
+  <text x="732" y="238" class="sans" font-size="11.5" fill="#f2edf9">三维空间、视频帧</text>
+  <text x="732" y="262" class="mono" font-size="9" fill="#8f85a8">输出</text>
+  <text x="732" y="280" class="sans" font-size="11.5" fill="#f2edf9">下一帧、下一状态</text>
+  <line x1="732" y1="296" x2="912" y2="296" stroke="#35455a" stroke-width="1"/>
+  <text x="732" y="320" class="sans" font-size="10.6" fill="#b9b2c9">预测环境接下来怎么变</text>
+  <text x="732" y="338" class="sans" font-size="10.6" fill="#b9b2c9">服务机器人、自动驾驶、具身智能</text>
+  <text x="732" y="392" class="mono" font-size="9" fill="#8f85a8">代表</text>
+  <text x="732" y="412" class="mono" font-size="9.4" fill="#9be3c4">Genie 3 · Marble · JEPA</text>
+
+  <!-- ===== 底部说明 ===== -->
+  <rect x="248" y="492" width="464" height="32" rx="16" fill="#ffffff" stroke="#d8c6da" stroke-width="1"/>
+  <text x="480" y="513" text-anchor="middle" class="sans" font-size="11" fill="#675473">大模型 ≠ 大语言模型：大模型按规模说，LLM 按处理的数据说</text>
+</svg>

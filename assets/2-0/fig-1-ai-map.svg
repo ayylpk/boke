@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 1 人工智能、机器学习、深度学习、大模型的关系">
+  <title>图 1 人工智能、机器学习、深度学习、大模型的关系</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <!-- ===== 左：一层套一层 ===== -->
+  <rect x="32" y="28" width="470" height="504" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="64" class="serif" font-size="20" font-weight="700" fill="#302b38">一层套一层</text>
+  <text x="56" y="86" class="sans" font-size="11.5" fill="#675473">越往下越具体：后一个都是前一个里的一支</text>
+
+  <!-- AI -->
+  <rect x="56" y="104" width="422" height="404" rx="14" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="76" y="133" class="serif" font-size="17" font-weight="700" fill="#302b38">AI · 人工智能</text>
+  <text x="458" y="132" text-anchor="end" class="sans" font-size="10.5" fill="#675473">目标：让机器具备智能</text>
+
+  <!-- 机器学习 -->
+  <rect x="76" y="148" width="382" height="340" rx="13" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+  <text x="94" y="174" class="serif" font-size="15" font-weight="700" fill="#302b38">机器学习</text>
+  <text x="440" y="173" text-anchor="end" class="sans" font-size="10" fill="#675473">主流路线：从数据里学规律</text>
+
+  <!-- 深度学习 -->
+  <rect x="96" y="190" width="342" height="278" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="114" y="216" class="serif" font-size="15" font-weight="700" fill="#302b38">深度学习</text>
+  <text x="420" y="215" text-anchor="end" class="sans" font-size="10" fill="#675473">方法：多层网络自己学表示</text>
+
+  <!-- 大模型 -->
+  <rect x="116" y="232" width="302" height="216" rx="11" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+  <text x="134" y="258" class="serif" font-size="15" font-weight="700" fill="#302b38">大模型</text>
+  <text x="400" y="257" text-anchor="end" class="sans" font-size="10" fill="#675473">规模：参数、数据、算力都大</text>
+
+  <!-- LLM 终端卡 -->
+  <rect x="136" y="274" width="262" height="154" rx="10" fill="#1b1823"/>
+  <text x="152" y="300" class="mono" font-size="9.6" fill="#ffc897">LLM · 大语言模型</text>
+  <text x="152" y="326" class="serif" font-size="14" font-weight="700" fill="#f2edf9">处理文本的那一支</text>
+  <text x="152" y="350" class="mono" font-size="9.6" fill="#9be3c4">GPT · DeepSeek · Qwen</text>
+  <text x="152" y="374" class="mono" font-size="9.4" fill="#8a82a0"># 预测下一个 token</text>
+  <text x="152" y="392" class="mono" font-size="9.4" fill="#8a82a0"># 目前最成功、最面向普通用户</text>
+  <text x="152" y="410" class="mono" font-size="9.4" fill="#8a82a0"># 但不是 AI 的全部</text>
+
+  <!-- ===== 右：AI 的六种能力 ===== -->
+  <rect x="522" y="28" width="406" height="504" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="546" y="64" class="serif" font-size="20" font-weight="700" fill="#302b38">AI 要做的六件事</text>
+  <text x="546" y="86" class="sans" font-size="11.5" fill="#675473">感知、理解、学习、推理、决策、交流</text>
+
+  <!-- 行 1 -->
+  <rect x="542" y="106" width="366" height="50" rx="10" fill="#fdf9fb" stroke="#e6dbe9" stroke-width="1"/>
+  <circle cx="562" cy="131" r="7" fill="#bfaef0"/>
+  <text x="580" y="127" class="serif" font-size="14" font-weight="700" fill="#302b38">感知</text>
+  <text x="580" y="143" class="sans" font-size="10.4" fill="#675473">看见、听见：图像识别、语音转文字</text>
+
+  <!-- 行 2 -->
+  <rect x="542" y="166" width="366" height="50" rx="10" fill="#f4ecf5" stroke="#e2d3e6" stroke-width="1"/>
+  <circle cx="562" cy="191" r="7" fill="#ffb3a7"/>
+  <text x="580" y="187" class="serif" font-size="14" font-weight="700" fill="#302b38">理解</text>
+  <text x="580" y="203" class="sans" font-size="10.4" fill="#675473">读懂内容：机器翻译、情感分析</text>
+
+  <!-- 行 3 -->
+  <rect x="542" y="226" width="366" height="50" rx="10" fill="#fdf9fb" stroke="#e6dbe9" stroke-width="1"/>
+  <circle cx="562" cy="251" r="7" fill="#ffcd7c"/>
+  <text x="580" y="247" class="serif" font-size="14" font-weight="700" fill="#302b38">学习</text>
+  <text x="580" y="263" class="sans" font-size="10.4" fill="#675473">从数据里改参数：训练一个分类器</text>
+
+  <!-- 行 4 -->
+  <rect x="542" y="286" width="366" height="50" rx="10" fill="#f4ecf5" stroke="#e2d3e6" stroke-width="1"/>
+  <circle cx="562" cy="311" r="7" fill="#8ed4da"/>
+  <text x="580" y="307" class="serif" font-size="14" font-weight="700" fill="#302b38">推理</text>
+  <text x="580" y="323" class="sans" font-size="10.4" fill="#675473">由已知推未知：下棋、证明、排错</text>
+
+  <!-- 行 5 -->
+  <rect x="542" y="346" width="366" height="50" rx="10" fill="#fdf9fb" stroke="#e6dbe9" stroke-width="1"/>
+  <circle cx="562" cy="371" r="7" fill="#ff957a"/>
+  <text x="580" y="367" class="serif" font-size="14" font-weight="700" fill="#302b38">决策</text>
+  <text x="580" y="383" class="sans" font-size="10.4" fill="#675473">选一个动作：推荐排序、自动驾驶转向</text>
+
+  <!-- 行 6 -->
+  <rect x="542" y="406" width="366" height="50" rx="10" fill="#f4ecf5" stroke="#e2d3e6" stroke-width="1"/>
+  <circle cx="562" cy="431" r="7" fill="#63bd9b"/>
+  <text x="580" y="427" class="serif" font-size="14" font-weight="700" fill="#302b38">交流</text>
+  <text x="580" y="443" class="sans" font-size="10.4" fill="#675473">用语言和语音回应：对话助手、语音合成</text>
+
+  <text x="546" y="486" class="sans" font-size="10.6" fill="#8a7a92">后面每一篇，都是沿着其中某一件往深里走。</text>
+  <text x="546" y="504" class="sans" font-size="10.6" fill="#8a7a92">比如 LLM，就是“交流”这件事做得最好的一支。</text>
+</svg>
