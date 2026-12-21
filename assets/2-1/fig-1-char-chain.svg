@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="图 1 文字接龙与 LLM 的接龙：按概率接下一个 token">
+  <title>图 1 文字接龙与 LLM 的接龙：按概率接下一个 token</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b48c82"/></marker>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#fdf9fb"/>
+
+  <!-- ===== 左：人玩文字接龙 ===== -->
+  <rect x="32" y="28" width="436" height="408" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="60" class="mono" font-size="10" fill="#b48c82" letter-spacing="0.8">01 · 人玩的文字接龙</text>
+  <text x="56" y="94" class="serif" font-size="19" font-weight="700" fill="#302b38">首尾相接，靠联想</text>
+  <text x="56" y="118" class="sans" font-size="11.3" fill="#4a4152">下一个词的首字，接上一个词的末字</text>
+
+  <rect x="56" y="146" width="118" height="44" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="115" y="173" text-anchor="middle" class="sans" font-size="11.6" font-weight="700" fill="#302b38">今天天气真好</text>
+  <line x1="180" y1="168" x2="194" y2="168" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+  <rect x="200" y="146" width="98" height="44" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="249" y="173" text-anchor="middle" class="sans" font-size="11.6" font-weight="700" fill="#302b38">好好学习</text>
+  <line x1="304" y1="168" x2="318" y2="168" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+  <rect x="324" y="146" width="100" height="44" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="374" y="173" text-anchor="middle" class="sans" font-size="11.6" font-weight="700" fill="#302b38">习以为常</text>
+
+  <text x="56" y="214" class="sans" font-size="10.3" fill="#8a7a92">「好」→ 好好学，靠的是听到上一个字后冒出来的联想</text>
+
+  <rect x="56" y="238" width="388" height="118" rx="10" fill="#fdf9fb" stroke="#e6dbe9" stroke-width="1"/>
+  <text x="74" y="264" class="mono" font-size="9" fill="#b48c82">人怎么接</text>
+  <text x="74" y="288" class="sans" font-size="10.8" fill="#4a4152">上一句说完，脑子里马上冒出几个候选词，</text>
+  <text x="74" y="308" class="sans" font-size="10.8" fill="#4a4152">挑一个说得通、接得上的说出去。</text>
+  <text x="74" y="334" class="sans" font-size="10.3" fill="#675473">规则简单：字接得上、意思顺得下去就行。</text>
+
+  <text x="56" y="390" class="sans" font-size="10.6" fill="#675473">人说一句话大概要几秒，一次只接一个词；</text>
+  <text x="56" y="410" class="sans" font-size="10.6" fill="#675473">而 LLM 可以把这件事做得又快又像人。</text>
+
+  <!-- ===== 右：LLM 的接龙 ===== -->
+  <rect x="492" y="28" width="436" height="408" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="516" y="60" class="mono" font-size="10" fill="#b48c82" letter-spacing="0.8">02 · LLM 的接龙</text>
+  <text x="516" y="94" class="serif" font-size="19" font-weight="700" fill="#302b38">按概率接下一个 token</text>
+  <text x="516" y="116" class="sans" font-size="10.6" fill="#675473">规则不要求首尾字相同，而是：读前面全部内容，</text>
+  <text x="516" y="133" class="sans" font-size="10.6" fill="#675473">算出下一个位置各个 token 的概率，挑一个接上。</text>
+
+  <rect x="516" y="148" width="388" height="40" rx="10" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="532" y="173" class="sans" font-size="11" fill="#4a4152">前面所有内容（包括刚接上的 token）</text>
+
+  <line x1="710" y1="188" x2="710" y2="200" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect x="516" y="204" width="388" height="52" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="532" y="226" class="sans" font-size="11" font-weight="700" fill="#302b38">算出下一个 token 的概率分布</text>
+  <text x="532" y="244" class="sans" font-size="9.8" fill="#675473">词表里每个候选各有一个概率</text>
+
+  <line x1="710" y1="256" x2="710" y2="268" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect x="516" y="272" width="388" height="40" rx="10" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="532" y="297" class="sans" font-size="11" fill="#4a4152">选一个接在后面（贪心选最高，或按概率采样）</text>
+
+  <path d="M516 292 H504 V168 H514" fill="none" stroke="#b48c82" stroke-width="1.4" marker-end="url(#arw)"/>
+  <text x="912" y="330" text-anchor="end" class="sans" font-size="9.5" fill="#8a7a92">接上后，回到第一步，再读一遍</text>
+
+  <rect x="516" y="340" width="388" height="80" rx="10" fill="#1b1823"/>
+  <text x="530" y="363" class="mono" font-size="9.3" fill="#f2edf9"><tspan fill="#8f85a8">&gt; </tspan>前面：今天天气</text>
+  <text x="530" y="382" class="mono" font-size="9.3" fill="#b9b2c9">  <tspan fill="#9be3c4">真 0.71</tspan>   很 0.18   不 0.05</text>
+  <text x="530" y="402" class="mono" font-size="9.3" fill="#b9b2c9">  接上「真」→ 今天天气真 → 再猜下一个</text>
+
+  <!-- ===== 底部 ===== -->
+  <rect x="176" y="452" width="608" height="40" rx="20" fill="#ffffff" stroke="#d8c6da" stroke-width="1"/>
+  <text x="480" y="477" text-anchor="middle" class="sans" font-size="11" fill="#675473">它没有在思考，也没有真的听懂——每一步只是从一堆概率里选一个 token 接上去</text>
+</svg>

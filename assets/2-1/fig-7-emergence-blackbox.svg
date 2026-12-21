@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="图 7 涌现能力与黑盒：规模跨过门槛后出现新能力，内部仍是黑盒">
+  <title>图 7 涌现能力与黑盒：规模跨过门槛后出现新能力，内部仍是黑盒</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b48c82"/></marker>
+  </defs>
+
+  <rect width="960" height="540" rx="16" fill="#fdf9fb"/>
+
+  <!-- ===== 左：涌现能力 ===== -->
+  <rect x="32" y="28" width="436" height="484" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="60" class="mono" font-size="10" fill="#b48c82" letter-spacing="0.8">现象 01 · Emergent Abilities</text>
+  <text x="56" y="94" class="serif" font-size="19" font-weight="700" fill="#302b38">涌现能力：量变到质变</text>
+  <text x="56" y="116" class="sans" font-size="10.4" fill="#675473">模型小的时候几乎不会；参数、数据、算力涨过</text>
+  <text x="56" y="132" class="sans" font-size="10.4" fill="#675473">某道门槛，突然就会了。</text>
+
+  <line x1="72" y1="400" x2="448" y2="400" stroke="#d9cfdd" stroke-width="1.4"/>
+  <line x1="72" y1="400" x2="72" y2="172" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="84" y="186" class="sans" font-size="9.4" fill="#8a7a92">能力</text>
+  <text x="444" y="392" text-anchor="end" class="sans" font-size="9.4" fill="#8a7a92">模型规模（参数 · 数据 · 算力）→</text>
+
+  <path d="M84 390 C126 389 156 388 180 380 C200 373 208 346 216 300 C224 250 236 228 258 220 C310 208 384 214 440 208" fill="none" stroke="#b48c82" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="212" cy="332" r="4.2" fill="#b48c82"/>
+  <circle cx="226" cy="266" r="4.2" fill="#b48c82"/>
+  <circle cx="252" cy="222" r="4.2" fill="#b48c82"/>
+
+  <text x="274" y="290" class="sans" font-size="10.4" fill="#4a4152">跨过门槛后冒出来的能力：</text>
+  <text x="274" y="312" class="sans" font-size="10.2" fill="#675473">· 按指令做事</text>
+  <text x="274" y="330" class="sans" font-size="10.2" fill="#675473">· 看几个例子就会（上下文学习）</text>
+  <text x="274" y="348" class="sans" font-size="10.2" fill="#675473">· 分步骤推理、多步算术</text>
+
+  <rect x="56" y="428" width="388" height="64" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="72" y="452" class="sans" font-size="10.3" fill="#4a4152">也有研究认为，部分“涌现”是评测指标太陡</text>
+  <text x="72" y="470" class="sans" font-size="10.3" fill="#4a4152">造成的错觉——这场争论还没有定论。</text>
+
+  <!-- ===== 右：黑盒 ===== -->
+  <rect x="492" y="28" width="436" height="484" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="516" y="60" class="mono" font-size="10" fill="#b48c82" letter-spacing="0.8">现象 02 · Black Box</text>
+  <text x="516" y="94" class="serif" font-size="19" font-weight="700" fill="#302b38">黑盒：看得到进出，看不清中间</text>
+  <text x="516" y="116" class="sans" font-size="10.4" fill="#675473">模型里几百亿到上万亿个数字相互乘加</text>
+
+  <rect x="590" y="142" width="240" height="44" rx="10" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="710" y="169" text-anchor="middle" class="sans" font-size="10.8" fill="#302b38">输入：帮我把这段话改短</text>
+  <line x1="710" y1="186" x2="710" y2="200" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect x="590" y="206" width="240" height="150" rx="14" fill="#1b1823"/>
+  <text x="604" y="226" class="mono" font-size="8.6" fill="#8f85a8">黑盒</text>
+  <text x="710" y="242" text-anchor="middle" class="serif" font-size="17" font-weight="700" fill="#f2edf9">大模型</text>
+  <text x="710" y="266" text-anchor="middle" class="mono" font-size="8.8" fill="#b9b2c9">15 亿 → 1.6 万亿个参数</text>
+  <text x="710" y="292" text-anchor="middle" class="sans" font-size="10.2" fill="#b9b2c9">每个参数是多少，我们知道</text>
+  <text x="710" y="316" text-anchor="middle" class="sans" font-size="10.2" fill="#ffc897">它们合起来为什么这样答，说不清</text>
+  <text x="710" y="340" text-anchor="middle" class="mono" font-size="8.6" fill="#8f85a8">… · … · …</text>
+
+  <line x1="710" y1="356" x2="710" y2="370" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+  <rect x="590" y="372" width="240" height="44" rx="10" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="710" y="399" text-anchor="middle" class="sans" font-size="10.8" fill="#302b38">输出：这段话的缩写版本</text>
+
+  <text x="516" y="448" class="sans" font-size="10.3" fill="#4a4152">· 不是没有规律，是规律太复杂，人读不懂</text>
+  <text x="516" y="468" class="sans" font-size="10.3" fill="#4a4152">· 可解释性（Interpretability）就在研究怎么读懂它</text>
+  <text x="516" y="488" class="sans" font-size="10.3" fill="#4a4152">· 它解释了：为什么会一本正经地编、同问不同答</text>
+</svg>
