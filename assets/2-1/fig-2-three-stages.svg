@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 2 LLM 训练的三个阶段：预训练、后训练、对齐">
+  <title>图 2 LLM 训练的三个阶段：预训练、后训练、对齐</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b48c82"/></marker>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <!-- ===== 卡片 1：预训练 ===== -->
+  <rect x="32" y="28" width="284" height="470" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="52" y="58" class="mono" font-size="9.6" fill="#b48c82" letter-spacing="0.8">STAGE 01</text>
+  <text x="52" y="92" class="serif" font-size="19" font-weight="700" fill="#302b38">预训练</text>
+  <text x="118" y="92" class="mono" font-size="9.4" fill="#8a7a92">Pre-training</text>
+  <rect x="52" y="108" width="120" height="28" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="112" y="126" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">闭门读万卷书</text>
+
+  <text x="52" y="170" class="mono" font-size="9" fill="#b48c82">数据</text>
+  <text x="52" y="192" class="sans" font-size="10.8" fill="#4a4152">网页、书籍、维基百科、</text>
+  <text x="52" y="210" class="sans" font-size="10.8" fill="#4a4152">新闻、论坛、代码……</text>
+  <text x="52" y="230" class="sans" font-size="10" fill="#8a7a92">海量文本，不用人工标注</text>
+
+  <text x="52" y="270" class="mono" font-size="9" fill="#b48c82">做法</text>
+  <text x="52" y="292" class="sans" font-size="10.8" fill="#4a4152">看前文，猜下一个 token；</text>
+  <text x="52" y="310" class="sans" font-size="10.8" fill="#4a4152">和原文对答案、算误差，</text>
+  <text x="52" y="328" class="sans" font-size="10.8" fill="#4a4152">再把参数调一点</text>
+
+  <text x="52" y="368" class="mono" font-size="9" fill="#b48c82">学会</text>
+  <text x="52" y="390" class="sans" font-size="10.8" fill="#4a4152">语言规律、常识和世界知识</text>
+  <text x="52" y="410" class="sans" font-size="10.8" fill="#4a4152">但还只会“接着写”</text>
+
+  <rect x="48" y="436" width="252" height="46" rx="10" fill="#1b1823"/>
+  <text x="64" y="455" class="mono" font-size="8.8" fill="#ffc897" letter-spacing="0.6">MOST EXPENSIVE</text>
+  <text x="64" y="472" class="sans" font-size="10.2" fill="#f2edf9">最耗算力：成千上万张 GPU 跑很久</text>
+
+  <!-- 箭头 1→2 -->
+  <line x1="320" y1="263" x2="334" y2="263" stroke="#b48c82" stroke-width="1.8" marker-end="url(#arw)"/>
+
+  <!-- ===== 卡片 2：后训练 ===== -->
+  <rect x="338" y="28" width="284" height="470" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="358" y="58" class="mono" font-size="9.6" fill="#b48c82" letter-spacing="0.8">STAGE 02</text>
+  <text x="358" y="92" class="serif" font-size="19" font-weight="700" fill="#302b38">后训练</text>
+  <text x="424" y="92" class="mono" font-size="9.4" fill="#8a7a92">Post-training</text>
+  <rect x="358" y="108" width="146" height="28" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="431" y="126" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">老师手把手教答题</text>
+
+  <text x="358" y="170" class="mono" font-size="9" fill="#b48c82">数据</text>
+  <text x="358" y="192" class="sans" font-size="10.8" fill="#4a4152">人工整理的“问题 → 示范回答”</text>
+  <text x="358" y="210" class="sans" font-size="10.8" fill="#4a4152">标准客服回复、规范代码、</text>
+  <text x="358" y="228" class="sans" font-size="10.8" fill="#4a4152">步骤清晰的解答</text>
+  <text x="358" y="248" class="sans" font-size="10" fill="#8a7a92">少而精，格式规范</text>
+
+  <text x="358" y="282" class="mono" font-size="9" fill="#b48c82">做法</text>
+  <text x="358" y="304" class="sans" font-size="10.8" fill="#4a4152">监督微调 SFT：</text>
+  <text x="358" y="322" class="sans" font-size="10.8" fill="#4a4152">照着这些示范回答模仿</text>
+
+  <text x="358" y="368" class="mono" font-size="9" fill="#b48c82">学会</text>
+  <text x="358" y="390" class="sans" font-size="10.8" fill="#4a4152">被提问时按指令作答，</text>
+  <text x="358" y="408" class="sans" font-size="10.8" fill="#4a4152">回答更精准、更有结构</text>
+
+  <rect x="354" y="436" width="252" height="46" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="370" y="455" class="mono" font-size="8.8" fill="#b48c82" letter-spacing="0.6">SFT · INSTRUCTION TUNING</text>
+  <text x="370" y="472" class="sans" font-size="10.2" fill="#4a4152">从“接着写”变成“按指令回答”</text>
+
+  <!-- 箭头 2→3 -->
+  <line x1="626" y1="263" x2="640" y2="263" stroke="#b48c82" stroke-width="1.8" marker-end="url(#arw)"/>
+
+  <!-- ===== 卡片 3：对齐 ===== -->
+  <rect x="644" y="28" width="284" height="470" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="664" y="58" class="mono" font-size="9.6" fill="#b48c82" letter-spacing="0.8">STAGE 03</text>
+  <text x="664" y="92" class="serif" font-size="19" font-weight="700" fill="#302b38">对齐</text>
+  <text x="712" y="92" class="mono" font-size="9.4" fill="#8a7a92">Alignment</text>
+  <rect x="664" y="108" width="132" height="28" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="730" y="126" text-anchor="middle" class="sans" font-size="10.6" fill="#4a4152">上岗前学服务规范</text>
+
+  <text x="664" y="170" class="mono" font-size="9" fill="#b48c82">数据</text>
+  <text x="664" y="192" class="sans" font-size="10.8" fill="#4a4152">人类对模型多个回答的</text>
+  <text x="664" y="210" class="sans" font-size="10.8" fill="#4a4152">“哪个更好”的排序</text>
+
+  <text x="664" y="246" class="mono" font-size="9" fill="#b48c82">做法</text>
+  <text x="664" y="268" class="sans" font-size="10.8" fill="#4a4152">RLHF：人类排序 → 训练</text>
+  <text x="664" y="286" class="sans" font-size="10.8" fill="#4a4152">奖励模型 → 强化学习调模型</text>
+  <text x="664" y="306" class="sans" font-size="10" fill="#8a7a92">也有 DPO 等更直接的路线</text>
+
+  <text x="664" y="344" class="mono" font-size="9" fill="#b48c82">学会</text>
+  <text x="664" y="366" class="sans" font-size="10.8" fill="#4a4152">有用 · 诚实 · 无害</text>
+  <text x="664" y="386" class="sans" font-size="10.8" fill="#4a4152">听人话、不说脏话、</text>
+  <text x="664" y="404" class="sans" font-size="10.8" fill="#4a4152">不教人做坏事、少胡编</text>
+
+  <rect x="660" y="436" width="252" height="46" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1"/>
+  <text x="676" y="455" class="mono" font-size="8.8" fill="#b48c82" letter-spacing="0.6">RLHF · HELPFUL HONEST HARMLESS</text>
+  <text x="676" y="472" class="sans" font-size="10.2" fill="#4a4152">对齐不是一劳永逸，也压不到 0 风险</text>
+
+  <!-- ===== 底部 ===== -->
+  <rect x="188" y="510" width="584" height="38" rx="19" fill="#ffffff" stroke="#d8c6da" stroke-width="1"/>
+  <text x="480" y="534" text-anchor="middle" class="sans" font-size="11" fill="#675473">三步走完，预训练出来的“文字接龙机”才变成一个能对话的助手</text>
+</svg>
