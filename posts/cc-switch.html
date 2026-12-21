@@ -41,7 +41,7 @@
 </ol>
 <p><a href="../assets/cc-switch/fig-1-flow.svg"><img src="../assets/cc-switch/fig-1-flow.svg" alt="图 1 通过 CC Switch 路由到 ChatGPT 的六个步骤"></a></p>
 <h2 id="part-2">第一步：下载 ChatGPT</h2>
-<p>Windows 打开微软商店（Microsoft Store），搜索“ChatGPT”，选 OpenAI 发布的官方应用，下载并安装，登录账号。</p>
+<p>Windows 打开微软商店（Microsoft Store），搜索“ChatGPT”，选 OpenAI 发布的官方应用，下载并安装。装好先别登录，直接关掉窗口——走 API Key 或中转站时不需要登录 ChatGPT 账号；只有想用官方订阅账号时才需要登录。</p>
 <p>这一步装的是客户端，真正发出请求的是它；CC Switch 不改 ChatGPT 的功能，只改它的配置文件。如果你用的是 Codex CLI 而不是桌面版，后面的步骤完全一样——两者读的是同一套 <code>auth.json</code> 和 <code>config.toml</code>。</p>
 <h2 id="part-3">第二步：下载 CC Switch</h2>
 <p>打开官网 <code>https://ccswitch.io/zh/</code>，按自己的系统版本下载：</p>
@@ -84,9 +84,9 @@
 </thead>
 <tbody>
 <tr>
-<td>官方账号（如 ChatGPT 订阅）</td>
+<td>官方账号（如 ChatGPT 订阅，可选）</td>
 <td>预设 → 账号登录</td>
-<td>登录授权，不用 API Key</td>
+<td>需要登录授权，不用 API Key；走 API Key 或中转站则不用登录</td>
 </tr>
 <tr>
 <td>官方 API 或模型厂商的 Key</td>
@@ -306,7 +306,7 @@
 </ul>
 <h2 id="part-12">一页速查</h2>
 <ol>
-<li>微软商店搜“ChatGPT”，安装并登录。</li>
+<li>微软商店搜“ChatGPT”，安装（先别登录，关掉窗口）。</li>
 <li>打开 <code>https://ccswitch.io/zh/</code>，按自己的系统下载 CC Switch。</li>
 <li>左上角齿轮 → 设置 → 路由：开<strong>路由总开关</strong>、<strong>在主页面显示本地路由开关</strong>、<strong>路由启用里的 Codex</strong>。</li>
 <li>回主页面，点图标栏左数第三个（ChatGPT 面板）。</li>
