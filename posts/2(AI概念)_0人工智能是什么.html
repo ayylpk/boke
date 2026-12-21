@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>人工智能是什么？ · 栈边札记</title>
+  <meta name="description" content="AI 是让机器具备感知、理解、学习、推理、决策和交流能力的技术总称。从规则系统到机器学习、深度学习、大模型，再到目前最成功的一支 LLM，最后说清 AI 的目标 AGI：一张一层套一层的概念地图。">
+  <meta property="og:title" content="人工智能是什么？">
+  <meta property="og:description" content="AI 是让机器具备感知、理解、学习、推理、决策和交流能力的技术总称。从规则系统到机器学习、深度学习、大模型，再到目前最成功的一支 LLM，最后说清 AI 的目标 AGI：一张一层套一层的概念地图。">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://www.sorasakihina.cn/posts/2(AI%E6%A6%82%E5%BF%B5)_0%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%98%AF%E4%BB%80%E4%B9%88.html">
+    <link rel="alternate" type="application/rss+xml" title="栈边札记" href="https://www.sorasakihina.cn/rss.xml">
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=8">
+  <script src="../assets/reader.js?v=4" defer></script>
+</head>
+<body>
+<header class="bar frame">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="../assets/mark.svg" alt="">栈边札记</a>
+  <nav aria-label="主导航"><a href="../knowledge.html" aria-current="page">知识库</a><a href="../articles.html" >搜索</a><a href="../about.html" >关于</a></nav>
+  <div class="tools"><button type="button" class="hina-watch" aria-label="日奈的便笺" title="日奈的便笺" aria-haspopup="dialog"><img src="../assets/hina-sigil.svg" alt=""></button><select class="season" aria-label="季节主题"><option value="auto">自动</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select><button class="icon mode" aria-label="切换深色模式"></button></div>
+</header>
+<main class="inner frame reader"><article class="article-page" data-category="ai">
+    <div class="crumb"><a href="../knowledge.html">知识库</a> / <a href="../category-ai.html">AI 概念</a>
+      <button class="article-seal" type="button" aria-haspopup="dialog" aria-label="日奈的便笺"><img src="../assets/hina.svg" alt=""></button>
+    </div>
+    <h1>人工智能是什么？</h1>
+    <p class="lede">AI 是让机器具备感知、理解、学习、推理、决策和交流能力的技术总称。从规则系统到机器学习、深度学习、大模型，再到目前最成功的一支 LLM，最后说清 AI 的目标 AGI：一张一层套一层的概念地图。</p>
+    <div class="meta"><span class="article-category-chip">概念</span><span>入门</span><time>2026-12-21</time><span>约 16 分钟</span><a href="../articles.html?tag=AI">#AI</a><a href="../articles.html?tag=%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD">#人工智能</a><a href="../articles.html?tag=%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">#机器学习</a><a href="../articles.html?tag=%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0">#深度学习</a><a href="../articles.html?tag=%E5%A4%A7%E6%A8%A1%E5%9E%8B">#大模型</a><a href="../articles.html?tag=LLM">#LLM</a><a href="../articles.html?tag=AGI">#AGI</a></div>
+    <div class="prose"><p>手机刷脸解锁、语音输入法、翻译软件、短视频推荐、和 ChatGPT / DeepSeek 聊天……这些都被叫做“AI”，但它们背后并不是同一种技术。这是 AI 概念分类的第一篇，先不急着讲怎么做，先把几个天天被混着用的词分清楚：AI、机器学习、深度学习、大模型、大语言模型，以及最后要说的 AGI。</p>
+<p>一句话概括：<strong>人工智能（AI，Artificial Intelligence）是让机器具备类似人类智能能力的一类技术的总称。</strong> 说得再直接一点，就是让机器具备感知、理解、学习、推理、决策和交流的能力。它说的是“目标”，不是某一种具体技术。</p>
+<p><a href="../assets/2-0/fig-1-ai-map.svg"><img src="../assets/2-0/fig-1-ai-map.svg" alt="图 1 人工智能、机器学习、深度学习、大模型的关系"></a></p>
+<h2 id="part-1">从规则系统到机器学习</h2>
+<p>早期 AI 的主流思路是<strong>符号主义</strong>：把人类知识写成“如果……那么……”的规则，交给推理引擎去执行。专家系统是代表，比如用来诊断感染的 MYCIN、分析化学结构的 DENDRAL。它们能在某个很窄的领域里表现得像专家，但瓶颈也很明显。</p>
+<p>规则全靠人写，很快就撞上两个问题：</p>
+<ol>
+<li><strong>写不完</strong>：现实里的情况太多，规则数量会随情况组合爆炸，每一条都手写几乎不可能。</li>
+<li><strong>成本高</strong>：要请领域专家把经验一条条整理成规则，写完还得反复校对。</li>
+</ol>
+<p>更麻烦的是，现实世界总在规则之外。系统遇到没写进规则的情况就会失效，显得很脆弱；规则越多，规则库越臃肿，规则之间还可能互相打架，维护和扩展都很难。</p>
+<p>规律其实是有的，只是人很难把它全部写出来。于是思路转了个弯：<strong>与其让专家写规则，不如给算法看例子，让它自己归纳。</strong> 一句话概括这条主线：知识不再只来自人脑的显式编码，也开始来自数据中的统计规律。</p>
+<p><a href="../assets/2-0/fig-2-rules-vs-ml.svg"><img src="../assets/2-0/fig-2-rules-vs-ml.svg" alt="图 2 规则系统与机器学习的区别：谁负责给出规律"></a></p>
+<h2 id="part-2">机器学习</h2>
+<p><strong>机器学习是人工智能之下的一条主流路线</strong>，核心是让模型从数据或经验中自动归纳规律，而不是由人类逐条编写规则。换成更具体的说法：模型里有一堆可以调整的参数，训练就是让这些参数在数据的作用下不断改变，系统由此获得完成任务的能力。</p>
+<p>那它和传统的“写规则”有什么区别呢？</p>
+<p>传统程序是“人写规则，机器执行”：我们把“如果……那么……”写清楚，机器照着跑。机器学习反过来了：<strong>我们只负责提供数据和目标，规律交给算法自己找。</strong></p>
+<p>比如识别垃圾邮件。规则系统需要人写出“如果含‘中奖’那么就是垃圾”，很容易被“恭喜您中了大奖”之类的写法绕开；机器学习是给大量标注好（垃圾 / 正常）的邮件，让模型自己学出哪些词、哪些组合出现时更像垃圾邮件，下次遇到新邮件就按学到的规律来识别。</p>
+<p>机器学习的主战场是<strong>预测</strong>：给一个输入，输出分数、类别、概率或排序。欺诈检测、信用评分、需求预测、图像分类都是典型任务。</p>
+<p>不过，有一件事一直没有完全交出去：<strong>特征工程</strong>。</p>
+<p>传统机器学习往往需要人先把原始数据加工成“有意义的特征”，再交给模型。比如做图像分类，人要先想清楚该看边缘、纹理还是颜色，把这些特征设计出来；做文本分类，人要先决定用词频、关键词还是别的统计量。模型学的是“特征到标签”的映射，而特征本身很大程度上还是依赖人。</p>
+<p>这就带来一个瓶颈：<strong>特征的质与量直接决定模型的上限</strong>，而特征设计依赖领域知识和反复试错。数据量越大、任务越复杂，人手工设计特征就越跟不上——这一点和前面手写规则很像。于是转折点也很像：与其让人设计特征，不如让模型自己从原始数据里学出表示。</p>
+<p><a href="../assets/2-0/fig-3-feature-evolution.svg"><img src="../assets/2-0/fig-3-feature-evolution.svg" alt="图 3 传统程序、传统机器学习与深度学习：谁负责找规律"></a></p>
+<h2 id="part-3">深度学习</h2>
+<p>深度学习做的就是“自己学表示”这件事。它是<strong>机器学习里的一种方法</strong>，核心特点是用多层神经网络，让低层学到的简单表示逐步组合成复杂表示。</p>
+<p>它不改变“从数据中学习”这个前提，改变的是模型的结构和表示能力：传统机器学习往往需要人先做特征工程，把原始数据加工成“有意义的特征”；深度学习则把特征提取也放进模型里，让网络自己从原始数据中逐层学出表示。</p>
+<p>图像模型从像素关系出发，逐层形成边缘、纹理、形状；语言模型把词元（token）之间的关系变成向量计算。层数越多，能组合出的表示越抽象。这就是“深度”的含义——<strong>不是更深奥，而是网络层数更多、表示层次更深。</strong></p>
+<p><a href="../assets/2-0/fig-4-deep-learning.svg"><img src="../assets/2-0/fig-4-deep-learning.svg" alt="图 4 深度学习：逐层学出表示，支撑预测、生成和决策"></a></p>
+<p>深度学习的主战场仍然是<strong>预测</strong>，比如图像分类、语音识别、推荐排序；但它的表示能力也支撑了<strong>生成</strong>：图像生成、视频生成、文本生成都建立在深度网络上。<strong>决策</strong>方面，强化学习（以及和深度学习结合的深度强化学习）被用在机器人控制、游戏 AI，以及大模型的对齐训练里。</p>
+<h2 id="part-4">大模型</h2>
+<p>大模型指由人工神经网络构建、具有大量参数、经过海量数据训练的深度学习模型。它的核心特征有三点：</p>
+<ul>
+<li><strong>参数量大</strong>：通常百亿、千亿甚至万亿级别；</li>
+<li><strong>训练数据规模大</strong>：喂进去的是海量文本、图像或视频；</li>
+<li><strong>计算资源消耗大</strong>：训练要成千上万张加速卡跑很久。</li>
+</ul>
+<p>国家标准把它界定为“基于大量数据训练、具有复杂计算架构、能处理复杂任务并具有一定泛化性的深度学习模型”，并给出了“参数规模一般不低于 1 亿”的参考口径。</p>
+<p>这里先分清一点：<strong>大模型不等于大语言模型。</strong> 大模型是按“规模”说的，大语言模型是按“处理什么数据”说的。</p>
+<p>大模型也不只有一种。按处理的数据模态，常见的有这几类：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>处理的数据</th>
+<th>做什么</th>
+<th>代表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大语言模型（LLM）</td>
+<td>文本</td>
+<td>输入一段文字，输出一段文字：对话、写作、问答、代码</td>
+<td>GPT、DeepSeek、Qwen</td>
+</tr>
+<tr>
+<td>视觉模型</td>
+<td>图像、视频</td>
+<td>图像分类、目标检测、图像生成、视频生成</td>
+<td>各类图像识别与生成模型</td>
+</tr>
+<tr>
+<td>多模态模型</td>
+<td>文本、图像、音频等两种以上</td>
+<td>看图回答问题、看图写描述、看视频总结</td>
+<td>多模态对话模型</td>
+</tr>
+<tr>
+<td>世界模型</td>
+<td>三维空间、视频帧</td>
+<td>预测环境接下来会变成什么样，服务机器人、自动驾驶、具身智能</td>
+<td>Genie 3、Marble、JEPA</td>
+</tr>
+</tbody>
+</table>
+<p>世界模型是另一个方向上的思路：李飞飞提出的<strong>空间智能</strong>、DeepMind 的 Genie 3、World Labs 的 Marble，都是让模型在三维空间里“想象接下来会发生什么”，而不只是在文本里预测下一个词。它离普通用户的日常还远，但和 LLM 一样，都是大模型这一层的分支。</p>
+<p><a href="../assets/2-0/fig-5-big-model-map.svg"><img src="../assets/2-0/fig-5-big-model-map.svg" alt="图 5 大模型按数据模态分类：语言、视觉、多模态、世界模型"></a></p>
+<h2 id="part-5">大语言模型（LLM）</h2>
+<p>LLM，全称 Large Language Model，也就是<strong>大语言模型</strong>。它是一类用海量文本训练出来的神经网络，核心工作只有一件事：<strong>根据已有的文字，预测下一个 token 出现的概率。</strong> 写诗、改代码、解释公式这些看起来五花八门的能力，都是在这一个核心任务里长出来的。</p>
+<p>什么叫预测下一个 token？给定前面所有的词元，模型输出词表里每一个候选词元的概率分布，然后从中选一个（贪心就是选概率最高的，或者按概率抽签），追加到序列后面，再拿新序列预测下一个，如此循环。</p>
+<table>
+<thead>
+<tr>
+<th>已有文字</th>
+<th>候选 token（概率）</th>
+<th>选中的 token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>床前明月</td>
+<td>光 0.82、月 0.07、下 0.04、明 0.02</td>
+<td>光</td>
+</tr>
+<tr>
+<td>床前明月光</td>
+<td>疑 0.61、光 0.12、照 0.09</td>
+<td>疑</td>
+</tr>
+<tr>
+<td>床前明月光疑</td>
+<td>是 0.93、似 0.03、有 0.01</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>（表中的概率只是示意，不是某个真实模型的输出。）</p>
+<p><a href="../assets/2-0/fig-6-next-token.svg"><img src="../assets/2-0/fig-6-next-token.svg" alt="图 6 下一个 token 预测：从概率分布里选一个，追加后再循环"></a></p>
+<p>所以更准确的说法是：<strong>LLM 并不像人那样“理解”语言，它做的是统计预测。</strong> 这也解释了很多现象——为什么它会一本正经地编（概率高不等于事实对），为什么同一个问题每次回答不一样（抽签结果不同），为什么它的知识有截止时间（训练数据到某天为止）。这些后面会单独讲。</p>
+<p>日常接触最多的 AI 产品——GPT、DeepSeek、Qwen 这些——本身就是 LLM。LLM 是目前大模型里最成熟、最直接面向普通用户的一支：文本是人类知识最密集的载体，对话、写作、问答、代码生成这些场景天然适合语言模型，产品化的路径也最短；视觉大模型、世界模型离普通用户的日常接触面还远一些。但“目前最成功”不等于“AI 只有它”，这是第一篇最想留下的印象。</p>
+<h2 id="part-6">AI 的目标：AGI</h2>
+<p>前面讲的全是“现在的 AI”，它们有一个共同点：只在自己擅长的那一件事上强。</p>
+<p>写代码的模型不一定会叠衣服，会画图的模型不一定会开车，会下棋的程序换一个游戏可能就不行了。这种在某个狭窄任务上很强的系统，叫<strong>窄人工智能（Narrow AI）</strong>。我们目前用到的所有 AI——包括最强大的 LLM——都属于窄 AI，只是它的“窄”看起来比以前宽一些。</p>
+<p>而 AI 这个词从诞生起就带着一个更远的目标：<strong>AGI</strong>。</p>
+<p>AGI，全称 Artificial General Intelligence，一般翻译成<strong>通用人工智能</strong>。通常的理解是：一个系统能像人一样在广泛的任务上学习、迁移和推理，能处理没被专门训练过的新任务，能在不同领域之间举一反三，甚至自己设定目标、自己学新技能。</p>
+<p>和窄 AI 对比，差别可以这样说：<strong>窄 AI 是专才，AGI 是通才。</strong> 窄 AI 的能力边界在训练时大致就定了；AGI 的能力边界要像人一样，能随任务不断扩展。</p>
+<p><a href="../assets/2-0/fig-7-agi.svg"><img src="../assets/2-0/fig-7-agi.svg" alt="图 7 窄 AI 与 AGI：专才与通才，以及通往 AGI 的几级台阶"></a></p>
+<p>这里要说实话：<strong>AGI 目前没有统一定义，没有公认的判定标准，也没有人做出来。</strong> 图灵测试曾经是流行的标准，现在更常被拿出来讨论的是“能不能完成一整套人类的工作”“能不能在新环境里自己学会新技能”，但这些都还在争论中。现在主流的路线大致有几条：继续把模型做大、做多模态；用 Agent（工具、记忆、规划）让模型自己做事；用世界模型和具身智能走进物理世界；用强化学习让模型自己出题自己练。</p>
+<p>和 AGI 一起被反复提到的还有一个词：<strong>对齐（Alignment）</strong>，意思是让模型的目标和行为与人类的意图、价值观保持一致。模型越强，这件事越重要，这一篇先记住“有这么个问题”就够了。</p>
+<p>为什么第一篇就讲 AGI？因为这个分类后面要讲的 LLM、上下文、记忆、Agent，本质上都是通往 AGI 路上的台阶。<strong>AI 是目标，模型是工具，LLM 是目前最好用的那件工具——它不是终点。</strong></p>
+<h2 id="part-7">一页速查</h2>
+<p>这几个词是一层套一层的关系：</p>
+<ul>
+<li><strong>AI</strong>：目标——让机器具备智能。</li>
+<li><strong>机器学习</strong>：主流路线——从数据里学规律。</li>
+<li><strong>深度学习</strong>：方法——多层神经网络自己学表示。</li>
+<li><strong>大模型</strong>：规模——参数、数据、算力都很大。</li>
+<li><strong>大语言模型 LLM</strong>：大模型里处理文本的那一支。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>名词</th>
+<th>是什么</th>
+<th>关键词</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人工智能（AI）</td>
+<td>让机器具备感知、理解、学习、推理、决策、交流能力的技术总称</td>
+<td>目标，不是具体技术</td>
+<td>语音助手、推荐系统、聊天机器人</td>
+</tr>
+<tr>
+<td>符号主义 / 专家系统</td>
+<td>把人类知识写成规则，交给推理引擎执行</td>
+<td>人写规则</td>
+<td>MYCIN、DENDRAL</td>
+</tr>
+<tr>
+<td>机器学习</td>
+<td>从数据和经验中自动归纳规律</td>
+<td>给数据和目标，算法找规律</td>
+<td>垃圾邮件识别、信用评分、需求预测</td>
+</tr>
+<tr>
+<td>特征工程</td>
+<td>人把原始数据加工成有意义的特征</td>
+<td>手工设计特征，决定模型上限</td>
+<td>图像看边缘、纹理、颜色</td>
+</tr>
+<tr>
+<td>深度学习</td>
+<td>用多层神经网络逐层学习表示</td>
+<td>连特征也自己学</td>
+<td>图像分类、语音识别、文本生成</td>
+</tr>
+<tr>
+<td>大模型</td>
+<td>参数、数据、算力规模都很庞大的深度学习模型</td>
+<td>按规模说事，不只一种</td>
+<td>GPT、DeepSeek、Qwen</td>
+</tr>
+<tr>
+<td>大语言模型（LLM）</td>
+<td>用海量文本训练、预测下一个 token 的模型</td>
+<td>处理文本的那一支</td>
+<td>GPT、DeepSeek、Qwen</td>
+</tr>
+<tr>
+<td>世界模型</td>
+<td>在三维空间和视频里预测环境接下来怎么变</td>
+<td>空间智能</td>
+<td>Genie 3、Marble、JEPA</td>
+</tr>
+<tr>
+<td>AGI</td>
+<td>能在广泛任务上像人一样学习、迁移的通用智能</td>
+<td>通才，尚未实现</td>
+<td>暂无</td>
+</tr>
+</tbody>
+</table>
+<p>最后记一句：<strong>AI 是目标，机器学习是路线，深度学习是方法，大模型是规模，LLM 是其中处理语言的一支，AGI 是还没有到达的终点。</strong></p>
+</div>
+    <nav class="pager" aria-label="继续阅读"><a href="../category-ai.html">AI 概念分类</a><a href="../articles.html">全部文章 →</a></nav>
+  </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">从规则系统到机器学习</a><a href="#part-2">机器学习</a><a href="#part-3">深度学习</a><a href="#part-4">大模型</a><a href="#part-5">大语言模型（LLM）</a><a href="#part-6">AI 的目标：AGI</a><a href="#part-7">一页速查</a></details></main>
+<footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
+<dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">
+  <form method="dialog"><button class="hina-close" aria-label="关闭">×</button></form>
+  <img width="130" src="../assets/hina.svg" alt="空崎日奈">
+  <h2 id="greeting">辛苦了，老师。</h2><p>忙里也要记得喝口茶。剩下的代码，明天再一起慢慢看吧。</p><small>—— 空崎日奈</small>
+</dialog>
+
+</body>
+</html>

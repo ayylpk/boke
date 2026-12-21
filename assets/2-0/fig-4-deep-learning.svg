@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="图 4 深度学习：逐层学出表示，支撑预测、生成和决策">
+  <title>图 4 深度学习：逐层学出表示，支撑预测、生成和决策</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b48c82"/></marker>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#fdf9fb"/>
+
+  <!-- ===== 上：逐层学表示 ===== -->
+  <rect x="32" y="28" width="896" height="310" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="64" class="serif" font-size="18" font-weight="700" fill="#302b38">低层的简单表示，逐层组合成复杂表示</text>
+  <text x="56" y="86" class="sans" font-size="11" fill="#675473">以图像模型为例：“深度”指的是层数多、表示层次深，不是更深奥</text>
+
+  <!-- 面板 1 输入 -->
+  <rect x="56" y="108" width="186" height="174" rx="12" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="68" y="126" class="mono" font-size="9.2" fill="#b48c82">输入</text>
+  <g>
+    <rect x="101" y="138" width="14" height="14" rx="2" fill="#e6dfec"/><rect x="117" y="138" width="14" height="14" rx="2" fill="#e6dfec"/><rect x="133" y="138" width="14" height="14" rx="2" fill="#bfaef0"/><rect x="149" y="138" width="14" height="14" rx="2" fill="#e6dfec"/><rect x="165" y="138" width="14" height="14" rx="2" fill="#e6dfec"/>
+    <rect x="101" y="154" width="14" height="14" rx="2" fill="#e6dfec"/><rect x="117" y="154" width="14" height="14" rx="2" fill="#bfaef0"/><rect x="133" y="154" width="14" height="14" rx="2" fill="#e6dfec"/><rect x="149" y="154" width="14" height="14" rx="2" fill="#bfaef0"/><rect x="165" y="154" width="14" height="14" rx="2" fill="#e6dfec"/>
+    <rect x="101" y="170" width="14" height="14" rx="2" fill="#e6dfec"/><rect x="117" y="170" width="14" height="14" rx="2" fill="#e6dfec"/><rect x="133" y="170" width="14" height="14" rx="2" fill="#bfaef0"/><rect x="149" y="170" width="14" height="14" rx="2" fill="#e6dfec"/><rect x="165" y="170" width="14" height="14" rx="2" fill="#e6dfec"/>
+    <rect x="101" y="186" width="14" height="14" rx="2" fill="#e6dfec"/><rect x="117" y="186" width="14" height="14" rx="2" fill="#bfaef0"/><rect x="133" y="186" width="14" height="14" rx="2" fill="#bfaef0"/><rect x="149" y="186" width="14" height="14" rx="2" fill="#bfaef0"/><rect x="165" y="186" width="14" height="14" rx="2" fill="#e6dfec"/>
+    <rect x="101" y="202" width="14" height="14" rx="2" fill="#e6dfec"/><rect x="117" y="202" width="14" height="14" rx="2" fill="#e6dfec"/><rect x="133" y="202" width="14" height="14" rx="2" fill="#e6dfec"/><rect x="149" y="202" width="14" height="14" rx="2" fill="#e6dfec"/><rect x="165" y="202" width="14" height="14" rx="2" fill="#e6dfec"/>
+  </g>
+  <text x="149" y="258" text-anchor="middle" class="serif" font-size="13" font-weight="700" fill="#302b38">原始像素</text>
+  <text x="149" y="274" text-anchor="middle" class="sans" font-size="9.8" fill="#675473">一个个亮度数字</text>
+
+  <line x1="246" y1="195" x2="274" y2="195" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- 面板 2 边缘 -->
+  <rect x="279" y="108" width="186" height="174" rx="12" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="291" y="126" class="mono" font-size="9.2" fill="#b48c82">第 1 层</text>
+  <g stroke="#8a7a92" stroke-width="2.6" stroke-linecap="round">
+    <line x1="316" y1="146" x2="336" y2="140"/><line x1="346" y1="152" x2="368" y2="148"/><line x1="384" y1="156" x2="402" y2="166"/>
+    <line x1="404" y1="186" x2="380" y2="190"/><line x1="372" y1="200" x2="352" y2="206"/><line x1="336" y1="196" x2="320" y2="188"/>
+    <line x1="398" y1="150" x2="410" y2="176"/><line x1="330" y1="168" x2="348" y2="180"/>
+  </g>
+  <text x="372" y="258" text-anchor="middle" class="serif" font-size="13" font-weight="700" fill="#302b38">边缘</text>
+  <text x="372" y="274" text-anchor="middle" class="sans" font-size="9.8" fill="#675473">明暗交界、线条</text>
+
+  <line x1="469" y1="195" x2="497" y2="195" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- 面板 3 形状 -->
+  <rect x="502" y="108" width="186" height="174" rx="12" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="514" y="126" class="mono" font-size="9.2" fill="#b48c82">第 2 层</text>
+  <g fill="none" stroke="#8a7a92" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M562 170 572 146 584 168Z"/><path d="M618 168 630 146 640 170Z"/>
+    <circle cx="601" cy="190" r="28"/>
+    <path d="M588 186q6-7 12 0M604 186q6-7 12 0"/>
+  </g>
+  <text x="595" y="258" text-anchor="middle" class="serif" font-size="13" font-weight="700" fill="#302b38">局部形状</text>
+  <text x="595" y="274" text-anchor="middle" class="sans" font-size="9.8" fill="#675473">耳朵、眼睛、轮廓</text>
+
+  <line x1="692" y1="195" x2="720" y2="195" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- 面板 4 物体 -->
+  <rect x="725" y="108" width="186" height="174" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="737" y="126" class="mono" font-size="9.2" fill="#b48c82">更高层</text>
+  <g>
+    <path d="M778 172 786 142 800 160Z" fill="#ffd7a8" stroke="#413853" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M850 172 842 142 828 160Z" fill="#ffd7a8" stroke="#413853" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="814" cy="186" rx="36" ry="30" fill="#ffd7a8" stroke="#413853" stroke-width="2"/>
+    <circle cx="802" cy="182" r="3.6" fill="#413853"/><circle cx="826" cy="182" r="3.6" fill="#413853"/>
+    <path d="M810 192 818 192 814 198Z" fill="#413853"/>
+    <path d="M814 198q-5 5-9 1M814 198q5 5 9 1" fill="none" stroke="#413853" stroke-width="2" stroke-linecap="round"/>
+    <path d="M778 194H766M778 202 766 206M850 194h12M850 202l12 4" stroke="#413853" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <text x="818" y="258" text-anchor="middle" class="serif" font-size="13" font-weight="700" fill="#302b38">物体：一只猫</text>
+  <text x="818" y="274" text-anchor="middle" class="sans" font-size="9.8" fill="#675473">模型给出类别</text>
+
+  <text x="56" y="314" class="sans" font-size="11" fill="#675473">一层一层往上看，表示越来越抽象；最深层的输出，用来做预测、生成或决策。</text>
+
+  <!-- ===== 下：三个主战场 ===== -->
+  <rect x="32" y="356" width="288" height="136" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="52" y="380" class="mono" font-size="9.2" fill="#b48c82">最常见 · 预测</text>
+  <text x="52" y="404" class="serif" font-size="15" font-weight="700" fill="#302b38">预测</text>
+  <text x="52" y="428" class="sans" font-size="10.8" fill="#4a4152">给输入，输出分数、类别或概率</text>
+  <text x="52" y="446" class="sans" font-size="10.8" fill="#4a4152">比如：这张图是不是猫</text>
+  <text x="52" y="472" class="mono" font-size="9.2" fill="#8a7a92">图像分类 · 语音识别 · 推荐排序</text>
+
+  <rect x="336" y="356" width="288" height="136" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="356" y="380" class="mono" font-size="9.2" fill="#b48c82">表示能力的延伸</text>
+  <text x="356" y="404" class="serif" font-size="15" font-weight="700" fill="#302b38">生成</text>
+  <text x="356" y="428" class="sans" font-size="10.8" fill="#4a4152">学到的表示能还原成新内容</text>
+  <text x="356" y="446" class="sans" font-size="10.8" fill="#4a4152">比如：画一张不存在的猫</text>
+  <text x="356" y="472" class="mono" font-size="9.2" fill="#8a7a92">图像生成 · 视频生成 · 文本生成</text>
+
+  <rect x="640" y="356" width="288" height="136" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="660" y="380" class="mono" font-size="9.2" fill="#b48c82">结合强化学习</text>
+  <text x="660" y="404" class="serif" font-size="15" font-weight="700" fill="#302b38">决策</text>
+  <text x="660" y="428" class="sans" font-size="10.8" fill="#4a4152">强化学习 + 深度学习 = 深度强化学习</text>
+  <text x="660" y="446" class="sans" font-size="10.8" fill="#4a4152">比如：机器人怎么抓东西</text>
+  <text x="660" y="472" class="mono" font-size="9.2" fill="#8a7a92">机器人控制 · 游戏 AI · 对齐训练</text>
+</svg>

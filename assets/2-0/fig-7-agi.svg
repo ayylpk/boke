@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="568" viewBox="0 0 960 568" role="img" aria-label="图 7 窄 AI 与 AGI：专才与通才，以及通往 AGI 的几级台阶">
+  <title>图 7 窄 AI 与 AGI：专才与通才，以及通往 AGI 的几级台阶</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="568" rx="16" fill="#fdf9fb"/>
+
+  <!-- ===== 左上：窄 AI ===== -->
+  <rect x="32" y="28" width="438" height="250" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="62" class="mono" font-size="10" fill="#b48c82" letter-spacing="0.8">现在 · Narrow AI</text>
+  <text x="56" y="94" class="serif" font-size="19" font-weight="700" fill="#302b38">窄 AI：专才</text>
+  <text x="56" y="118" class="sans" font-size="11.5" fill="#4a4152">在某个狭窄任务上很强，能力边界训练时大致就定了</text>
+
+  <rect x="56" y="136" width="188" height="48" rx="10" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.1"/>
+  <text x="70" y="156" class="sans" font-size="11.5" font-weight="700" fill="#302b38">下棋程序</text>
+  <text x="70" y="172" class="sans" font-size="10" fill="#675473">只会下这一种棋</text>
+
+  <rect x="254" y="136" width="188" height="48" rx="10" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.1"/>
+  <text x="268" y="156" class="sans" font-size="11.5" font-weight="700" fill="#302b38">画图模型</text>
+  <text x="268" y="172" class="sans" font-size="10" fill="#675473">不会开车</text>
+
+  <rect x="56" y="194" width="188" height="48" rx="10" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1.1"/>
+  <text x="70" y="214" class="sans" font-size="11.5" font-weight="700" fill="#302b38">写代码的模型</text>
+  <text x="70" y="230" class="sans" font-size="10" fill="#675473">不会叠衣服</text>
+
+  <rect x="254" y="194" width="188" height="48" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.1"/>
+  <text x="268" y="214" class="sans" font-size="11.5" font-weight="700" fill="#302b38">对话模型 LLM</text>
+  <text x="268" y="230" class="sans" font-size="10" fill="#675473">只是“窄”得宽一些</text>
+
+  <text x="56" y="264" class="sans" font-size="10.5" fill="#675473">我们用到的所有 AI，包括 LLM，都还属于窄 AI。</text>
+
+  <!-- ===== 右上：AGI ===== -->
+  <rect x="490" y="28" width="438" height="250" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="514" y="62" class="mono" font-size="9.6" fill="#b48c82" letter-spacing="0.6">目标 · Artificial General Intelligence（AGI）</text>
+  <text x="514" y="94" class="serif" font-size="19" font-weight="700" fill="#302b38">AGI：通才</text>
+  <text x="514" y="118" class="sans" font-size="11.5" fill="#4a4152">像人一样在广泛任务上学习、迁移、推理</text>
+
+  <circle cx="522" cy="144" r="4" fill="#bfaef0"/>
+  <text x="536" y="148" class="sans" font-size="11.5" fill="#4a4152">处理没被专门训练过的新任务</text>
+  <circle cx="522" cy="176" r="4" fill="#8ed4da"/>
+  <text x="536" y="180" class="sans" font-size="11.5" fill="#4a4152">跨领域举一反三，自己学新技能</text>
+  <circle cx="522" cy="208" r="4" fill="#ffcd7c"/>
+  <text x="536" y="212" class="sans" font-size="11.5" fill="#4a4152">一个系统包揽各种任务，还能自己定目标</text>
+
+  <text x="514" y="246" class="sans" font-size="10.5" fill="#675473">目前没有统一定义，也没有公认的判定标准，尚未实现。</text>
+  <text x="514" y="264" class="sans" font-size="10.5" fill="#675473">主流路线：更大更多模态、Agent、世界模型、强化学习。</text>
+
+  <!-- ===== 下：台阶 ===== -->
+  <rect x="32" y="294" width="896" height="246" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="326" class="serif" font-size="17" font-weight="700" fill="#302b38">通往 AGI 的几级台阶</text>
+  <text x="56" y="348" class="sans" font-size="11" fill="#675473">大模型只是其中一级，不是终点；虚线表示尚未实现</text>
+
+  <line x1="56" y1="512" x2="904" y2="512" stroke="#d9cfdd" stroke-width="1.5"/>
+
+  <!-- step 1 -->
+  <rect x="85" y="472" width="120" height="40" rx="8" fill="#f1e9f7" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="145" y="446" text-anchor="middle" class="serif" font-size="12.5" font-weight="700" fill="#302b38">规则系统</text>
+  <text x="145" y="460" text-anchor="middle" class="mono" font-size="8.8" fill="#8a7a92">1950s–1980s</text>
+
+  <!-- step 2 -->
+  <rect x="219" y="458" width="120" height="54" rx="8" fill="#e3d7f1" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="279" y="432" text-anchor="middle" class="serif" font-size="12.5" font-weight="700" fill="#302b38">机器学习</text>
+  <text x="279" y="446" text-anchor="middle" class="mono" font-size="8.8" fill="#8a7a92">1980s 起</text>
+
+  <!-- step 3 -->
+  <rect x="353" y="444" width="120" height="68" rx="8" fill="#d2c0ee" stroke="#c9b4e8" stroke-width="1.2"/>
+  <text x="413" y="418" text-anchor="middle" class="serif" font-size="12.5" font-weight="700" fill="#302b38">深度学习</text>
+  <text x="413" y="432" text-anchor="middle" class="mono" font-size="8.8" fill="#8a7a92">2012 起</text>
+
+  <!-- step 4 -->
+  <rect x="487" y="430" width="120" height="82" rx="8" fill="#bfaef0" stroke="#ac97e6" stroke-width="1.2"/>
+  <text x="547" y="404" text-anchor="middle" class="serif" font-size="12.5" font-weight="700" fill="#302b38">大模型</text>
+  <text x="547" y="418" text-anchor="middle" class="mono" font-size="8.8" fill="#8a7a92">2020 起</text>
+
+  <!-- step 5 -->
+  <rect x="621" y="416" width="120" height="96" rx="8" fill="#8ed4da" stroke="#7bc6cc" stroke-width="1.2"/>
+  <text x="681" y="390" text-anchor="middle" class="serif" font-size="12.5" font-weight="700" fill="#302b38">Agent · 多模态</text>
+  <text x="681" y="404" text-anchor="middle" class="mono" font-size="8.8" fill="#8a7a92">现在</text>
+
+  <!-- step 6 虚线 -->
+  <rect x="755" y="402" width="120" height="110" rx="8" fill="#ffffff" stroke="#b48c82" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="815" y="376" text-anchor="middle" class="serif" font-size="12.5" font-weight="700" fill="#b48c82">AGI ?</text>
+  <text x="815" y="390" text-anchor="middle" class="mono" font-size="8.8" fill="#b48c82">尚未到达</text>
+  <text x="815" y="474" text-anchor="middle" class="serif" font-size="34" font-weight="700" fill="#b48c82">?</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="图 3 传统程序、传统机器学习与深度学习：谁负责找规律">
+  <title>图 3 传统程序、传统机器学习与深度学习：谁负责找规律</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b48c82"/></marker>
+  </defs>
+
+  <rect width="960" height="440" rx="16" fill="#fdf9fb"/>
+
+  <!-- ===== 01 传统程序 ===== -->
+  <rect x="36" y="28" width="280" height="384" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="58" class="mono" font-size="10" fill="#b48c82" letter-spacing="0.8">01 · 传统程序</text>
+  <text x="56" y="84" class="serif" font-size="16" font-weight="700" fill="#302b38">人写规则，机器执行</text>
+  <text x="56" y="102" class="sans" font-size="10.5" fill="#675473">规则和特征都靠人写</text>
+
+  <rect x="56" y="118" width="240" height="44" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="176" y="145" text-anchor="middle" class="sans" font-size="11" fill="#4a4152">输入：一封邮件</text>
+  <line x1="176" y1="164" x2="176" y2="182" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect x="56" y="186" width="240" height="44" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="176" y="213" text-anchor="middle" class="sans" font-size="11" fill="#4a4152">人写规则：如果…那么…</text>
+  <line x1="176" y1="232" x2="176" y2="250" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect x="56" y="254" width="240" height="44" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="176" y="281" text-anchor="middle" class="sans" font-size="11" fill="#4a4152">机器照着规则执行</text>
+  <line x1="176" y1="300" x2="176" y2="318" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect x="56" y="322" width="240" height="44" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="176" y="349" text-anchor="middle" class="sans" font-size="11" fill="#4a4152">输出：垃圾 / 正常</text>
+  <text x="176" y="396" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">只认写过的规则</text>
+
+  <!-- ===== 02 传统机器学习 ===== -->
+  <rect x="340" y="28" width="280" height="384" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="360" y="58" class="mono" font-size="10" fill="#b48c82" letter-spacing="0.8">02 · 传统机器学习</text>
+  <text x="360" y="84" class="serif" font-size="16" font-weight="700" fill="#302b38">人设计特征，模型学映射</text>
+  <text x="360" y="102" class="sans" font-size="10.5" fill="#675473">特征还得人来设计</text>
+
+  <rect x="360" y="118" width="240" height="44" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="480" y="145" text-anchor="middle" class="sans" font-size="11" fill="#4a4152">输入：原始邮件</text>
+  <line x1="480" y1="164" x2="480" y2="182" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect x="360" y="186" width="240" height="44" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="480" y="207" text-anchor="middle" class="sans" font-size="11" fill="#4a4152">人工特征工程</text>
+  <text x="480" y="222" text-anchor="middle" class="mono" font-size="8.8" fill="#8a7a92">词频 · 关键词 · 长度 …</text>
+  <line x1="480" y1="232" x2="480" y2="250" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect x="360" y="254" width="240" height="44" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="480" y="281" text-anchor="middle" class="sans" font-size="11" fill="#4a4152">模型学：特征 → 标签</text>
+  <line x1="480" y1="300" x2="480" y2="318" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect x="360" y="322" width="240" height="44" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="480" y="349" text-anchor="middle" class="sans" font-size="11" fill="#4a4152">输出：垃圾 / 正常</text>
+  <text x="480" y="396" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">特征好坏决定上限</text>
+
+  <!-- ===== 03 深度学习 ===== -->
+  <rect x="644" y="28" width="280" height="384" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="664" y="58" class="mono" font-size="10" fill="#b48c82" letter-spacing="0.8">03 · 深度学习</text>
+  <text x="664" y="84" class="serif" font-size="16" font-weight="700" fill="#302b38">连特征也自己学</text>
+  <text x="664" y="102" class="sans" font-size="10.5" fill="#675473">特征提取也进了模型</text>
+
+  <rect x="664" y="118" width="240" height="44" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="784" y="145" text-anchor="middle" class="sans" font-size="11" fill="#4a4152">输入：原始邮件 / 像素</text>
+  <line x1="784" y1="164" x2="784" y2="182" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect x="664" y="186" width="240" height="44" rx="10" fill="#1b1823"/>
+  <text x="784" y="206" text-anchor="middle" class="sans" font-size="11" fill="#f2edf9">神经网络逐层学表示</text>
+  <text x="784" y="221" text-anchor="middle" class="mono" font-size="8.8" fill="#9be3c4">层 1 → 层 2 → … → 层 N</text>
+  <line x1="784" y1="232" x2="784" y2="250" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect x="664" y="254" width="240" height="44" rx="10" fill="#1b1823"/>
+  <text x="784" y="274" text-anchor="middle" class="sans" font-size="11" fill="#f2edf9">高层组合出抽象表示</text>
+  <text x="784" y="289" text-anchor="middle" class="mono" font-size="8.8" fill="#b9b2c9">边缘 → 形状 → 物体</text>
+  <line x1="784" y1="300" x2="784" y2="318" stroke="#b48c82" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <rect x="664" y="322" width="240" height="44" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="784" y="349" text-anchor="middle" class="sans" font-size="11" fill="#4a4152">输出：垃圾 / 正常</text>
+  <text x="784" y="396" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">人只给数据和目标</text>
+</svg>
