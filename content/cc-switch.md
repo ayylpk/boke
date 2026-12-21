@@ -28,7 +28,7 @@ ChatGPT 桌面版默认直连 OpenAI。想让它走中转站或别的线路，�
 
 ## 第一步：下载 ChatGPT
 
-Windows 打开微软商店（Microsoft Store），搜索“ChatGPT”，选 OpenAI 发布的官方应用，下载并安装，登录账号。
+Windows 打开微软商店（Microsoft Store），搜索“ChatGPT”，选 OpenAI 发布的官方应用，下载并安装。装好先别登录，直接关掉窗口——走 API Key 或中转站时不需要登录 ChatGPT 账号；只有想用官方订阅账号时才需要登录。
 
 这一步装的是客户端，真正发出请求的是它；CC Switch 不改 ChatGPT 的功能，只改它的配置文件。如果你用的是 Codex CLI 而不是桌面版，后面的步骤完全一样——两者读的是同一套 `auth.json` 和 `config.toml`。
 
@@ -71,7 +71,7 @@ CC Switch 免费开源，官方渠道只有官网 `ccswitch.io` 和源码仓库 
 
 | 手里有什么 | 怎么加 | 要填什么 |
 | --- | --- | --- |
-| 官方账号（如 ChatGPT 订阅） | 预设 → 账号登录 | 登录授权，不用 API Key |
+| 官方账号（如 ChatGPT 订阅，可选） | 预设 → 账号登录 | 需要登录授权，不用 API Key；走 API Key 或中转站则不用登录 |
 | 官方 API 或模型厂商的 Key | 预设 → 模型厂商 | 多数预设只填 API Key |
 | 中转站（二手贩子） | 自定义配置 | 名称、API Key、请求地址、模型 |
 | 本机跑的模型（Ollama 等） | 预设 → 本地 | 先启动本地服务并下载模型，Key 填占位值 |
@@ -184,7 +184,7 @@ requires_openai_auth = true
 
 ## 一页速查
 
-1. 微软商店搜“ChatGPT”，安装并登录。
+1. 微软商店搜“ChatGPT”，安装（先别登录，关掉窗口）。
 2. 打开 `https://ccswitch.io/zh/`，按自己的系统下载 CC Switch。
 3. 左上角齿轮 → 设置 → 路由：开**路由总开关**、**在主页面显示本地路由开关**、**路由启用里的 Codex**。
 4. 回主页面，点图标栏左数第三个（ChatGPT 面板）。
