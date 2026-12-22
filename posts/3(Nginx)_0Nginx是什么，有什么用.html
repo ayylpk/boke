@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nginx 是什么，有什么用？ · 栈边札记</title>
+  <meta name="description" content="Nginx 是用 C 语言写的高性能 Web 服务器和反向代理服务器：2004 年开源，靠事件驱动和少量 worker 守住大量连接；在现在的开发部署中，它常被放在网站入口做反向代理、静态资源、域名与路径分流和负载均衡，也顺带处理限流、缓存、压缩、WebSocket 代理与日志。">
+  <meta property="og:title" content="Nginx 是什么，有什么用？">
+  <meta property="og:description" content="Nginx 是用 C 语言写的高性能 Web 服务器和反向代理服务器：2004 年开源，靠事件驱动和少量 worker 守住大量连接；在现在的开发部署中，它常被放在网站入口做反向代理、静态资源、域名与路径分流和负载均衡，也顺带处理限流、缓存、压缩、WebSocket 代理与日志。">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://www.sorasakihina.cn/posts/3(Nginx)_0Nginx%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%8C%E6%9C%89%E4%BB%80%E4%B9%88%E7%94%A8.html">
+    <link rel="alternate" type="application/rss+xml" title="栈边札记" href="https://www.sorasakihina.cn/rss.xml">
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=8">
+  <script src="../assets/reader.js?v=4" defer></script>
+</head>
+<body>
+<header class="bar frame">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="../assets/mark.svg" alt="">栈边札记</a>
+  <nav aria-label="主导航"><a href="../knowledge.html" aria-current="page">知识库</a><a href="../articles.html" >搜索</a><a href="../about.html" >关于</a></nav>
+  <div class="tools"><button type="button" class="hina-watch" aria-label="日奈的便笺" title="日奈的便笺" aria-haspopup="dialog"><img src="../assets/hina-sigil.svg" alt=""></button><select class="season" aria-label="季节主题"><option value="auto">自动</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select><button class="icon mode" aria-label="切换深色模式"></button></div>
+</header>
+<main class="inner frame reader"><article class="article-page" data-category="nginx">
+    <div class="crumb"><a href="../knowledge.html">知识库</a> / <a href="../category-stack.html">技术栈</a> / <a href="../category-nginx.html">Nginx</a>
+      <button class="article-seal" type="button" aria-haspopup="dialog" aria-label="日奈的便笺"><img src="../assets/hina.svg" alt=""></button>
+    </div>
+    <h1>Nginx 是什么，有什么用？</h1>
+    <p class="lede">Nginx 是用 C 语言写的高性能 Web 服务器和反向代理服务器：2004 年开源，靠事件驱动和少量 worker 守住大量连接；在现在的开发部署中，它常被放在网站入口做反向代理、静态资源、域名与路径分流和负载均衡，也顺带处理限流、缓存、压缩、WebSocket 代理与日志。</p>
+    <div class="meta"><span class="article-category-chip">概念</span><span>入门</span><time>2026-12-22</time><span>约 19 分钟</span><a href="../articles.html?tag=Nginx">#Nginx</a><a href="../articles.html?tag=%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86">#反向代理</a><a href="../articles.html?tag=%E9%9D%99%E6%80%81%E8%B5%84%E6%BA%90">#静态资源</a><a href="../articles.html?tag=%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1">#负载均衡</a><a href="../articles.html?tag=Web%20%E6%9C%8D%E5%8A%A1%E5%99%A8">#Web 服务器</a></div>
+    <div class="prose"><p>相信很多人都听说过或者见别人用过 Nginx，但是第一次接触它，往往是因为要配一句 <code>proxy_pass</code>。于是很容易把它理解成“转发器”，可是真放到一个网站里，事情就没那么简单。Nginx 通常同时干三件事：自己直接提供静态文件，代替后端接收动态请求，以及作为公网的唯一入口，处理统一证书、域名、限流和日志。</p>
+<p>一句话概括：<strong>Nginx</strong>（读作 “engine-x”）是一个用 C 语言写的高性能 Web 服务器，也是最常用的反向代理服务器之一。它由俄罗斯工程师 Igor Sysoev 开发，2004 年开源；如今大多数站点在应用前面都会放一层它。</p>
+<p>下面先讲它的诞生和为什么快，再讲它在现在的开发部署中最常被拿来做些什么，最后给一页速查。</p>
+<h2 id="part-1">诞生和背景</h2>
+<p>Nginx 是一个用 C 语言写的高性能 Web 服务器和反向代理服务器。它的诞生，源于一个很具体的问题：<strong>Apache 扛不住了</strong>。</p>
+<p>1999 年，工程师 Daniel Kegel 提出 <strong>C10K 问题</strong>：让 Web 服务器同时处理一万个并发连接。当时主流是 Apache，它的模型很直观——每个连接占一个进程或线程。连接少时没问题，连接一多，内存和上下文切换开销迅速膨胀，服务器撑不住。而 2000 年前后互联网流量正在爆发，这个短板越来越致命。</p>
+<p>Igor Sysoev 当时是俄罗斯门户网站 Rambler.ru 的系统管理员。公司 Apache 服务器在流量压力下越来越吃力，他在 2001 年先尝试写 Apache 模块（<code>mod_accel</code>，一个改进版的 <code>mod_proxy</code>）来缓解，很快意识到小修小补不够，得从头做一个新东西。</p>
+<p>2002 年春季，Igor 开始编写后来成为 Nginx 的代码。思路和 Apache 完全不同：<strong>事件驱动 + 异步非阻塞</strong>。不再为每个连接分配进程或线程，而是用一个事件循环管理大量连接——连接来了注册事件，有数据可读可写时才处理，没有就放着，不占额外资源。这让 Nginx 在同样硬件上能扛住远多于 Apache 的连接数，内存和 CPU 占用却保持可控。</p>
+<p>Nginx 最初是 Rambler 内部使用的工具。2003 年下半年，第一个可工作原型完成，开始在友好站点试部署。2004 年 10 月 4 日，Igor 以 2-clause BSD 许可证开源，选这天是有意的：当天是苏联发射第一颗人造卫星“斯普特尼克”号的 47 周年纪念日。</p>
+<p>开源后传播几乎全靠口碑。Igor 没花时间推广，文档也少，但系统管理员自己发现了它，然后互相分享。典型早期用法是：Nginx 放 Apache 前面，静态文件由 Nginx 直接返回，动态请求转给 Apache，后者压力就小很多。</p>
+<p>开源后头七年，Igor 几乎是唯一开发者，写了数十万行代码，把 Nginx 从 Web 服务器和反向代理逐步扩展出负载均衡、缓存、安全、内容加速等能力。2011 年 Nginx, Inc. 成立，做商业产品和企业支持。2019 年 F5 以约 6.7 亿美元收购 Nginx, Inc.。2022 年 Igor 宣布离开 F5/Nginx。</p>
+<p>可以看出，Nginx 的起点不是宏大愿景，而是一个系统管理员在真实流量压力下对 Apache 架构局限的直接回应。C10K 提出挑战，Igor 用事件驱动架构给出能落地的答案，然后把它开源了。</p>
+<p><a href="../assets/3-0/fig-1-event-loop.svg"><img src="../assets/3-0/fig-1-event-loop.svg" alt="图 1 传统的一连接一线程 与 Nginx 的事件驱动"></a></p>
+<h3>它为什么快：事件驱动 + master-worker</h3>
+<p>上面提到的“事件循环”，落到进程上长这样：</p>
+<p>Nginx 启动后有两类进程。<strong>master</strong> 进程读配置、管 worker；真正接请求的是若干 <strong>worker</strong> 进程。每个 worker 用一个事件循环，配合操作系统的 I/O 多路复用（Linux 上是 epoll，BSD/macOS 是 kqueue）同时盯着大量连接：哪条连接有数据可读或可写，就处理哪条；没数据时不会占着线程干等。worker 的数量一般设成 CPU 核数（<code>worker_processes auto</code>）。</p>
+<p>对比传统的一连接一线程：连接里大部分时间都在等数据，给每条连接养一个线程太浪费。Nginx 不为每条连接准备线程，所以上万条空闲的长连接（keep-alive）也占不了多少资源，这就是它能站在最前面扛连接的原因。</p>
+<p>还要说明一句：这不等于 Nginx 在所有事情上都更快。比业务逻辑、复杂查询、页面渲染，它不如应用服务器；它的长处是静态文件、代理转发和高并发连接。</p>
+<p>改完配置时，执行 <code>nginx -s reload</code> 就能平滑生效：master 拉起新的 worker 接手新请求，旧 worker 把自己已经接下的连接处理完再退出，不会一刀切断正在访问的用户。上线前则先用 <code>nginx -t</code> 检查配置语法。</p>
+<h2 id="part-2">在现在的开发部署中，Nginx 常用来做什么</h2>
+<p>在现在的开发部署中，Nginx 常用于反向代理、静态资源服务器、负载均衡、域名与路径分流、限流与访问控制、缓存与压缩、WebSocket 代理以及日志与观测性等内容。其中最常用也是最基础的就是<strong>反向代理、静态资源服务、域名与路径分流和负载均衡</strong>。</p>
+<p><a href="../assets/3-0/fig-2-use-cases.svg"><img src="../assets/3-0/fig-2-use-cases.svg" alt="图 2 Nginx 在入口层最常做的事"></a></p>
+<h3>反向代理</h3>
+<p><strong>反向代理</strong>就是让 Nginx 站在服务器前面，替后端应用接收请求并转发到对应的后端。浏览器以为自己在跟 Nginx 说话，实际真正干活的是后面的应用；Nginx 把请求转过去，再把响应带回来。</p>
+<p>配置只要一行 <code>proxy_pass</code> 指给后端：</p>
+<section class="snippet"><header>nginx<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-section">location</span> /api/ {
+    <span class="hljs-attribute">proxy_pass</span> http://127.0.0.1:8080;
+}
+</code></pre></section><p>代理的本质是“中间人”。但中间人站哪边，方向完全不同：</p>
+<ul>
+<li><strong>正向代理</strong>：站在客户端这边，代表客户端出网。比如公司出口代理、浏览器里配置的代理服务器：目标服务器看到的都是代理的 IP，不知道真实客户端。</li>
+<li><strong>反向代理</strong>：站在服务器这边，代表服务器接请求。客户端以为在跟服务器直接对话，其实先到的是 Nginx，Nginx 再转给后端。这样可以把真实的后端隐藏起来。</li>
+</ul>
+<p><a href="../assets/3-0/fig-3-proxy-direction.svg"><img src="../assets/3-0/fig-3-proxy-direction.svg" alt="图 3 正向代理与反向代理"></a></p>
+<p>它的意义不在“转发”这个动作本身，而在于把公网入口收口到一层：后端不暴露、证书集中配、静态文件和动态请求分开、以后加负载均衡也不用动客户端。</p>
+<h3>静态资源服务</h3>
+<p><strong>静态资源服务</strong>，就是 Nginx 自己直接从磁盘读文件返回给浏览器，不经过后端应用。CSS、JS、图片、字体、视频、下载文件，都属于这一类。</p>
+<p>什么是静态资源？静态资源指内容不依赖请求参数、不需要后端计算的文件。同一个 URL，谁来请求、什么时候请求，返回的都是磁盘上同一个文件。典型的就是 <code>.css</code>、<code>.js</code>、<code>.jpg</code>、<code>.png</code>、<code>.mp3</code>、<code>.mp4</code>、安装包、压缩包等。</p>
+<p>对应的，动态请求是内容要靠后端算出来的，比如 <code>/api/posts</code>、<code>/search?q=...</code>、登录后的个人页面。这类请求得转给后端。</p>
+<p>Nginx 自己读磁盘把 CSS、JS、图片直接返回，不绕后端。配置上把 <code>root</code>（或 <code>alias</code>）指到放文件的目录即可；单页应用刷新子路由会 404，就用 <code>try_files</code> 把找不到的路径回退到 <code>index.html</code>：</p>
+<section class="snippet"><header>nginx<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-section">location</span> / {
+    <span class="hljs-attribute">root</span> /var/www/site;
+    <span class="hljs-attribute">try_files</span> <span class="hljs-variable">$uri</span> <span class="hljs-variable">$uri</span>/ /index.html;
+}
+</code></pre></section><p>它的价值是<strong>动静分离</strong>——静态文件不占后端资源，配合缓存和压缩，响应快速、节省带宽，后端只专心处理动态业务。</p>
+<h3>域名与路径分流</h3>
+<p>这是一种把不同域名、不同路径的请求分给不同后端的做法。Nginx 对外只有一个 80/443 入口，但内部可以按 <code>server_name</code> 区分域名、按 <code>location</code> 区分路径，把流量分流到不同项目或服务。</p>
+<p>同一个 443 端口，Nginx 看请求头里的 <code>Host</code>：<code>blog.example.com</code> 转给博客后端，<code>admin.example.com</code> 转给后台后端。客户端无感，对外只露一个入口。</p>
+<p>同一个域名下，<code>/api/</code> 走业务后端，<code>/admin/</code> 走管理后端，<code>/static/</code> 由 Nginx 直接返回静态文件。</p>
+<p><a href="../assets/3-0/fig-4-host-path-routing.svg"><img src="../assets/3-0/fig-4-host-path-routing.svg" alt="图 4 按域名与路径分流"></a></p>
+<p>所以域名与路径分流是一种“统一入口、内部分流”的做法：公网只开一层 80/443，证书、日志、限流集中配一遍；内部按域名或路径把请求交给对应后端。小团队常拿它当多项目的总入口，以后加新项目，只要加一个 <code>server</code> 或 <code>location</code>，不用动客户端。</p>
+<h3>负载均衡</h3>
+<p><strong>负载均衡</strong>就是：后端有多台实例时，Nginx 按某种策略把请求分给它们，避免一台扛全部。对外还是一个入口，对内是一组后端。</p>
+<p>配置上用一个 <code>upstream</code> 块把几台后端编成一组，再让 <code>proxy_pass</code> 指向这组名字：</p>
+<section class="snippet"><header>nginx<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-section">upstream</span> app_cluster {
+    <span class="hljs-attribute">server</span> <span class="hljs-number">10.0.0.11:8080</span>;
+    <span class="hljs-attribute">server</span> <span class="hljs-number">10.0.0.12:8080</span> weight=<span class="hljs-number">2</span>;
+    <span class="hljs-attribute">server</span> <span class="hljs-number">10.0.0.13:8080</span>;
+}
+
+<span class="hljs-section">location</span> / {
+    <span class="hljs-attribute">proxy_pass</span> http://app_cluster;
+}
+</code></pre></section><p>常见的分配方式有四种：</p>
+<ul>
+<li><strong>轮询</strong>（默认）：按顺序一台一台来，适合各台配置差不多、请求耗时也差不多的情况。</li>
+<li><strong>权重</strong>（<code>weight</code>）：按比例分，机器配置高的多分一点；上面 <code>10.0.0.12</code> 的 <code>weight=2</code>，就是它分到的请求是其他机器的两倍。</li>
+<li><strong>最少连接</strong>（<code>least_conn</code>）：谁手上当前的连接少就分给谁，适合请求耗时长短不一的场景。</li>
+<li><strong>IP 哈希</strong>（<code>ip_hash</code>）：同一个客户端 IP 总落到同一台后端，用来把会话“粘”在一台机器上。</li>
+</ul>
+<p><a href="../assets/3-0/fig-5-load-balancing.svg"><img src="../assets/3-0/fig-5-load-balancing.svg" alt="图 5 一台入口，多台后端与常见分配策略"></a></p>
+<p>开源版带被动健康检查：某台后端在 <code>fail_timeout</code>（默认 10 秒）内失败达到 <code>max_fails</code>（默认 1 次），接下来一个 <code>fail_timeout</code> 里就不再分给它，之后重新尝试；主动定期探活的健康检查属于 NGINX Plus。</p>
+<p>还要注意会话问题：默认轮询下，同一个用户的两次请求可能落到两台机器上。如果登录态放在单机内存里，就会出现“刚登录又掉线”。要么用 <code>ip_hash</code>，要么把 Session 放到 Redis 这类共享存储里——后者更常用。</p>
+<h3>限流与访问控制</h3>
+<p>限流和访问控制是入口层最划算的事：请求还没到后端就被挡住，后端省力。</p>
+<p>限流分两种。一种是限制请求速率：<code>limit_req_zone</code> 定义“按什么计数、允许多少”，再用 <code>limit_req</code> 启用。比如按客户端 IP 每分钟 12 次，允许突发 8 个：</p>
+<section class="snippet"><header>nginx<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-attribute">limit_req_zone</span> <span class="hljs-variable">$binary_remote_addr</span> zone=api_limit:<span class="hljs-number">10m</span> rate=12r/m;
+
+<span class="hljs-section">location</span> /api/ {
+    <span class="hljs-attribute">limit_req</span> zone=api_limit burst=<span class="hljs-number">8</span> nodelay;
+    <span class="hljs-attribute">limit_req_status</span> <span class="hljs-number">429</span>;
+    <span class="hljs-attribute">proxy_pass</span> http://127.0.0.1:8080;
+}
+</code></pre></section><p>超出速率、又超出 <code>burst</code> 的请求默认返回 503，上面的 <code>limit_req_status 429</code> 把它改成 429（Too Many Requests）。另一种是限制并发连接数（<code>limit_conn</code>），控制同一个 IP 同时最多保持几条连接，常用于下载站或防止单个 IP 占满连接数。</p>
+<p>访问控制则更简单：<code>allow</code> / <code>deny</code> 按 IP 放行或拒绝（比如后台只允许公司出口 IP）；<code>auth_basic</code> 可以给页面加一层 HTTP 基本认证；再配一条 <code>location</code>，把对 <code>.git</code>、<code>.env</code> 这类敏感路径的请求直接 <code>return 404</code>。</p>
+<h3>缓存与压缩</h3>
+<p>两者都是为了让响应更快、更省带宽。</p>
+<p><strong>压缩</strong>：浏览器请求头带 <code>Accept-Encoding: gzip</code> 时，Nginx 把 HTML、CSS、JS、JSON 这类文本压小再发，配置就一行 <code>gzip on;</code>（还有 <code>gzip_types</code> 指定哪些类型）。也可以用 <code>gzip_static</code> 直接发提前压好的 <code>.gz</code> 文件。图片和视频本身已经压缩过，不必再 gzip。</p>
+<p><strong>缓存</strong>：一层是代理缓存（<code>proxy_cache</code>），把后端的响应暂存在 Nginx 本地，下次相同请求直接由 Nginx 返回，不再打扰后端；另一层是浏览器缓存，靠 <code>Cache-Control</code> / <code>Expires</code> 响应头，让浏览器把静态资源存在自己那边，下次连请求都不发。带登录态或个人信息的接口要谨慎缓存，别把 A 用户看到的内容发给了 B。</p>
+<h3>WebSocket 代理</h3>
+<p>WebSocket 先走一次 HTTP 升级（<code>Upgrade: websocket</code>），升级完成后是一条长连接。Nginx 默认按普通 HTTP 转发，所以要把升级头带上，并让上游也用 HTTP/1.1：</p>
+<section class="snippet"><header>nginx<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-section">location</span> /ws/ {
+    <span class="hljs-attribute">proxy_pass</span> http://127.0.0.1:8766;
+    <span class="hljs-attribute">proxy_http_version</span> <span class="hljs-number">1</span>.<span class="hljs-number">1</span>;
+    <span class="hljs-attribute">proxy_set_header</span> Upgrade <span class="hljs-variable">$http_upgrade</span>;
+    <span class="hljs-attribute">proxy_set_header</span> Connection <span class="hljs-string">&quot;upgrade&quot;</span>;
+}
+</code></pre></section><p>再视情况调大 <code>proxy_read_timeout</code>（默认 60 秒没数据就会断开），避免长连接空闲时被提前掐断。聊天室、实时通知、协同编辑这些 WebSocket 服务放在 Nginx 后面，就靠这几行。</p>
+<h3>日志与观测</h3>
+<p>所有请求都先过 Nginx，所以它天然适合记录入口日志。默认的访问日志（<code>access_log</code>）会记下客户端 IP、时间、请求方法、路径、状态码、响应字节数、来源页和 User-Agent；也可以用 <code>log_format</code> 自定义格式，或者把日志交给 syslog 和日志采集系统。</p>
+<p>常见用法：按状态码和路径统计 404、5xx；用 <code>$request_time</code> 找慢接口；给每个请求带上 <code>$request_id</code>（通过 <code>proxy_set_header X-Request-ID $request_id</code> 传给后端），让 Nginx 日志和后端日志能对上同一条请求；线上出问题先看 <code>error_log</code>。</p>
+<h3>还能做什么</h3>
+<p>除了 HTTP，Nginx 还能做 TCP/UDP 四层代理（<code>stream</code> 模块）、邮件代理（IMAP、POP3、SMTP）；配合 OpenResty（Lua）或 njs 也能在 Nginx 里写一点轻量逻辑。这些不是入门首先要用的，知道它不只管 HTTP 就够了。</p>
+<h2 id="part-3">用 Nginx 之前要弄清的几个问题</h2>
+<ol>
+<li><strong>它不只是反向代理。</strong> Nginx 自己就是 Web 服务器，能直接提供静态站点；反向代理、负载均衡只是它最常用的两个功能。</li>
+<li><strong>它不执行业务代码。</strong> 查库、算价、渲染页面都不是它的事；想在 Nginx 里写脚本要额外装 Lua 或 njs 这类扩展，不要拿配置去替代业务代码。</li>
+<li><strong>它和 Apache 不是简单的谁淘汰谁。</strong> Nginx 胜在高并发连接、静态文件和代理转发；Apache 的模块生态、<code>.htaccess</code> 等仍有使用场景。历史上常见的做法就是 Nginx 站在 Apache 前面：静态文件 Nginx 发，动态请求转给后面的 Apache（现在更多是转给 Node、Java、Python）。</li>
+<li><strong>不是所有场景都非得用。</strong> 本地开发时用 <code>npm run dev</code> 起的 Vite、直接暴露端口的 FastAPI 也能跑；到生产环境，需要统一入口、HTTPS、多服务分流、负载均衡时，它才显出价值。</li>
+<li><strong>配置别写太绕。</strong> “匹配 + 转发”是 Nginx 的本职，规则写得越复杂越难排查；复杂逻辑放代码里，Nginx 只做它擅长的事。</li>
+</ol>
+<h2 id="part-4">一页速查</h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>答案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是什么</td>
+<td>用 C 语言写的高性能 HTTP Web 服务器和反向代理服务器，也能做内容缓存、负载均衡、TCP/UDP 代理和邮件代理</td>
+</tr>
+<tr>
+<td>来历</td>
+<td>读作 “engine-x”；Igor Sysoev 2002 年开始开发，2004-10-04 首次公开发布；2-clause BSD 开源；2011 年 Nginx, Inc. 成立，2019 年被 F5 以约 6.7 亿美元收购</td>
+</tr>
+<tr>
+<td>为什么快</td>
+<td>事件驱动 + 异步非阻塞 + I/O 多路复用（epoll / kqueue）；master 管 worker，少量 worker 守大量连接</td>
+</tr>
+<tr>
+<td>常用用途</td>
+<td>反向代理、静态资源服务、域名与路径分流、负载均衡</td>
+</tr>
+<tr>
+<td>其他用途</td>
+<td>限流与访问控制、缓存与压缩、WebSocket 代理、日志与观测</td>
+</tr>
+<tr>
+<td>反向代理</td>
+<td><code>proxy_pass</code> 把请求转给后端；正向代理替客户端出网，方向别反</td>
+</tr>
+<tr>
+<td>静态资源</td>
+<td><code>root</code> / <code>alias</code> 直接读磁盘；单页应用用 <code>try_files</code> 回退到 <code>index.html</code></td>
+</tr>
+<tr>
+<td>域名路径</td>
+<td><code>server_name</code> 分域名，<code>location</code> 分路径</td>
+</tr>
+<tr>
+<td>负载均衡</td>
+<td><code>upstream</code> 编组，常用轮询、<code>weight</code>、<code>least_conn</code>、<code>ip_hash</code>；开源版只有被动健康检查</td>
+</tr>
+<tr>
+<td>常用指令</td>
+<td><code>nginx -t</code> 检查配置；<code>nginx -s reload</code> 平滑重载；<code>nginx -s quit</code> / <code>stop</code> 停止；<code>nginx -v</code> 看版本</td>
+</tr>
+<tr>
+<td>边界</td>
+<td>管入口的转发、加密、分流和静态文件，不写业务代码</td>
+</tr>
+</tbody>
+</table>
+<p>下一篇开始，按功能一个一个来：每一篇只讲一个功能，配一份能跑起来的配置和验证方法。</p>
+</div>
+    <nav class="pager" aria-label="继续阅读"><a href="../category-nginx.html">Nginx分类</a><a href="../articles.html">全部文章 →</a></nav>
+  </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">诞生和背景</a><a href="#part-2">在现在的开发部署中，Nginx 常用来做什么</a><a href="#part-3">用 Nginx 之前要弄清的几个问题</a><a href="#part-4">一页速查</a></details></main>
+<footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
+<dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">
+  <form method="dialog"><button class="hina-close" aria-label="关闭">×</button></form>
+  <img width="130" src="../assets/hina.svg" alt="空崎日奈">
+  <h2 id="greeting">辛苦了，老师。</h2><p>忙里也要记得喝口茶。剩下的代码，明天再一起慢慢看吧。</p><small>—— 空崎日奈</small>
+</dialog>
+
+</body>
+</html>

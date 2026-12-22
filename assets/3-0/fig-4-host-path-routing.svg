@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" role="img" aria-label="图 4 一个入口，按域名和路径分流">
+  <title>图 4 一个入口，按域名和路径分流</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="580" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="48" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">一个入口，按域名和路径分流</text>
+  <text x="480" y="72" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">同一个 443 端口先按 Host 找 server，再在 server 里按路径找 location</text>
+
+  <!-- 两个请求 -->
+  <rect x="100" y="92" width="340" height="52" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.3"/>
+  <text x="118" y="113" class="mono" font-size="11" fill="#302b38">Host: blog.example.com</text>
+  <text x="118" y="132" class="mono" font-size="11" fill="#675473">GET /api/users</text>
+
+  <rect x="520" y="92" width="340" height="52" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.3"/>
+  <text x="538" y="113" class="mono" font-size="11" fill="#302b38">Host: admin.example.com</text>
+  <text x="538" y="132" class="mono" font-size="11" fill="#675473">GET /dashboard</text>
+
+  <!-- 箭头：请求 → Nginx -->
+  <line x1="270" y1="144" x2="420" y2="174" stroke="#675473" stroke-width="1.6"/>
+  <path d="M426 175l-8.5-2.7 1.7-7.8z" fill="#675473"/>
+  <line x1="690" y1="144" x2="540" y2="174" stroke="#675473" stroke-width="1.6"/>
+  <path d="M534 175l6.8-10.5 1.7 7.8z" fill="#675473"/>
+
+  <!-- Nginx -->
+  <rect x="350" y="176" width="260" height="66" rx="12" fill="#f4ecf5" stroke="#c9b7cf" stroke-width="1.5"/>
+  <text x="480" y="204" text-anchor="middle" class="serif" font-size="17" font-weight="700" fill="#302b38">Nginx :443</text>
+  <text x="480" y="226" text-anchor="middle" class="sans" font-size="11.5" fill="#675473">看 Host 选 server_name</text>
+
+  <!-- 箭头：Nginx → 两个 server -->
+  <line x1="450" y1="242" x2="292" y2="266" stroke="#675473" stroke-width="1.6"/>
+  <path d="M286 268l9-2.3-1.6-7.8z" fill="#675473"/>
+  <line x1="510" y1="242" x2="668" y2="266" stroke="#675473" stroke-width="1.6"/>
+  <path d="M674 268l-7.4-10.1 7.8-1.6z" fill="#675473"/>
+
+  <!-- 两个 server 块 -->
+  <rect x="100" y="270" width="340" height="58" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="270" y="295" text-anchor="middle" class="mono" font-size="11.5" fill="#302b38">server_name blog.example.com;</text>
+  <text x="270" y="314" text-anchor="middle" class="sans" font-size="11.5" fill="#675473">命中博客的 server 块</text>
+
+  <rect x="520" y="270" width="340" height="58" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="690" y="295" text-anchor="middle" class="mono" font-size="11.5" fill="#302b38">server_name admin.example.com;</text>
+  <text x="690" y="314" text-anchor="middle" class="sans" font-size="11.5" fill="#675473">命中后台的 server 块</text>
+
+  <!-- 箭头：server → location 结果 -->
+  <line x1="230" y1="328" x2="198" y2="354" stroke="#675473" stroke-width="1.6"/>
+  <path d="M194 358l8.9-3.5-3.4-7.2z" fill="#675473"/>
+  <line x1="310" y1="328" x2="470" y2="354" stroke="#675473" stroke-width="1.6"/>
+  <path d="M476 358l-7.8-6.7 5.6-5.8z" fill="#675473"/>
+  <line x1="730" y1="328" x2="762" y2="354" stroke="#675473" stroke-width="1.6"/>
+  <path d="M766 358l-9.2-5.8 5.6-5.7z" fill="#675473"/>
+
+  <!-- 结果卡 -->
+  <rect x="64" y="358" width="260" height="86" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="82" y="382" class="mono" font-size="11" fill="#302b38">location /api/</text>
+  <text x="82" y="402" class="mono" font-size="11" fill="#a46b5e">proxy_pass 127.0.0.1:8080;</text>
+  <text x="82" y="425" class="sans" font-size="11" fill="#675473">→ 业务后端</text>
+
+  <rect x="350" y="358" width="260" height="86" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="368" y="382" class="mono" font-size="11" fill="#302b38">location /</text>
+  <text x="368" y="402" class="mono" font-size="11" fill="#a46b5e">root /var/www/site;</text>
+  <text x="368" y="425" class="sans" font-size="11" fill="#675473">→ 返回静态文件</text>
+
+  <rect x="636" y="358" width="260" height="86" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="654" y="382" class="mono" font-size="11" fill="#302b38">location /</text>
+  <text x="654" y="402" class="mono" font-size="11" fill="#a46b5e">proxy_pass 127.0.0.1:8081;</text>
+  <text x="654" y="425" class="sans" font-size="11" fill="#675473">→ 管理后台</text>
+
+  <!-- 底栏 -->
+  <rect x="36" y="466" width="888" height="82" rx="13" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="58" y="497" class="sans" font-size="12.5" fill="#675473"><tspan font-weight="700" fill="#302b38">先 Host 后路径：</tspan>同一个 443 端口上的多个域名靠 <tspan class="mono" font-size="11.5">server_name</tspan> 区分，同一个域名下的不同路径靠 <tspan class="mono" font-size="11.5">location</tspan> 区分</text>
+  <text x="58" y="526" class="sans" font-size="11.5" fill="#8a7a92">加一个项目，只要加一个 server 或 location，不用动客户端；改完 nginx -t 检查、nginx -s reload 生效</text>
+</svg>
