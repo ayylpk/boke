@@ -74,6 +74,7 @@ const paths = {
   algorithms:'M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 8v4M5 16v-4h14v4',
   stack:'M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
   redis:'M4 7c0-2 4-4 8-4s8 2 8 4-4 4-8 4-8 2-8 4 4 4 8 4 8-2 8-4M4 7v10c0 2 4 4 8 4s8-2 8-4V7M4 12c0 2 4 4 8 4s8-2 8-4',
+  nginx:'M3 12h6M9 12 21 6M9 12h12M9 12l12 6',
   ai:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8ZM18.5 15.5l.7 2 2 1-2 1-.7 2-.7-2-2-1 2-1Z',
   projects:'M2 6h8l2 3h10v11H2ZM7 13l2 2-2 2m5 0h4',
   other:'M5 12h.01M12 12h.01M19 12h.01',
@@ -137,6 +138,16 @@ const drawings = {
     <circle cx="60" cy="39" r="10" fill="#fff8ec"/>
     <path d="M60 35v10m0 0v8m0-5h6" stroke-width="3.2"/>
     <path d="M30 25h9M26 42h7m76 10h8M91 70h7" stroke="#fff5e4" stroke-width="3"/>`,
+  nginx:`<rect x="8" y="38" width="30" height="24" rx="5" fill="#fff5d6"/>
+    <path d="M8 45h30M13 52h16M13 58h9" stroke-width="2"/>
+    <path d="M42 50h11" stroke-width="2.6"/><path d="M56 50l-6-3.4v6.8Z" fill="#3d3650" stroke="none"/>
+    <path d="M58 88V50a13 13 0 0 1 26 0v38Z" fill="#bfaef0"/>
+    <path d="M66 88V52a5 5 0 0 1 10 0v36Z" fill="#fff8ec"/>
+    <circle cx="77" cy="68" r="2.2" fill="#3d3650" stroke="none"/>
+    <path d="M88 54 100 30M88 54h12M88 54l12 24" fill="none" stroke-width="2.4"/>
+    <rect x="102" y="21" width="20" height="16" rx="4" fill="#ffcd7c"/>
+    <rect x="102" y="46" width="20" height="16" rx="4" fill="#8ed4da"/>
+    <rect x="102" y="71" width="20" height="16" rx="4" fill="#ffb3a7"/>`,
   ai:`<path d="M60 30V15" stroke-width="2.8"/><circle cx="60" cy="10" r="5" fill="#ffcd7c"/>
     <rect x="33" y="29" width="58" height="48" rx="15" fill="#bfaef0"/>
     <rect x="22" y="43" width="9" height="19" rx="4" fill="#ffb3a7"/><rect x="93" y="43" width="9" height="19" rx="4" fill="#ffb3a7"/>

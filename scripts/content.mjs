@@ -5,10 +5,10 @@ import { parse } from 'yaml';
 
 export const categories = {
   'computer-basics': '计算机基础', c:'C 语言', java:'Java', python:'Python',
-  algorithms:'数据结构与算法', ai:'AI 概念', stack:'技术栈', redis:'Redis', projects:'项目实践', other:'其他'
+  algorithms:'数据结构与算法', ai:'AI 概念', stack:'技术栈', redis:'Redis', nginx:'Nginx', projects:'项目实践', other:'其他'
 };
 // 大类下按技术方向细分：父分类仍可有自己的文章，子分类各自有分类页
-export const subcategories = { stack: ['redis'] };
+export const subcategories = { stack: ['redis', 'nginx'] };
 export const inCategory = (category, key) => category === key || (subcategories[key] || []).includes(category);
 export const parentCategory = key => Object.keys(subcategories).find(parent => subcategories[parent].includes(key));
 export const levels = ['入门','基础','进阶','实战'];
