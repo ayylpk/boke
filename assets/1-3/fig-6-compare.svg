@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="图 6 RDB 与 AOF 对比与选型">
+  <title>图 6 RDB 与 AOF 对比与选型</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="540" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">RDB 与 AOF 怎么选</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">官方建议两个都开：AOF 保数据，RDB 做备份和快速重启；同时开启时，启动只加载 AOF</text>
+
+  <!-- RDB -->
+  <rect x="36" y="96" width="432" height="304" rx="13" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="58" y="136" class="serif" font-size="19" font-weight="700" fill="#302b38">RDB</text>
+  <rect x="112" y="116" width="60" height="26" rx="13" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.1"/>
+  <text x="142" y="133" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">快照</text>
+
+  <text x="58" y="174" class="sans" font-size="11" font-weight="700" fill="#2f7a57">优点</text>
+  <circle cx="64" cy="195" r="3.2" fill="#2f7a57"/><text x="76" y="199" class="sans" font-size="11.5" fill="#4a4152">文件小：二进制 + LZF 压缩</text>
+  <circle cx="64" cy="219" r="3.2" fill="#2f7a57"/><text x="76" y="223" class="sans" font-size="11.5" fill="#4a4152">恢复快：整份反序列化，不重放命令</text>
+  <circle cx="64" cy="243" r="3.2" fill="#2f7a57"/><text x="76" y="247" class="sans" font-size="11.5" fill="#4a4152">适合冷备、灾备、主从全量同步</text>
+
+  <text x="58" y="282" class="sans" font-size="11" font-weight="700" fill="#a46b5e">代价</text>
+  <circle cx="64" cy="303" r="3.2" fill="#a46b5e"/><text x="76" y="307" class="sans" font-size="11.5" fill="#4a4152">两次快照之间的写入会丢（分钟到小时级）</text>
+  <circle cx="64" cy="327" r="3.2" fill="#a46b5e"/><text x="76" y="331" class="sans" font-size="11.5" fill="#4a4152">fork 阻塞主线程，内存越大越久</text>
+  <circle cx="64" cy="351" r="3.2" fill="#a46b5e"/><text x="76" y="355" class="sans" font-size="11.5" fill="#4a4152">COW 可能让内存接近翻倍</text>
+
+  <!-- AOF -->
+  <rect x="492" y="96" width="432" height="304" rx="13" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="514" y="136" class="serif" font-size="19" font-weight="700" fill="#302b38">AOF</text>
+  <rect x="568" y="116" width="74" height="26" rx="13" fill="#ffffff" stroke="#d8c6da" stroke-width="1.1"/>
+  <text x="605" y="133" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">命令日志</text>
+
+  <text x="514" y="174" class="sans" font-size="11" font-weight="700" fill="#2f7a57">优点</text>
+  <circle cx="520" cy="195" r="3.2" fill="#2f7a57"/><text x="532" y="199" class="sans" font-size="11.5" fill="#4a4152">完整性高：everysec 最多丢约 1 秒</text>
+  <circle cx="520" cy="219" r="3.2" fill="#2f7a57"/><text x="532" y="223" class="sans" font-size="11.5" fill="#4a4152">追加写；尾部写坏了能 redis-check-aof 修</text>
+  <circle cx="520" cy="243" r="3.2" fill="#2f7a57"/><text x="532" y="247" class="sans" font-size="11.5" fill="#4a4152">重写后只留最少命令，日志不会无限胖</text>
+
+  <text x="514" y="282" class="sans" font-size="11" font-weight="700" fill="#a46b5e">代价</text>
+  <circle cx="520" cy="303" r="3.2" fill="#a46b5e"/><text x="532" y="307" class="sans" font-size="11.5" fill="#4a4152">文件大，加载要逐条重放（慢）</text>
+  <circle cx="520" cy="327" r="3.2" fill="#a46b5e"/><text x="532" y="331" class="sans" font-size="11.5" fill="#4a4152">重写同样 fork + COW，6.x 前还有缓冲区</text>
+  <circle cx="520" cy="351" r="3.2" fill="#a46b5e"/><text x="532" y="355" class="sans" font-size="11.5" fill="#4a4152">默认关闭，要 appendonly yes 才生效</text>
+
+  <!-- 底栏 -->
+  <rect x="36" y="416" width="888" height="98" rx="13" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="58" y="446" class="sans" font-size="13" fill="#675473"><tspan font-weight="700" fill="#302b38">同时开启时：</tspan>启动只加载 AOF（dump.rdb 不加载）；只有 appendonly no 时才加载 RDB</text>
+  <text x="58" y="474" class="sans" font-size="11.5" fill="#4a4152">生产配置：<tspan class="mono" font-size="10.5" fill="#a46b5e">appendonly yes</tspan> · <tspan class="mono" font-size="10.5" fill="#a46b5e">appendfsync everysec</tspan> · <tspan class="mono" font-size="10.5" fill="#a46b5e">aof-use-rdb-preamble yes</tspan>；save 规则显式写死</text>
+  <text x="58" y="496" class="sans" font-size="10.5" fill="#8a7a92">持久化 ≠ 备份：RDB 文件要定期拷到别的机器或对象存储；AOF 尾部截断默认会尽量加载并告警</text>
+</svg>

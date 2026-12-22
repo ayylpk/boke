@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 5 混合持久化的文件结构：单文件与 7.0 多文件">
+  <title>图 5 混合持久化的文件结构：单文件与 7.0 多文件</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">混合持久化：RDB 基准 + 增量命令</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">aof-use-rdb-preamble yes（4.0 引入，5.0 起默认）：重写出来的 AOF，前半段是 RDB 格式的全量数据，后半段是增量命令</text>
+
+  <!-- 4.x - 6.x -->
+  <rect x="36" y="96" width="888" height="164" rx="13" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="58" y="126" class="sans" font-size="13" font-weight="700" fill="#302b38">4.0 – 6.2：一个文件 appendonly.aof</text>
+  <text x="902" y="126" text-anchor="end" class="mono" font-size="9.5" fill="#b48c82">RDB 前导 + 命令后缀</text>
+
+  <rect x="56" y="144" width="460" height="64" rx="10" fill="#f4ecf5" stroke="#c9b7cf" stroke-width="1.4"/>
+  <text x="286" y="172" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#302b38">RDB 格式的全量数据</text>
+  <text x="286" y="192" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">重写那一刻的内存快照 · 加载时直接反序列化（快）</text>
+
+  <rect x="516" y="144" width="388" height="64" rx="10" fill="#ffe4d6" stroke="#e6b8a2" stroke-width="1.4"/>
+  <text x="710" y="172" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#6b473a">增量命令（RESP）</text>
+  <text x="710" y="192" text-anchor="middle" class="sans" font-size="10.5" fill="#8a6a55">重写期间 + 之后的新命令 · 逐条重放（量少）</text>
+
+  <text x="58" y="238" class="sans" font-size="11" fill="#675473">重写时子进程先写前半段 RDB 快照；重写期间的新命令先攒着，写完再补到文件尾部（4.x–6.x 攒在重写缓冲区里）</text>
+
+  <!-- 7.0+ -->
+  <rect x="36" y="274" width="888" height="256" rx="13" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="58" y="304" class="sans" font-size="13" font-weight="700" fill="#302b38">7.0 起：目录 appendonlydir/ 下的多份文件</text>
+  <text x="902" y="304" text-anchor="end" class="mono" font-size="9.5" fill="#b48c82">全部由 manifest 管理</text>
+
+  <!-- 文件 -->
+  <rect x="56" y="320" width="396" height="42" rx="9" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="70" y="338" class="mono" font-size="9.8" fill="#302b38">appendonly.aof.manifest</text>
+  <text x="70" y="354" class="sans" font-size="9.5" fill="#8a7a92">清单：有哪些文件、按什么顺序加载</text>
+
+  <rect x="56" y="370" width="396" height="42" rx="9" fill="#f4ecf5" stroke="#c9b7cf" stroke-width="1.3"/>
+  <text x="70" y="388" class="mono" font-size="9.8" fill="#302b38">appendonly.aof.1.base.rdb</text>
+  <text x="70" y="404" class="sans" font-size="9.5" fill="#675473">基准文件：RDB 格式的全量数据</text>
+
+  <rect x="56" y="420" width="396" height="42" rx="9" fill="#ffe4d6" stroke="#e6b8a2" stroke-width="1.3"/>
+  <text x="70" y="438" class="mono" font-size="9.8" fill="#6b473a">appendonly.aof.1.incr.aof</text>
+  <text x="70" y="454" class="sans" font-size="9.5" fill="#8a6a55">增量文件：RESP 格式的增量命令</text>
+
+  <!-- 加载顺序 -->
+  <rect x="476" y="320" width="428" height="36" rx="9" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="492" y="343" class="sans" font-size="10.5" fill="#4a4152">① 读 manifest：知道有哪些文件、按什么顺序</text>
+
+  <line x1="690" y1="358" x2="690" y2="364" stroke="#675473" stroke-width="1.4"/>
+  <polygon points="690,372 686,364 694,364" fill="#675473"/>
+
+  <rect x="476" y="372" width="428" height="36" rx="9" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="492" y="395" class="sans" font-size="10.5" fill="#4a4152">② 加载 base.rdb：反序列化出全量快照</text>
+
+  <line x1="690" y1="410" x2="690" y2="416" stroke="#675473" stroke-width="1.4"/>
+  <polygon points="690,424 686,416 694,416" fill="#675473"/>
+
+  <rect x="476" y="424" width="428" height="36" rx="9" fill="#ffe4d6" stroke="#e6b8a2" stroke-width="1.2"/>
+  <text x="492" y="447" class="sans" font-size="10.5" fill="#6b473a">③ 重放 incr.aof：把增量命令一条条补上</text>
+
+  <line x1="58" y1="478" x2="902" y2="478" stroke="#eee5f0" stroke-width="1"/>
+  <text x="58" y="500" class="sans" font-size="11" fill="#675473">本质没变：RDB 全量 + 增量命令；4.x–6.x 放进同一个文件，7.0+ 拆成独立文件、用清单管理。</text>
+  <text x="58" y="518" class="sans" font-size="11" fill="#675473">重写时生成新的 base，通过 manifest 原子切换，旧的 base 和用不上的 incr 随后清理掉。</text>
+</svg>
