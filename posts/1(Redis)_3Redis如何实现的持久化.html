@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Redis 是如何实现持久化的？ · 栈边札记</title>
+  <meta name="description" content="Redis 的数据放在内存里，进程一挂或机器断电就会丢，所以要把数据落到磁盘。两条路：RDB 定时给整个内存拍二进制快照（bgsave 靠 fork + copy-on-write，文件小、恢复快，但两次快照之间的写入会丢）；AOF 把每条写命令按 RESP 协议追加成日志（appendfsync 三档刷盘策略，文件会膨胀所以要重写）。生产上两个一起开，AOF 重写时用混合持久化：前半段 RDB 格式的全量数据，后半段增量命令。">
+  <meta property="og:title" content="Redis 是如何实现持久化的？">
+  <meta property="og:description" content="Redis 的数据放在内存里，进程一挂或机器断电就会丢，所以要把数据落到磁盘。两条路：RDB 定时给整个内存拍二进制快照（bgsave 靠 fork + copy-on-write，文件小、恢复快，但两次快照之间的写入会丢）；AOF 把每条写命令按 RESP 协议追加成日志（appendfsync 三档刷盘策略，文件会膨胀所以要重写）。生产上两个一起开，AOF 重写时用混合持久化：前半段 RDB 格式的全量数据，后半段增量命令。">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://www.sorasakihina.cn/posts/1(Redis)_3Redis%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E7%9A%84%E6%8C%81%E4%B9%85%E5%8C%96.html">
+    <link rel="alternate" type="application/rss+xml" title="栈边札记" href="https://www.sorasakihina.cn/rss.xml">
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=8">
+  <script src="../assets/reader.js?v=4" defer></script>
+</head>
+<body>
+<header class="bar frame">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="../assets/mark.svg" alt="">栈边札记</a>
+  <nav aria-label="主导航"><a href="../knowledge.html" aria-current="page">知识库</a><a href="../articles.html" >搜索</a><a href="../about.html" >关于</a></nav>
+  <div class="tools"><button type="button" class="hina-watch" aria-label="日奈的便笺" title="日奈的便笺" aria-haspopup="dialog"><img src="../assets/hina-sigil.svg" alt=""></button><select class="season" aria-label="季节主题"><option value="auto">自动</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select><button class="icon mode" aria-label="切换深色模式"></button></div>
+</header>
+<main class="inner frame reader"><article class="article-page" data-category="redis">
+    <div class="crumb"><a href="../knowledge.html">知识库</a> / <a href="../category-stack.html">技术栈</a> / <a href="../category-redis.html">Redis</a>
+      <button class="article-seal" type="button" aria-haspopup="dialog" aria-label="日奈的便笺"><img src="../assets/hina.svg" alt=""></button>
+    </div>
+    <h1>Redis 是如何实现持久化的？</h1>
+    <p class="lede">Redis 的数据放在内存里，进程一挂或机器断电就会丢，所以要把数据落到磁盘。两条路：RDB 定时给整个内存拍二进制快照（bgsave 靠 fork + copy-on-write，文件小、恢复快，但两次快照之间的写入会丢）；AOF 把每条写命令按 RESP 协议追加成日志（appendfsync 三档刷盘策略，文件会膨胀所以要重写）。生产上两个一起开，AOF 重写时用混合持久化：前半段 RDB 格式的全量数据，后半段增量命令。</p>
+    <div class="meta"><span class="article-category-chip">概念</span><span>进阶</span><time>2026-12-22</time><span>约 18 分钟</span><a href="../articles.html?tag=Redis">#Redis</a><a href="../articles.html?tag=%E6%8C%81%E4%B9%85%E5%8C%96">#持久化</a><a href="../articles.html?tag=RDB">#RDB</a><a href="../articles.html?tag=AOF">#AOF</a><a href="../articles.html?tag=%E6%B7%B7%E5%90%88%E6%8C%81%E4%B9%85%E5%8C%96">#混合持久化</a><a href="../articles.html?tag=copy-on-write">#copy-on-write</a></div>
+    <div class="prose"><p>前面几篇都在讲 Redis 怎么用内存换速度：数据结构、缓存用法、缓存可能出的问题。这一篇补上那个前提性的问题——<strong>数据只在内存里，Redis 进程挂了或者机器一断电，就全没了。</strong> 把内存里的数据落到磁盘、重启后再读回来，这就是持久化。</p>
+<p>Redis 给了两种方式：</p>
+<ul>
+<li><strong>RDB（Redis Database Backup）</strong>：定时给整个内存拍一张快照，把某个时刻的全部数据写成一个二进制文件，恢复时整份加载回来。</li>
+<li><strong>AOF（Append Only File）</strong>：像记账一样，把每一条改变数据的写命令追加进日志，重启时照着日志从头重放，把数据重新算出来。</li>
+</ul>
+<p>还有一种是两者的折中——<strong>混合持久化</strong>：AOF 重写时，前半段用 RDB 格式存全量数据，后半段追加增量命令，一份文件同时拿到“RDB 加载快”和“AOF 丢得少”。</p>
+<p>下面按 RDB → AOF → 混合持久化 → 对比和选型的顺序讲，重点放在每种方式的触发时机、执行原理和代价上。</p>
+<p><a href="../assets/1-3/fig-1-two-ways.svg"><img src="../assets/1-3/fig-1-two-ways.svg" alt="图 1 RDB 与 AOF 两种思路"></a></p>
+<h2 id="part-1">RDB：定时给内存拍一张快照</h2>
+<p>RDB 相当于定时给整个内存拍一张快照，存在二进制文件 <code>dump.rdb</code> 里。恢复时 Redis 直接把文件读回来反序列化，速度快、文件小；代价是两次快照之间的写入会丢。</p>
+<h3>什么时候会生成 RDB</h3>
+<p>手动有两个命令：</p>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; save       <span class="hljs-comment"># 主进程亲自写：整个过程阻塞所有客户端命令，生产禁用</span>
+OK
+127.0.0.1:6379&gt; bgsave     <span class="hljs-comment"># fork 子进程去写：主进程继续服务</span>
+Background saving started
+</code></pre></section><p>正常用 <code>bgsave</code>。<code>save</code> 会让 Redis 在写盘期间一条命令都不响应，只在调试或停机维护时用。</p>
+<p>自动触发靠 <code>redis.conf</code> 里的 <code>save</code> 规则。每个 <code>save &lt;秒&gt; &lt;变更次数&gt;</code> 表示“在 &lt;秒&gt; 秒内至少有 &lt;变更次数&gt; 个 key 被改动，就触发一次 BGSAVE”；多行之间是“或”的关系，满足任意一行就触发。Redis 6.2 之前自带的是：</p>
+<section class="snippet"><header>ini<button type="button">复制代码</button></header><pre tabindex="0"><code>save 900 1        <span class="hljs-comment"># 900 秒内至少 1 个 key 被修改</span>
+save 300 10       <span class="hljs-comment"># 300 秒内至少 10 个 key 被修改</span>
+save 60 10000     <span class="hljs-comment"># 60 秒内至少 10000 个 key 被修改</span>
+</code></pre></section><p>注意版本的差别：<strong>Redis 6.2 起默认改成了 <code>3600 1</code>、<code>300 100</code>、<code>60 10000</code></strong>（窗口放宽、减少 fork 频率），<code>redis.conf</code> 里这三行是注释掉的，写的是内置默认值。设 <code>save &quot;&quot;</code> 则关闭自动快照。</p>
+<p>其他触发点：</p>
+<ul>
+<li><strong>正常关机</strong>：配了 <code>save</code> 规则时，<code>SHUTDOWN</code> 会先做一次阻塞 SAVE 再退出；<code>SHUTDOWN NOSAVE</code> 可以跳过。</li>
+<li><strong>主从全量同步</strong>：从节点第一次连上主节点做全量同步时，主节点会生成一份 RDB 发给从节点。</li>
+<li>最近一次 BGSAVE 失败（比如磁盘写满）时，默认 <code>stop-writes-on-bgsave-error yes</code> 会让 Redis 拒绝写入并报 <code>MISCONF</code> 错误——宁可写不进，也不让数据在不知不觉中不落盘。</li>
+</ul>
+<h3>bgsave 的原理：fork + copy-on-write</h3>
+<p>bgsave 就是两步：fork 一个子进程，再由子进程遍历内存把数据写成 RDB。</p>
+<p>fork 的关键在于：<strong>Linux 的 fork 复制的是页表，不是物理内存。</strong> 子进程一开始和父进程指向同一批物理内存页，这些页被标成只读共享。</p>
+<ul>
+<li>主进程<strong>读</strong>某一页：直接读共享的那一份，没有额外开销。</li>
+<li>主进程<strong>写</strong>某一页：写只读页触发缺页异常，内核只把这一页复制一份给主进程改，子进程仍然看着原来那一份——这就是 copy-on-write（写时复制）。写多少页复制多少页。</li>
+</ul>
+<p>所以子进程看到的始终是 fork 那一刻的一致快照。它把数据序列化后先写进临时文件，写完再 <code>rename</code> 替换旧的 <code>dump.rdb</code>；<code>rename</code> 是原子的，不会出现“写到一半的半个 RDB”。</p>
+<p><a href="../assets/1-3/fig-2-bgsave-cow.svg"><img src="../assets/1-3/fig-2-bgsave-cow.svg" alt="图 2 bgsave 的 fork 与 copy-on-write"></a></p>
+<p>代价也在这里：</p>
+<ul>
+<li><strong>fork 本身会阻塞主线程。</strong> 复制页表由主线程完成，内存越大页表越大，fork 耗时越长；大实例可能几十到上百毫秒，这段时间 Redis 不处理命令。</li>
+<li><strong>COW 会让内存上涨。</strong> fork 之后主进程每改一页就多复制一页，写入多的时候可能让内存接近翻倍，要留足余量，否则有 OOM 风险。</li>
+<li>子进程写盘的那段时间，主进程虽然还在服务，但页复制和磁盘 I/O 会占 CPU、内存带宽。</li>
+</ul>
+<h3>RDB 的优缺点</h3>
+<p><strong>优点：</strong></p>
+<ul>
+<li>文件小：二进制格式（默认还带 LZF 压缩），比同样数据的 AOF 小得多。</li>
+<li>恢复快：直接反序列化，不用逐条重放命令。</li>
+<li>适合做备份：一个文件就是某个时刻的全量数据，拷走就是一份冷备，也适合做灾备和主从全量同步的数据载体。</li>
+</ul>
+<p><strong>缺点：</strong></p>
+<ul>
+<li>会丢数据：两次快照之间的写入全部丢失，丢失窗口由 <code>save</code> 规则决定（分钟到小时级）。</li>
+<li>fork 时阻塞主线程，内存大时明显。</li>
+<li>COW 可能让内存接近翻倍，写入量大时有 OOM 风险。</li>
+</ul>
+<h2 id="part-2">AOF：把每条写命令记成日志</h2>
+<p>AOF 把每一条写命令追加到文件末尾，相当于一本命令日志。重启时把日志里的命令从头重放一遍恢复数据。<strong>默认关闭</strong>，需要手动开启；完整性比 RDB 高，但文件大、恢复慢。</p>
+<h3>开启与刷盘策略</h3>
+<section class="snippet"><header>ini<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-comment"># redis.conf</span>
+appendonly yes                    <span class="hljs-comment"># 默认 no，要手动打开</span>
+appendfilename &quot;appendonly.aof&quot;   <span class="hljs-comment"># 文件名（7.0 起是目录下各文件名的前缀）</span>
+appendfsync everysec              <span class="hljs-comment"># 刷盘策略，默认 everysec</span>
+</code></pre></section><p>每条改变数据的写命令（<code>SET</code>、<code>DEL</code>、<code>LPUSH</code>、<code>INCR</code>、<code>EXPIRE</code> 等），Redis 先按 RESP 协议把它追加进内存里的 AOF 缓冲区，再 <code>write</code> 到操作系统，最后由 <code>fsync</code> 决定什么时候真正落盘。<strong><code>appendfsync</code> 控制的就是最后这一步</strong>，也就决定了宕机时能丢多少数据：</p>
+<table>
+<thead>
+<tr>
+<th>配置</th>
+<th>刷盘时机</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>always</code></td>
+<td>每条写命令都 <code>fsync</code> 落盘</td>
+<td>几乎不丢数据</td>
+<td>每条都要等磁盘，QPS 大幅下降</td>
+</tr>
+<tr>
+<td><code>everysec</code></td>
+<td>后台线程每秒 <code>fsync</code> 一次（默认）</td>
+<td>性能与安全的平衡点</td>
+<td>宕机最多丢约 1 秒的数据</td>
+</tr>
+<tr>
+<td><code>no</code></td>
+<td>不主动 <code>fsync</code>，交给操作系统决定（Linux 通常约 30 秒）</td>
+<td>性能最好</td>
+<td>宕机可能丢几十秒的数据</td>
+</tr>
+</tbody>
+</table>
+<p>三点补充：</p>
+<ul>
+<li><strong><code>everysec</code> 是默认值，也是大多数场景的答案</strong>，官方建议不确定就用它。</li>
+<li><strong><code>always</code> 支持 group commit</strong>：同时到达的一批命令（多个客户端或一个 pipeline）执行完后合并成一次写盘、一次 <code>fsync</code>，再回复客户端；但整体还是很慢。</li>
+<li><strong><code>no</code> 并不比 RDB 快</strong>：官方说关闭 <code>fsync</code> 后性能大约和 RDB 持平，却要额外维护越来越大的 AOF 文件，所以实际用得少。</li>
+</ul>
+<p><a href="../assets/1-3/fig-3-aof-fsync.svg"><img src="../assets/1-3/fig-3-aof-fsync.svg" alt="图 3 AOF 写入与三种刷盘策略"></a></p>
+<h3>AOF 文件里长什么样</h3>
+<p>AOF 文件是文本，里面写的是 Redis 自己的协议格式（RESP）的命令。用 <code>SET num 123</code> 举例，文件里的内容其实是：</p>
+<section class="snippet"><header>text<button type="button">复制代码</button></header><pre tabindex="0"><code>*2\r\n$6\r\nSELECT\r\n$1\r\n0\r\n
+*3\r\n$3\r\nSET\r\n$3\r\nnum\r\n$3\r\n123\r\n
+</code></pre></section><p>（这里 <code>\r\n</code> 是转义写法，文件里是回车加换行两个控制字符。）</p>
+<p>读法很简单：</p>
+<ul>
+<li><code>*3</code> 表示这条命令有 3 个参数（一个数组）；</li>
+<li><code>$3</code> 表示后面跟的是 3 个字节的字符串；</li>
+<li><code>\r\n</code> 是每段之间的分隔符。</li>
+</ul>
+<p>所以第一条是 <code>SELECT 0</code>（切到 0 号库），第二条是 <code>SET num 123</code>。也就是说 AOF 是<strong>能直接看懂、能手工修</strong>的文本：断电最多让最后一条命令写了一半，用 <code>redis-check-aof --fix</code> 就能修。代价是同样的数据它比 RDB 大得多，加载时要逐条解析重放，慢。</p>
+<p>需要说明版本：<strong>Redis 4.0 之前，整份 AOF 从头到尾都是这样的命令文本</strong>；4.0 引入了混合持久化（5.0 起默认开启），开启时重写出来的全量部分变成 RDB 格式；7.0 拆成多文件后，命令文本仍在增量文件里。下一节展开。</p>
+<h3>AOF 重写（rewrite）</h3>
+<p>命令日志只增不减：同一个 key 改 100 次就有 100 条命令，计数器 <code>INCR</code> 一万次就有一万条 <code>INCR</code>。AOF 会一直膨胀，占磁盘，重启重放也越来越慢——所以要有重写。</p>
+<p><strong>重写不是去读旧 AOF 文件做压缩，而是直接看当前内存里的数据，为每个 key 写能重建它的最少命令。</strong></p>
+<section class="snippet"><header>text<button type="button">复制代码</button></header><pre tabindex="0"><code>重写前：SET k 1 / SET k 2 / ... / SET k 10000      （一万条命令）
+重写后：SET k 10000                                （一条命令）
+</code></pre></section><p>手动触发是 <code>BGREWRITEAOF</code>；自动触发看两个参数：</p>
+<section class="snippet"><header>ini<button type="button">复制代码</button></header><pre tabindex="0"><code>auto-aof-rewrite-percentage 100   <span class="hljs-comment"># 当前 AOF 大小比上次重写后翻了一倍</span>
+auto-aof-rewrite-min-size 64mb    <span class="hljs-comment"># 且文件至少 64MB，才自动触发</span>
+</code></pre></section><p>于是面试常问的那个问题来了：重写要花时间，这期间的新命令怎么办？</p>
+<ul>
+<li><strong>4.0 到 6.2</strong>：主进程 fork 子进程写新 AOF；同时把重写期间的新命令既照常写进旧 AOF，又写进内存里的“AOF 重写缓冲区”。子进程写完后，主进程把缓冲区的命令补到新文件末尾，再原子替换旧文件。代价是重写期间写入翻倍、缓冲区占内存。</li>
+<li><strong>7.0 起（Multi-Part AOF）</strong>：重写一开始，主进程就新开一个增量 AOF 文件接着写新命令，子进程写新的基准文件（base）；写完后更新清单文件（manifest）原子切换，旧文件清理掉。没有重写缓冲区，不重复写，也不额外占内存。</li>
+</ul>
+<p>顺带一句：Redis 会避免 BGSAVE 和 BGREWRITEAOF 同时进行——正在快照时收到重写请求会排到快照结束之后，免得两个子进程同时抢磁盘 I/O。</p>
+<p><a href="../assets/1-3/fig-4-aof-rewrite.svg"><img src="../assets/1-3/fig-4-aof-rewrite.svg" alt="图 4 AOF 重写与重写期间的新命令"></a></p>
+<h2 id="part-3">混合持久化：前半段 RDB，后半段命令</h2>
+<section class="snippet"><header>ini<button type="button">复制代码</button></header><pre tabindex="0"><code>aof-use-rdb-preamble yes    <span class="hljs-comment"># Redis 4.0 引入，5.0 起默认开启</span>
+</code></pre></section><p>开启后，AOF 重写时子进程先把当前内存写成 RDB 格式的全量数据放在开头，之后的增量命令再以 AOF 命令格式跟在后面。</p>
+<p><strong>4.0 到 6.2 是一个文件</strong>：<code>appendonly.aof</code> 的前半段是 RDB 格式的全量数据，后半段是重写期间及之后追加的增量命令。加载时先按 RDB 反序列化出全量快照，再重放后面那部分命令。</p>
+<p><strong>7.0 起拆成了目录 <code>appendonlydir/</code> 下的多份文件</strong>：</p>
+<section class="snippet"><header>text<button type="button">复制代码</button></header><pre tabindex="0"><code>appendonlydir/
+├── appendonly.aof.manifest      清单：有哪些文件、按什么顺序加载
+├── appendonly.aof.1.base.rdb    基准文件：RDB 格式的全量数据
+└── appendonly.aof.1.incr.aof    增量文件：RESP 格式的增量命令
+</code></pre></section><p>本质还是同一个组合：RDB 基准 + 增量命令，只是拆成了独立文件、用清单管理。既不像纯 RDB 那样一丢一大段，也不像纯 AOF 那样从头重放全部历史。</p>
+<p><a href="../assets/1-3/fig-5-hybrid-multipart.svg"><img src="../assets/1-3/fig-5-hybrid-multipart.svg" alt="图 5 混合持久化的文件结构：单文件与 7.0 多文件"></a></p>
+<h2 id="part-4">RDB 和 AOF 怎么选</h2>
+<h3>对比</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>RDB</th>
+<th>AOF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>持久化</td>
+<td>定时对内存做二进制快照</td>
+<td>把每条写命令追加到日志</td>
+</tr>
+<tr>
+<td>完整性</td>
+<td>不完整：两次快照之间的写入会丢（分钟到小时级）</td>
+<td>相对完整：由 <code>appendfsync</code> 决定，<code>everysec</code> 最多丢约 1 秒</td>
+</tr>
+<tr>
+<td>文件大小</td>
+<td>二进制 + 压缩，小</td>
+<td>命令文本，通常大得多（混合持久化下基准部分是 RDB，会小很多）</td>
+</tr>
+<tr>
+<td>恢复速度</td>
+<td>快：直接反序列化</td>
+<td>慢：逐条重放命令（混合持久化下只有尾部增量需要重放）</td>
+</tr>
+<tr>
+<td>同时开启</td>
+<td>不加载</td>
+<td>启动时只加载 AOF</td>
+</tr>
+<tr>
+<td>资源占用</td>
+<td>fork 瞬间阻塞主线程；COW 可能让内存接近翻倍（周期性峰值）</td>
+<td>平时只是写磁盘；重写时同样 fork + COW；文件更占磁盘</td>
+</tr>
+<tr>
+<td>适用场景</td>
+<td>能容忍分钟级丢失、要快速重启、做冷备 / 主从全量同步</td>
+<td>数据安全性要求高、能接受更大的文件和更慢的启动</td>
+</tr>
+</tbody>
+</table>
+<p>“同时开启”那一行是官方文档明确写的：<strong>两个都开，Redis 重启时只加载 AOF</strong>，因为 AOF 是更完整的那个；只有 <code>appendonly no</code> 时才加载 <code>dump.rdb</code>。</p>
+<h3>生产怎么配</h3>
+<ul>
+<li><strong>两个都开，官方也是这么建议的。</strong> AOF 保证重启后最多丢约 1 秒；RDB 负责定期备份、主从全量同步、更快的重启，也是 AOF 引擎万一出问题时的兜底。官方不推荐只开 AOF。</li>
+<li>常见配置：<code>appendonly yes</code>、<code>appendfsync everysec</code>、<code>aof-use-rdb-preamble yes</code>；<code>save</code> 规则按业务能容忍的丢失窗口显式写死，别依赖默认值。</li>
+<li><strong>持久化不等于备份。</strong> RDB、AOF 都在本机磁盘上，机器坏了照样没；RDB 文件要定期拷到别的机器或对象存储。</li>
+<li>两个要知道的兜底行为：AOF 尾部截断默认 <code>aof-load-truncated yes</code>，会尽量加载并打警告（设成 <code>no</code> 则拒绝启动，要先用 <code>redis-check-aof --fix</code> 修）；BGSAVE 失败默认 <code>stop-writes-on-bgsave-error yes</code>，会直接拒绝写入。</li>
+</ul>
+<p><a href="../assets/1-3/fig-6-compare.svg"><img src="../assets/1-3/fig-6-compare.svg" alt="图 6 RDB 与 AOF 对比与选型"></a></p>
+<h2 id="part-5">一页速查</h2>
+<ul>
+<li><strong>为什么需要持久化</strong>：Redis 把数据放在内存里，进程挂了或机器断电就丢；持久化就是把它落到磁盘，重启再读回来。</li>
+<li><strong>两种方式</strong>：RDB 拍全量快照（<code>dump.rdb</code>）；AOF 记写命令日志（重启重放）。</li>
+<li><strong>RDB 触发</strong>：<code>save</code>（阻塞，生产禁用）、<code>bgsave</code>（fork 子进程）、<code>save</code> 规则自动触发、配了规则时的 <code>SHUTDOWN</code>、主从全量同步。</li>
+<li><strong>默认 <code>save</code> 规则</strong>：6.2 之前 <code>900 1 / 300 10 / 60 10000</code>；6.2 起 <code>3600 1 / 300 100 / 60 10000</code>；<code>save &quot;&quot;</code> 关闭。</li>
+<li><strong>bgsave 原理</strong>：fork 只复制页表；主进程写时触发 COW 复制那一页；子进程写临时文件后 <code>rename</code> 原子替换。</li>
+<li><strong>RDB 代价</strong>：两次快照之间丢数据；fork 阻塞主线程（内存越大越久）；COW 内存可能接近翻倍。</li>
+<li><strong>AOF 开启与刷盘</strong>：<code>appendonly yes</code>（默认 <code>no</code>）；<code>appendfsync always / everysec（默认）/ no</code>，最坏丢 0 / 约 1 秒 / 几十秒。</li>
+<li><strong>AOF 文件格式</strong>：RESP 文本（<code>*N</code> 参数个数、<code>$N</code> 字节数）；<code>SET num 123</code> 记成 <code>*3\r\n$3\r\nSET\r\n$3\r\nnum\r\n$3\r\n123\r\n</code>。</li>
+<li><strong>AOF 重写</strong>：<code>BGREWRITEAOF</code>，或大小翻倍且 ≥ 64MB 时自动触发；按当前内存生成最少命令（一万条 <code>SET k n</code> → 一条 <code>SET k 10000</code>）；4.x–6.x 靠重写缓冲区补齐，7.0+ 靠新开增量文件 + manifest 原子切换。</li>
+<li><strong>混合持久化</strong>：<code>aof-use-rdb-preamble yes</code>（4.0 引入、5.0 起默认）；重写后前半段 RDB 全量、后半段增量命令；7.0+ 是 <code>base.rdb</code> + <code>incr.aof</code> + <code>manifest</code>。</li>
+<li><strong>两个都开</strong>：重启只加载 AOF；官方建议两个都开（AOF 保数据、RDB 做备份），不推荐只开 AOF。</li>
+<li><strong>兜底</strong>：<code>aof-load-truncated yes</code> 容忍尾部截断；<code>stop-writes-on-bgsave-error yes</code> 在 BGSAVE 失败时拒绝写入。</li>
+</ul>
+<p>记一句：<strong>RDB 是拍照，快，但会漏掉两次拍照之间的事；AOF 是记账，细，但账本越来越厚所以得重写；两个一起用，再用混合持久化让账本前面变成一张照片。</strong></p>
+</div>
+    <nav class="pager" aria-label="继续阅读"><a href="../posts/1(Redis)_2Redis中如何使用缓存，容易出现的问题.html"><small>← 上一篇</small>Redis 中如何使用缓存，容易出现哪些问题？</a><a href="../articles.html">全部文章 →</a></nav>
+  </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">RDB：定时给内存拍一张快照</a><a href="#part-2">AOF：把每条写命令记成日志</a><a href="#part-3">混合持久化：前半段 RDB，后半段命令</a><a href="#part-4">RDB 和 AOF 怎么选</a><a href="#part-5">一页速查</a></details></main>
+<footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
+<dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">
+  <form method="dialog"><button class="hina-close" aria-label="关闭">×</button></form>
+  <img width="130" src="../assets/hina.svg" alt="空崎日奈">
+  <h2 id="greeting">辛苦了，老师。</h2><p>忙里也要记得喝口茶。剩下的代码，明天再一起慢慢看吧。</p><small>—— 空崎日奈</small>
+</dialog>
+
+</body>
+</html>

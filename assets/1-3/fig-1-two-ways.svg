@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 1 RDB 与 AOF 两种思路">
+  <title>图 1 RDB 与 AOF 两种思路</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">RDB 与 AOF：拍照，还是记账</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">同一个问题：怎么把内存里的数据落到磁盘；区别在于记的是「某一刻的全量」还是「改过的每一条命令」</text>
+
+  <!-- 左：RDB -->
+  <rect x="36" y="98" width="432" height="348" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="58" y="132" class="serif" font-size="18" font-weight="700" fill="#302b38">RDB · 定时拍快照</text>
+  <text x="448" y="132" text-anchor="end" class="mono" font-size="10" fill="#b48c82">dump.rdb</text>
+  <text x="58" y="154" class="sans" font-size="11.5" fill="#8a7a92">每隔一段时间，把整个内存写成一份二进制文件</text>
+
+  <!-- 内存 -->
+  <rect x="58" y="176" width="128" height="100" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.3"/>
+  <text x="122" y="196" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">内存（某一刻）</text>
+  <text x="70" y="218" class="mono" font-size="9.3" fill="#302b38">user:1 → A</text>
+  <text x="70" y="235" class="mono" font-size="9.3" fill="#302b38">num → 123</text>
+  <text x="70" y="252" class="mono" font-size="9.3" fill="#302b38">k → 10000</text>
+  <text x="70" y="268" class="mono" font-size="9.3" fill="#8a7a92">…</text>
+
+  <!-- 箭头 -->
+  <line x1="194" y1="228" x2="242" y2="228" stroke="#675473" stroke-width="1.6"/>
+  <polygon points="250,228 241,223 241,233" fill="#675473"/>
+  <text x="220" y="214" text-anchor="middle" class="mono" font-size="9.3" fill="#a46b5e">bgsave</text>
+
+  <!-- RDB 文件 -->
+  <rect x="258" y="176" width="192" height="100" rx="10" fill="#1b1823"/>
+  <text x="272" y="198" class="mono" font-size="10.5" fill="#ffc897">dump.rdb</text>
+  <text x="272" y="218" class="mono" font-size="8.8" fill="#9be3c4">52 45 44 49 53 30 30 31</text>
+  <text x="272" y="234" class="mono" font-size="8.8" fill="#8a82a0">00 03 6E 75 6D 00 03 …</text>
+  <text x="272" y="254" class="sans" font-size="9.5" fill="#8a82a0">二进制快照（LZF 压缩）</text>
+  <text x="272" y="268" class="mono" font-size="8.8" fill="#8a82a0">一次写入，原子替换</text>
+
+  <!-- 要点 -->
+  <g class="sans" font-size="11.5" fill="#4a4152">
+    <circle cx="64" cy="305" r="3.5" fill="#b48c82"/>
+    <text x="76" y="309"><tspan font-weight="700" fill="#302b38">恢复</tspan>：整份反序列化，快</text>
+    <circle cx="64" cy="331" r="3.5" fill="#b48c82"/>
+    <text x="76" y="335"><tspan font-weight="700" fill="#302b38">文件</tspan>：二进制 + 压缩，小</text>
+    <circle cx="64" cy="357" r="3.5" fill="#b48c82"/>
+    <text x="76" y="361"><tspan font-weight="700" fill="#302b38">丢失</tspan>：两次快照之间的写入（分钟到小时级）</text>
+    <circle cx="64" cy="383" r="3.5" fill="#b48c82"/>
+    <text x="76" y="387"><tspan font-weight="700" fill="#302b38">触发</tspan>：save 规则 / bgsave / 关机 / 主从全量同步</text>
+  </g>
+
+  <!-- 右：AOF -->
+  <rect x="492" y="98" width="432" height="348" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="514" y="132" class="serif" font-size="18" font-weight="700" fill="#302b38">AOF · 逐条记账</text>
+  <text x="904" y="132" text-anchor="end" class="mono" font-size="10" fill="#b48c82">appendonly.aof</text>
+  <text x="514" y="154" class="sans" font-size="11.5" fill="#8a7a92">每来一条写命令，就按顺序追加到日志末尾</text>
+
+  <!-- 命令 -->
+  <g>
+    <rect x="514" y="176" width="86" height="34" rx="8" fill="#1b1823"/>
+    <text x="557" y="197" text-anchor="middle" class="mono" font-size="9.3" fill="#f2edf9"><tspan fill="#ffc897">SET</tspan> k 1</text>
+    <rect x="610" y="176" width="86" height="34" rx="8" fill="#1b1823"/>
+    <text x="653" y="197" text-anchor="middle" class="mono" font-size="9.3" fill="#f2edf9"><tspan fill="#ffc897">INCR</tspan> n</text>
+    <rect x="706" y="176" width="86" height="34" rx="8" fill="#1b1823"/>
+    <text x="749" y="197" text-anchor="middle" class="mono" font-size="9.3" fill="#f2edf9"><tspan fill="#ffc897">DEL</tspan> k</text>
+    <rect x="802" y="176" width="86" height="34" rx="8" fill="#1b1823"/>
+    <text x="845" y="197" text-anchor="middle" class="mono" font-size="9.3" fill="#f2edf9"><tspan fill="#ffc897">HSET</tspan> u a 1</text>
+  </g>
+
+  <line x1="700" y1="214" x2="700" y2="240" stroke="#675473" stroke-width="1.5"/>
+  <polygon points="700,248 695,240 705,240" fill="#675473"/>
+  <text x="714" y="234" class="sans" font-size="10.5" fill="#a46b5e">依次追加</text>
+
+  <!-- AOF 文件 -->
+  <rect x="514" y="250" width="386" height="76" rx="10" fill="#1b1823"/>
+  <text x="528" y="272" class="mono" font-size="9" fill="#8a82a0">*2\r\n$6\r\nSELECT\r\n$1\r\n0\r\n</text>
+  <text x="528" y="291" class="mono" font-size="9" fill="#9be3c4">*3\r\n$3\r\nSET\r\n$3\r\nk\r\n$1\r\n1\r\n</text>
+  <text x="528" y="310" class="sans" font-size="9.5" fill="#8a82a0">…一条接一条，只追加、不改旧内容</text>
+
+  <!-- 要点 -->
+  <g class="sans" font-size="11.5" fill="#4a4152">
+    <circle cx="520" cy="352" r="3.5" fill="#b48c82"/>
+    <text x="532" y="356"><tspan font-weight="700" fill="#302b38">恢复</tspan>：从头重放所有命令，慢</text>
+    <circle cx="520" cy="378" r="3.5" fill="#b48c82"/>
+    <text x="532" y="382"><tspan font-weight="700" fill="#302b38">文件</tspan>：命令文本，大（所以要定期重写）</text>
+    <circle cx="520" cy="404" r="3.5" fill="#b48c82"/>
+    <text x="532" y="408"><tspan font-weight="700" fill="#302b38">丢失</tspan>：由 appendfsync 决定，everysec 最多约 1 秒</text>
+    <circle cx="520" cy="430" r="3.5" fill="#b48c82"/>
+    <text x="532" y="434"><tspan font-weight="700" fill="#302b38">开启</tspan>：appendonly yes（默认关闭）</text>
+  </g>
+
+  <!-- 底栏 -->
+  <rect x="36" y="462" width="888" height="72" rx="13" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="58" y="492" class="sans" font-size="13" fill="#675473"><tspan font-weight="700" fill="#302b38">混合持久化：</tspan>AOF 重写时前半段写成 RDB 快照，后半段追加增量命令</text>
+  <text x="58" y="516" class="sans" font-size="11.5" fill="#8a7a92">加载快（先反序列化），丢得少（尾部只重放少量命令）—— 两条路的组合，见第 3 节</text>
+</svg>
