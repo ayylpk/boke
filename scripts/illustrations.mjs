@@ -76,6 +76,8 @@ const paths = {
   redis:'M4 7c0-2 4-4 8-4s8 2 8 4-4 4-8 4-8 2-8 4 4 4 8 4 8-2 8-4M4 7v10c0 2 4 4 8 4s8-2 8-4V7M4 12c0 2 4 4 8 4s8-2 8-4',
   nginx:'M3 12h6M9 12 21 6M9 12h12M9 12l12 6',
   ai:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8ZM18.5 15.5l.7 2 2 1-2 1-.7 2-.7-2-2-1 2-1Z',
+  books:'M3 5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1ZM12 6v13',
+  'yi-ri-wei-jian':'M6 3h12v18l-6-4-6 4Z',
   projects:'M2 6h8l2 3h10v11H2ZM7 13l2 2-2 2m5 0h4',
   other:'M5 12h.01M12 12h.01M19 12h.01',
   search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',
@@ -156,8 +158,14 @@ const drawings = {
     <path d="M53 66q7 6 14 0" stroke-width="2.8"/>
     <path fill="#8ed4da" d="M43 81h38l6 15H37Z"/><path d="M51 86v5m8-5v5m8-5v5" stroke="#fff" stroke-width="3"/>
     <path d="m103 20 1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6Z" fill="#ffcd7c" stroke-width="1.6"/>`,
+  books:`<path d="M12 24 62 16 112 24V86L62 80 12 88Z" fill="#fff8ec"/>
+    <path d="M62 16 112 24V86L62 80Z" fill="#bfaef0"/>
+    <path d="M24 40h28M24 52h28M24 64h20" stroke="#b09dde" stroke-width="3"/>
+    <path d="M74 42h26M74 54h26M74 66h18" stroke="#fff8ec" stroke-width="3"/>
+    <path d="M84 14l9 1.6v25l-4.5-3.6-4.5 4.4Z" fill="#ffcd7c"/>`,
   projects:`<path d="M19 85 7 25H49L59 36H110L102 85Z" fill="#ffc569"/><path d="M28 64V15H89V68" fill="#fff"/><path d="M37 25H67M37 34H76M37 43H60"/><path d="M17 88 22 51H115L103 88Z" fill="#ef8cac"/><path stroke="white" stroke-width="4" d="M40 62 50 69 40 76M58 76H80"/>`
 };
+drawings['yi-ri-wei-jian'] = drawings.books;
 export function vignette({slug,category}) {
   return `<svg class="vignette" viewBox="0 0 134 108" aria-hidden="true" fill="none" stroke="#413853" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
     <ellipse cx="67" cy="95" rx="50" ry="5" stroke="none" fill="currentColor" opacity=".21"/>

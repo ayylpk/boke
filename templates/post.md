@@ -12,8 +12,9 @@
 # - 保留下面所有 YAML 字段，替换示例值和正文，删除本段提示词。不要附加写作说明。
 # - title 写具体问题或技术对象，summary 用一句话给出关键结论或操作结果，避免重复标题。
 # - category 只选一个英文标识。计算机基础用 computer-basics，C 语言用 c，Java 用 java，
-#   Python 用 python，数据结构与算法用 algorithms，技术栈用 stack（其细分方向用 redis 等，
-#   归在「技术栈」下），项目实践用 projects，其他内容用 other。
+#   Python 用 python，数据结构与算法用 algorithms，技术栈用 stack（其细分方向用 redis、nginx 等，
+#   归在「技术栈」下），项目实践用 projects，读书类用 books（细分到书名，如 yi-ri-wei-jian 以日为鉴），
+#   其他内容用 other。
 # - level 从入门、基础、进阶、实战中选一项。type 从概念、教程、实验、排错、速查、复盘中选一项。
 # - date 用用户指定日期或写作当天的日期，格式为 YYYY-MM-DD。tags 用相关术语组成字符串数组。
 # - 默认保留草稿状态。只有用户明确要求生成可发布版本时，才将 draft 改为 false。

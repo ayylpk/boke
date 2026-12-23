@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="570" viewBox="0 0 960 570" role="img" aria-label="图 2 保就业的代价如何一层层传导">
+  <title>图 2 保就业的代价如何一层层传导</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="570" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">保就业的代价，是怎么一层层传导的</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">保就业优先于保发展：失业率数字稳住了，账记在长期经济和一代新人身上</text>
+
+  <!-- 第一步：三个成因 -->
+  <rect x="36" y="96" width="276" height="88" rx="13" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="54" y="122" class="mono" font-size="10.5" fill="#b48c82" letter-spacing="1.2">01</text>
+  <text x="54" y="148" class="serif" font-size="16" font-weight="700" fill="#302b38">泡沫破裂</text>
+  <text x="54" y="170" class="sans" font-size="11" fill="#675473">企业与民众把仓位抄在最高点</text>
+
+  <rect x="342" y="96" width="276" height="88" rx="13" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="360" y="122" class="mono" font-size="10.5" fill="#b48c82" letter-spacing="1.2">02</text>
+  <text x="360" y="148" class="serif" font-size="16" font-weight="700" fill="#302b38">误判与扩产</text>
+  <text x="360" y="170" class="sans" font-size="11" fill="#675473">以为是短暂调整，继续扩产 → 产能过剩</text>
+
+  <rect x="648" y="96" width="276" height="88" rx="13" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="666" y="122" class="mono" font-size="10.5" fill="#b48c82" letter-spacing="1.2">03</text>
+  <text x="666" y="148" class="serif" font-size="16" font-weight="700" fill="#302b38">终身雇佣</text>
+  <text x="666" y="170" class="sans" font-size="11" fill="#675473">企业被视为大家庭，不能随意裁员</text>
+
+  <g stroke="#675473" stroke-width="1.6">
+    <line x1="312" y1="140" x2="336" y2="140"/>
+    <line x1="618" y1="140" x2="642" y2="140"/>
+  </g>
+  <path d="M342 140l-8-4v8zM648 140l-8-4v8z" fill="#675473"/>
+
+  <!-- 汇入选择 -->
+  <g stroke="#c5b5cb" stroke-width="1.5" fill="none">
+    <path d="M174 184V200M480 184V200M786 184V200M174 200H786"/>
+    <line x1="480" y1="200" x2="480" y2="210"/>
+  </g>
+  <path d="M480 216l-4.5-8h9z" fill="#c5b5cb"/>
+
+  <!-- 政府的选择 -->
+  <rect x="36" y="216" width="888" height="74" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="480" y="248" text-anchor="middle" class="serif" font-size="17" font-weight="700" fill="#302b38">政府的选择：一切为就业稳定让路</text>
+  <text x="480" y="271" text-anchor="middle" class="sans" font-size="11.5" fill="#675473">保就业优先于保发展 —— 企业不裁员，调整只能发生在“入口”</text>
+
+  <!-- 分支 -->
+  <g stroke="#675473" stroke-width="1.6" fill="none">
+    <path d="M480 290V304M252 304H708M252 304V314M708 304V314"/>
+  </g>
+  <path d="M252 320l-4.5-8h9zM708 320l-4.5-8h9z" fill="#675473"/>
+
+  <!-- 存量与增量 -->
+  <rect x="36" y="320" width="432" height="110" rx="13" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="56" y="346" class="mono" font-size="10.5" fill="#8a7a92" letter-spacing="1.2">存量 · 老员工</text>
+  <text x="56" y="374" class="serif" font-size="17" font-weight="700" fill="#302b38">岗位优先保住</text>
+  <text x="56" y="398" class="sans" font-size="11.5" fill="#4a4152">终身雇佣护住已入职的人</text>
+  <text x="56" y="416" class="sans" font-size="11.5" fill="#4a4152">哪怕大龄员工已难做贡献</text>
+
+  <rect x="492" y="320" width="432" height="110" rx="13" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="512" y="346" class="mono" font-size="10.5" fill="#b0763f" letter-spacing="1.2">增量 · 应届生</text>
+  <text x="512" y="374" class="serif" font-size="17" font-weight="700" fill="#8a5a2b">入口被收紧</text>
+  <text x="512" y="398" class="sans" font-size="11.5" fill="#4a4152">减少应届招聘、砍掉新人培训</text>
+  <text x="512" y="416" class="sans" font-size="11.5" fill="#4a4152">能力开发成了“员工自己的责任”</text>
+
+  <!-- 汇合到结果 -->
+  <g stroke="#c5b5cb" stroke-width="1.5" fill="none">
+    <path d="M252 430V444M708 430V444M252 444H708"/>
+    <line x1="480" y1="444" x2="480" y2="456"/>
+  </g>
+  <path d="M480 462l-4.5-8h9z" fill="#c5b5cb"/>
+
+  <!-- 结果 -->
+  <rect x="36" y="462" width="888" height="76" rx="14" fill="#fdf0e4" stroke="#ecc39f" stroke-width="1.5"/>
+  <text x="480" y="490" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#a46b5e">短期结果：失业率长期压在 5% 附近（2002 年最高 5.4%）</text>
+  <text x="480" y="514" text-anchor="middle" class="sans" font-size="12.5" fill="#302b38">长期代价：低效产能不出清 + 一代人的收入与机会受损（就业冰河世代）</text>
+</svg>

@@ -42,7 +42,7 @@ draft: false
 
 | 字段 | 可用值 |
 | --- | --- |
-| `category` | `computer-basics` 计算机基础、`c` C 语言、`java` Java、`python` Python、`algorithms` 数据结构与算法、`stack` 技术栈、`redis` Redis（技术栈的细分分类）、`nginx` Nginx（技术栈的细分分类）、`projects` 项目实践、`other` 其他 |
+| `category` | `computer-basics` 计算机基础、`c` C 语言、`java` Java、`python` Python、`algorithms` 数据结构与算法、`stack` 技术栈、`redis` Redis（技术栈的细分分类）、`nginx` Nginx（技术栈的细分分类）、`projects` 项目实践、`books` 读书、`yi-ri-wei-jian` 以日为鉴（读书的细分分类，按书名建子分类）、`other` 其他 |
 | `level` | 入门、基础、进阶、实战 |
 | `type` | 概念、教程、实验、排错、速查、复盘 |
 

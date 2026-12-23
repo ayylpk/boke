@@ -155,6 +155,8 @@ body:not(.cover) {
 [data-category=stack] {--tone:#146a8a;--bright:#80daff}
 [data-category=redis] {--tone:#a8384c;--bright:#ff9fb0}
 [data-category=projects] {--tone:#934c78;--bright:#f6acd8}
+[data-category=books] {--tone:#8a5a2b;--bright:#ffd08a}
+[data-category=yi-ri-wei-jian] {--tone:#2c6a7a;--bright:#8ee0f0}
 [data-category=other] {--tone:#5c6577;--bright:#a9b4c8}
 [data-category] {--row-accent:var(--tone);--wash:color-mix(in srgb,var(--row-accent) 10%,var(--surface))}
 [data-mode=dark] [data-category] {--row-accent:var(--bright)}

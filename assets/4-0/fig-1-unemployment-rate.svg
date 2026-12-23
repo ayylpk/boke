@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-label="图 1 1990—2005 年日本完全失业率">
+  <title>图 1 1990—2005 年日本完全失业率</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <linearGradient id="fill-u" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bfaef0" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#bfaef0" stop-opacity=".02"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="470" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">1990—2005 年日本完全失业率</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">失业率没有像欧美那样失控，但也并非一直低于 5%：2001 年起触及 5%，2002 年见顶 5.4%</text>
+
+  <!-- 网格与纵轴刻度 -->
+  <g stroke="#e9e0ec" stroke-width="1">
+    <line x1="74" y1="108" x2="926" y2="108"/>
+    <line x1="74" y1="156" x2="926" y2="156" stroke="#f0b9a4" stroke-dasharray="5 6"/>
+    <line x1="74" y1="204" x2="926" y2="204"/>
+    <line x1="74" y1="252" x2="926" y2="252"/>
+    <line x1="74" y1="300" x2="926" y2="300"/>
+    <line x1="74" y1="348" x2="926" y2="348"/>
+  </g>
+  <g class="sans" font-size="11" fill="#8a7a92" text-anchor="end">
+    <text x="62" y="112">6%</text>
+    <text x="62" y="160">5%</text>
+    <text x="62" y="208">4%</text>
+    <text x="62" y="256">3%</text>
+    <text x="62" y="304">2%</text>
+    <text x="62" y="352">1%</text>
+    <text x="62" y="400">0%</text>
+  </g>
+  <text x="920" y="150" text-anchor="end" class="sans" font-size="11" fill="#c46a55">5% 线</text>
+
+  <!-- 面积与折线 -->
+  <polygon points="74,295.2 130.8,295.2 187.6,290.4 244.4,276 301.2,256.8 358,242.4 414.8,232.8 471.6,232.8 528.4,199.2 585.2,170.4 642,170.4 698.8,156 755.6,136.8 812.4,141.6 869.2,170.4 926,184.8 926,396 74,396" fill="url(#fill-u)"/>
+  <polyline points="74,295.2 130.8,295.2 187.6,290.4 244.4,276 301.2,256.8 358,242.4 414.8,232.8 471.6,232.8 528.4,199.2 585.2,170.4 642,170.4 698.8,156 755.6,136.8 812.4,141.6 869.2,170.4 926,184.8"
+    fill="none" stroke="#675473" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- 数据点 -->
+  <g fill="#fff7ea" stroke="#675473" stroke-width="1.8">
+    <circle cx="74" cy="295.2" r="3.2"/>
+    <circle cx="130.8" cy="295.2" r="3.2"/>
+    <circle cx="187.6" cy="290.4" r="3.2"/>
+    <circle cx="244.4" cy="276" r="3.2"/>
+    <circle cx="301.2" cy="256.8" r="3.2"/>
+    <circle cx="358" cy="242.4" r="3.2"/>
+    <circle cx="414.8" cy="232.8" r="3.2"/>
+    <circle cx="471.6" cy="232.8" r="3.2"/>
+    <circle cx="528.4" cy="199.2" r="3.2"/>
+    <circle cx="585.2" cy="170.4" r="3.2"/>
+    <circle cx="642" cy="170.4" r="3.2"/>
+    <circle cx="698.8" cy="156" r="3.2"/>
+    <circle cx="812.4" cy="141.6" r="3.2"/>
+    <circle cx="869.2" cy="170.4" r="3.2"/>
+    <circle cx="926" cy="184.8" r="3.2"/>
+  </g>
+  <circle cx="755.6" cy="136.8" r="5.4" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.8"/>
+  <text x="752" y="122" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#8a5a2b">2002 年 5.4%，1950 年以来最高</text>
+  <text x="244.4" y="262" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">1993 年 2.5%</text>
+
+  <!-- 横轴 -->
+  <line x1="74" y1="396" x2="926" y2="396" stroke="#8a7a92" stroke-width="1.4"/>
+  <g class="mono" font-size="10.5" fill="#8a7a92" text-anchor="middle">
+    <text x="74" y="418">1990</text>
+    <text x="187.6" y="418">1992</text>
+    <text x="301.2" y="418">1994</text>
+    <text x="414.8" y="418">1996</text>
+    <text x="528.4" y="418">1998</text>
+    <text x="642" y="418">2000</text>
+    <text x="755.6" y="418">2002</text>
+    <text x="869.2" y="418">2004</text>
+  </g>
+
+  <text x="40" y="448" class="sans" font-size="10.5" fill="#8a7a92">数据：日本总务省《劳动力调查》（转引自公开统计）</text>
+</svg>
