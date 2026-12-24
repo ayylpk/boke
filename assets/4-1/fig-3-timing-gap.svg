@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="图 3 冰河期一代的时间差：校招回来了，人已毕业 10 年">
+  <title>图 3 冰河期一代的时间差：校招回来了，人已毕业 10 年</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="480" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">冰河期一代的时间差：校招回来了，人已毕业 10 年</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">大学生就业率（书中数据）：泡沫期 85% → 2003 年谷底 55% → 2007 年回到 70%</text>
+
+  <!-- 基线与柱 -->
+  <line x1="60" y1="380" x2="900" y2="380" stroke="#8a7a92" stroke-width="1.4"/>
+  <rect x="165" y="125" width="130" height="255" rx="8" fill="#c3b3f2"/>
+  <rect x="415" y="215" width="130" height="165" rx="8" fill="#efa987"/>
+  <rect x="665" y="170" width="130" height="210" rx="8" fill="#8ed4da"/>
+
+  <!-- 趋势虚线 -->
+  <polyline points="230,121 480,211 730,166" fill="none" stroke="#9c8ca6" stroke-width="1.6" stroke-dasharray="4 6"/>
+
+  <text x="230" y="114" text-anchor="middle" class="serif" font-size="24" font-weight="700" fill="#5d4b86">85%</text>
+  <text x="480" y="204" text-anchor="middle" class="serif" font-size="24" font-weight="700" fill="#a8563a">55%</text>
+  <text x="730" y="159" text-anchor="middle" class="serif" font-size="24" font-weight="700" fill="#2c6a7a">70%</text>
+
+  <g class="sans" font-size="12" fill="#4a4152" text-anchor="middle">
+    <text x="230" y="404">泡沫期（1990 年代初）</text>
+    <text x="480" y="404">2003 年 · 谷底</text>
+    <text x="730" y="404">2007 年 · 回升</text>
+  </g>
+  <g class="sans" font-size="11" fill="#8a7a92" text-anchor="middle">
+    <text x="230" y="424">企业抢人</text>
+    <text x="480" y="424">就业急冻期尾声</text>
+    <text x="730" y="424">校招恢复</text>
+  </g>
+
+  <text x="480" y="458" text-anchor="middle" class="sans" font-size="11.5" fill="#302b38">就业冰河期（1993—2004）的毕业生，正好落在这段下坡里；等 2007 年校招回暖，他们已毕业超过 10 年</text>
+  <text x="480" y="472" text-anchor="middle" class="sans" font-size="10" fill="#8a7a92">数据：书中给出的三个节点（85% / 2003 年 55% / 2007 年 70%）</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" role="img" aria-label="图 2 为什么不裁老员工，只能缩招应届生">
+  <title>图 2 为什么不裁老员工，只能缩招应届生</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="580" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">为什么不裁老员工，只能缩招应届生？</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">终身雇佣是第一道门，金融风险是第二道门 —— 老员工两头都动不了，能压的只有招聘入口</text>
+
+  <!-- 制度约束 -->
+  <rect x="36" y="96" width="430" height="256" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="58" y="126" class="mono" font-size="10.5" fill="#675473" letter-spacing="1.2">制度约束</text>
+  <text x="58" y="158" class="serif" font-size="20" font-weight="700" fill="#302b38">终身雇佣</text>
+  <line x1="58" y1="174" x2="444" y2="174" stroke="#e2d5e5" stroke-width="1"/>
+  <g fill="#675473">
+    <circle cx="64" cy="202" r="3"/>
+    <circle cx="64" cy="234" r="3"/>
+    <circle cx="64" cy="266" r="3"/>
+  </g>
+  <g class="sans" font-size="12.5" fill="#4a4152">
+    <text x="78" y="206">老员工为工龄累积，几乎不会主动离职</text>
+    <text x="78" y="238">企业被看作大家庭，很难对老员工裁员</text>
+    <text x="78" y="270">“优良传统”此刻成了不能松手的包袱</text>
+  </g>
+  <rect x="58" y="304" width="386" height="30" rx="8" fill="#ffffff" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="251" y="324" text-anchor="middle" class="sans" font-size="11.5" fill="#675473">结果：能调整的只剩“招聘入口”</text>
+
+  <!-- 金融约束 -->
+  <rect x="494" y="96" width="430" height="256" rx="14" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="516" y="126" class="mono" font-size="10.5" fill="#a46b5e" letter-spacing="1.2">金融约束</text>
+  <text x="516" y="158" class="serif" font-size="20" font-weight="700" fill="#8a5a2b">改革会引爆银行</text>
+  <line x1="516" y1="174" x2="902" y2="174" stroke="#f0dcc0" stroke-width="1"/>
+  <g fill="#c08a55">
+    <circle cx="522" cy="202" r="3"/>
+    <circle cx="522" cy="234" r="3"/>
+    <circle cx="522" cy="266" r="3"/>
+  </g>
+  <g class="sans" font-size="12.5" fill="#4a4152">
+    <text x="536" y="206">家庭平均负债 = 年收入的 3.1 倍</text>
+    <text x="536" y="238">银行贷款总额 410 万亿日元，超过当年 GDP</text>
+    <text x="536" y="270">地产暴跌后，银行坏账率逼近 5% 临界点</text>
+  </g>
+  <rect x="516" y="304" width="386" height="30" rx="8" fill="#ffffff" stroke="#e7c39f" stroke-width="1.2"/>
+  <text x="709" y="324" text-anchor="middle" class="sans" font-size="11.5" fill="#a46b5e">老员工一旦失业断供，金融体系扛不住</text>
+
+  <!-- 汇合 -->
+  <g stroke="#c5b5cb" stroke-width="1.5" fill="none">
+    <path d="M251 352V384M709 352V384M251 384H709"/>
+    <line x1="480" y1="384" x2="480" y2="396"/>
+  </g>
+  <path d="M480 404l-4.5-8h9z" fill="#c5b5cb"/>
+
+  <!-- 出口 -->
+  <rect x="36" y="404" width="888" height="62" rx="13" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="480" y="431" text-anchor="middle" class="sans" font-size="13.5" font-weight="700" fill="#302b38">企业降不了固定成本 → 只能压缩招聘入口</text>
+  <text x="480" y="452" text-anchor="middle" class="sans" font-size="11.5" fill="#675473">暂缓招聘新员工、大幅缩招应届生</text>
+
+  <g stroke="#c5b5cb" stroke-width="1.5" fill="none">
+    <line x1="480" y1="466" x2="480" y2="478"/>
+  </g>
+  <path d="M480 486l-4.5-8h9z" fill="#c5b5cb"/>
+
+  <!-- 结果 -->
+  <rect x="36" y="486" width="888" height="62" rx="13" fill="#fdf0e4" stroke="#ecc39f" stroke-width="1.5"/>
+  <text x="480" y="513" text-anchor="middle" class="serif" font-size="16" font-weight="700" fill="#8a5a2b">1993 年起，日本进入“就业冰河期”</text>
+  <text x="480" y="534" text-anchor="middle" class="sans" font-size="11.5" fill="#a46b5e">大学生成了这轮缩招潮最大的受害者</text>
+</svg>
