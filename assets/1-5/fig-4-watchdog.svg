@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" role="img" aria-label="图 4 看门狗时间轴：每 10 秒续期一次，对比固定 leaseTime 不续期">
+  <title>图 4 看门狗时间轴：每 10 秒续期一次，对比固定 leaseTime 不续期</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="580" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">看门狗：业务比 30 秒长，锁也不会提前过期</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">只在没传 leaseTime 时生效；每 30s / 3 = 10s 续一次，续的是同一个 key 的 TTL</text>
+
+  <!-- 面板 A：有看门狗 -->
+  <rect x="36" y="90" width="888" height="196" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="58" y="118" class="mono" font-size="10.5" fill="#675473">不传 leaseTime（tryLock(3, SECONDS)）· 看门狗续期</text>
+  <text x="902" y="118" text-anchor="end" class="mono" font-size="9.5" fill="#8a7a92">lockWatchdogTimeout 30s ÷ 3 = 10s</text>
+  <text x="90" y="142" class="sans" font-size="11" fill="#4a4152">t = 0 加锁，TTL 30s；之后每 10 秒续一次，TTL 被重置回 30 秒</text>
+
+  <!-- 锁有效条 -->
+  <rect x="90" y="158" width="737" height="18" rx="4" fill="#c9b6d3"/>
+
+  <!-- 里程碑 -->
+  <circle cx="90" cy="167" r="8.5" fill="#675473"/>
+  <text x="90" y="170.8" text-anchor="middle" class="sans" font-size="9.5" fill="#ffffff">锁</text>
+  <g>
+    <circle cx="224" cy="167" r="8" fill="#fff8ec" stroke="#a46b5e" stroke-width="1.3"/>
+    <text x="224" y="170.6" text-anchor="middle" class="sans" font-size="9" fill="#8a5a2b">续</text>
+    <circle cx="358" cy="167" r="8" fill="#fff8ec" stroke="#a46b5e" stroke-width="1.3"/>
+    <text x="358" y="170.6" text-anchor="middle" class="sans" font-size="9" fill="#8a5a2b">续</text>
+    <circle cx="492" cy="167" r="8" fill="#fff8ec" stroke="#a46b5e" stroke-width="1.3"/>
+    <text x="492" y="170.6" text-anchor="middle" class="sans" font-size="9" fill="#8a5a2b">续</text>
+    <circle cx="626" cy="167" r="8" fill="#fff8ec" stroke="#a46b5e" stroke-width="1.3"/>
+    <text x="626" y="170.6" text-anchor="middle" class="sans" font-size="9" fill="#8a5a2b">续</text>
+    <circle cx="760" cy="167" r="8" fill="#fff8ec" stroke="#a46b5e" stroke-width="1.3"/>
+    <text x="760" y="170.6" text-anchor="middle" class="sans" font-size="9" fill="#8a5a2b">续</text>
+  </g>
+  <circle cx="827" cy="167" r="8.5" fill="#2f7d62"/>
+  <text x="827" y="170.8" text-anchor="middle" class="sans" font-size="9.5" fill="#ffffff">解</text>
+
+  <!-- 时间轴 -->
+  <line x1="78" y1="196" x2="912" y2="196" stroke="#c5b5cb" stroke-width="1.2"/>
+  <g stroke="#c5b5cb" stroke-width="1.2">
+    <line x1="90" y1="196" x2="90" y2="202"/>
+    <line x1="224" y1="196" x2="224" y2="202"/>
+    <line x1="358" y1="196" x2="358" y2="202"/>
+    <line x1="492" y1="196" x2="492" y2="202"/>
+    <line x1="626" y1="196" x2="626" y2="202"/>
+    <line x1="760" y1="196" x2="760" y2="202"/>
+    <line x1="894" y1="196" x2="894" y2="202"/>
+  </g>
+  <g class="sans" font-size="10" fill="#8a7a92" text-anchor="middle">
+    <text x="90" y="218">0s</text>
+    <text x="224" y="218">10s</text>
+    <text x="358" y="218">20s</text>
+    <text x="492" y="218">30s</text>
+    <text x="626" y="218">40s</text>
+    <text x="760" y="218">50s</text>
+    <text x="894" y="218">60s</text>
+  </g>
+
+  <text x="90" y="246" class="sans" font-size="11" fill="#675473">锁有效区间 0s → 55s（业务结束）：中间续了 5 次，TTL 从没归零，别人一直拿不到锁</text>
+
+  <!-- 面板 B：固定租期 -->
+  <rect x="36" y="302" width="888" height="196" rx="14" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="58" y="330" class="mono" font-size="10.5" fill="#a46b5e">传了 leaseTime（tryLock(3, 10, SECONDS)）· 固定租期，不续期</text>
+  <text x="90" y="354" class="sans" font-size="11" fill="#4a4152">t = 0 加锁，TTL = 10s；到点自动删除，之后没有续期</text>
+
+  <rect x="90" y="370" width="134" height="18" rx="4" fill="#c08a55"/>
+  <circle cx="90" cy="379" r="8.5" fill="#a46b5e"/>
+  <text x="90" y="382.8" text-anchor="middle" class="sans" font-size="9.5" fill="#ffffff">锁</text>
+
+  <rect x="224" y="370" width="603" height="18" rx="4" fill="#fdf0ee" stroke="#e5bfb9" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="525" y="383" text-anchor="middle" class="sans" font-size="10.5" fill="#b5544b">锁已经过期：这段时间里别人也能拿到这把锁</text>
+  <text x="838" y="383" class="sans" font-size="10" fill="#8a5a2b">业务还在跑</text>
+
+  <line x1="78" y1="408" x2="912" y2="408" stroke="#e0c8a8" stroke-width="1.2"/>
+  <g stroke="#e0c8a8" stroke-width="1.2">
+    <line x1="90" y1="408" x2="90" y2="414"/>
+    <line x1="224" y1="408" x2="224" y2="414"/>
+    <line x1="358" y1="408" x2="358" y2="414"/>
+    <line x1="492" y1="408" x2="492" y2="414"/>
+    <line x1="626" y1="408" x2="626" y2="414"/>
+    <line x1="760" y1="408" x2="760" y2="414"/>
+    <line x1="894" y1="408" x2="894" y2="414"/>
+  </g>
+  <g class="sans" font-size="10" fill="#8a7a92" text-anchor="middle">
+    <text x="90" y="430">0s</text>
+    <text x="224" y="430">10s</text>
+    <text x="358" y="430">20s</text>
+    <text x="492" y="430">30s</text>
+    <text x="626" y="430">40s</text>
+    <text x="760" y="430">50s</text>
+    <text x="894" y="430">60s</text>
+  </g>
+
+  <text x="90" y="460" class="sans" font-size="11" fill="#b5544b">锁 10 秒就没了，业务以为自己还持有到 55 秒——中间 45 秒是空的</text>
+  <text x="90" y="484" class="sans" font-size="11" fill="#8a7a92">所以：传 leaseTime 时要保证它大于业务最长耗时；拿不准就别传，交给看门狗</text>
+
+  <!-- 底栏 -->
+  <rect x="36" y="516" width="888" height="46" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="480" y="544" text-anchor="middle" class="sans" font-size="11.5" fill="#302b38"><tspan font-weight="700">看门狗只延长、不回收</tspan>：进程挂了没人续期，锁最多 30s 后自然过期，不会永久死锁</text>
+</svg>
