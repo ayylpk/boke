@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="图 6 主从丢锁之后的三条路：RedLock、ZooKeeper、幂等兜底">
+  <title>图 6 主从丢锁之后的三条路：RedLock、ZooKeeper、幂等兜底</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="600" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">主从会丢锁，之后的三条路怎么选</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">RedLock 靠 5 个独立主节点过半投票；ZooKeeper 靠临时顺序节点 + 过半确认；多数业务其实靠幂等兜底</text>
+
+  <!-- 方案 A：RedLock -->
+  <rect x="36" y="92" width="282" height="420" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="56" y="120" class="mono" font-size="10.5" fill="#675473" letter-spacing="1">方案 A</text>
+  <text x="56" y="148" class="serif" font-size="17" font-weight="700" fill="#302b38">RedLock</text>
+  <text x="56" y="170" class="sans" font-size="10.5" fill="#8a7a92">5 个独立主节点，过半投票</text>
+
+  <rect x="60" y="182" width="40" height="28" rx="5" fill="#eef7f2" stroke="#9ccdb8" stroke-width="1.2"/>
+  <text x="80" y="201" text-anchor="middle" class="sans" font-size="12" fill="#2f7d62">✓</text>
+  <rect x="108" y="182" width="40" height="28" rx="5" fill="#eef7f2" stroke="#9ccdb8" stroke-width="1.2"/>
+  <text x="128" y="201" text-anchor="middle" class="sans" font-size="12" fill="#2f7d62">✓</text>
+  <rect x="156" y="182" width="40" height="28" rx="5" fill="#eef7f2" stroke="#9ccdb8" stroke-width="1.2"/>
+  <text x="176" y="201" text-anchor="middle" class="sans" font-size="12" fill="#2f7d62">✓</text>
+  <rect x="204" y="182" width="40" height="28" rx="5" fill="#fdf0ee" stroke="#e5bfb9" stroke-width="1.2"/>
+  <text x="224" y="201" text-anchor="middle" class="sans" font-size="12" fill="#b5544b">×</text>
+  <rect x="252" y="182" width="40" height="28" rx="5" fill="#fdf0ee" stroke="#e5bfb9" stroke-width="1.2"/>
+  <text x="272" y="201" text-anchor="middle" class="sans" font-size="12" fill="#b5544b">×</text>
+  <text x="56" y="230" class="sans" font-size="10.5" fill="#2f7d62">3 / 5 成功 → 这次加锁才算成功</text>
+
+  <g class="sans" font-size="11" fill="#4a4152">
+    <text x="56" y="260">≥ 3 个成功，且总耗时 &lt; 有效期</text>
+    <text x="56" y="288">有效期 = 租期 − 耗时；失败全释放</text>
+    <text x="56" y="316">代价：5 套独立实例、跨节点延迟</text>
+    <text x="56" y="344">时钟 / 停顿假设有争议（Kleppmann）</text>
+    <text x="56" y="372">Redisson 已把 RedLock 标 deprecated</text>
+  </g>
+
+  <rect x="52" y="396" width="250" height="84" rx="10" fill="#ffffff" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="68" y="422" class="sans" font-size="10.5" font-weight="700" fill="#b5544b">生产很少用</text>
+  <text x="68" y="444" class="sans" font-size="10.8" fill="#4a4152">成本和延迟都上去了，安全保证</text>
+  <text x="68" y="464" class="sans" font-size="10.8" fill="#4a4152">仍依赖时钟假设 —— 了解即可</text>
+
+  <!-- 方案 B：ZooKeeper / etcd -->
+  <rect x="339" y="92" width="282" height="420" rx="14" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="359" y="120" class="mono" font-size="10.5" fill="#a46b5e" letter-spacing="1">方案 B</text>
+  <text x="359" y="148" class="serif" font-size="17" font-weight="700" fill="#302b38">ZooKeeper / etcd</text>
+  <text x="359" y="170" class="sans" font-size="10.5" fill="#8a7a92">临时顺序节点 + 过半确认</text>
+
+  <rect x="359" y="182" width="72" height="28" rx="5" fill="#fff8ec" stroke="#c08a55" stroke-width="1.4"/>
+  <text x="395" y="201" text-anchor="middle" class="mono" font-size="9.5" fill="#8a5a2b">0001 ★</text>
+  <rect x="441" y="182" width="72" height="28" rx="5" fill="#ffffff" stroke="#e0c8a8" stroke-width="1.2"/>
+  <text x="477" y="201" text-anchor="middle" class="mono" font-size="9.5" fill="#8a7a92">0002</text>
+  <rect x="523" y="182" width="72" height="28" rx="5" fill="#ffffff" stroke="#e0c8a8" stroke-width="1.2"/>
+  <text x="559" y="201" text-anchor="middle" class="mono" font-size="9.5" fill="#8a7a92">0003</text>
+  <text x="359" y="230" class="sans" font-size="10.5" fill="#8a5a2b">/lock/order-1001：最小号持锁，其余监听前一个</text>
+
+  <g class="sans" font-size="11" fill="#4a4152">
+    <text x="359" y="260">临时有序节点：编号最小的拿锁</text>
+    <text x="359" y="288">会话断开 → 节点自动删除 = 放锁</text>
+    <text x="359" y="316">写要过半确认（CP），切换不丢锁</text>
+    <text x="359" y="344">代价：性能低于 Redis、多一套运维</text>
+    <text x="359" y="372">session 超时：锁被删了，业务还在跑</text>
+  </g>
+
+  <rect x="355" y="396" width="250" height="84" rx="10" fill="#ffffff" stroke="#e7c39f" stroke-width="1.2"/>
+  <text x="371" y="422" class="sans" font-size="10.5" font-weight="700" fill="#8a5a2b">什么时候选它</text>
+  <text x="371" y="444" class="sans" font-size="10.8" fill="#4a4152">要求强一致、锁错了会出事故</text>
+  <text x="371" y="464" class="sans" font-size="10.8" fill="#4a4152">愿意为一致性付性能与运维成本</text>
+
+  <!-- 方案 C：幂等兜底 -->
+  <rect x="642" y="92" width="282" height="420" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="662" y="120" class="mono" font-size="10.5" fill="#2f7d62" letter-spacing="1">方案 C</text>
+  <text x="662" y="148" class="serif" font-size="17" font-weight="700" fill="#302b38">幂等 + 唯一键</text>
+  <text x="662" y="170" class="sans" font-size="10.5" fill="#8a7a92">锁是减少重复，它是最后防线</text>
+
+  <rect x="658" y="182" width="250" height="84" rx="8" fill="#fafafa" stroke="#e5e2ea" stroke-width="1.2"/>
+  <text x="672" y="208" class="mono" font-size="10" fill="#2f7d62">unique(order_id)</text>
+  <text x="672" y="230" class="mono" font-size="10" fill="#4a4152">status: unpaid → paid</text>
+  <text x="672" y="252" class="sans" font-size="10.5" fill="#8a7a92">处理前先查状态；重复的直接跳过</text>
+
+  <g class="sans" font-size="11" fill="#4a4152">
+    <text x="662" y="298">数据库唯一索引 / 状态机 / 版本号 CAS</text>
+    <text x="662" y="326">fencing token：资源只认更大的令牌</text>
+    <text x="662" y="354">99% 场景：Redisson 普通锁 + 幂等就够了</text>
+    <text x="662" y="382">锁真的丢了，最多重复一次，不会出错</text>
+  </g>
+
+  <rect x="658" y="396" width="250" height="84" rx="10" fill="#eef7f2" stroke="#bfdccd" stroke-width="1.2"/>
+  <text x="674" y="422" class="sans" font-size="10.5" font-weight="700" fill="#2f7d62">默认选它</text>
+  <text x="674" y="444" class="sans" font-size="10.8" fill="#4a4152">成本最低、兜底最稳：锁出问题</text>
+  <text x="674" y="464" class="sans" font-size="10.8" fill="#4a4152">时，数据层还能把重复挡在门外</text>
+
+  <!-- 底栏 -->
+  <rect x="36" y="528" width="888" height="54" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="480" y="560" text-anchor="middle" class="sans" font-size="11.5" fill="#302b38"><tspan font-weight="700">怎么选：</tspan>默认 Redisson RLock + 业务幂等兜底；强一致要求 → ZooKeeper / etcd；RedLock 了解原理与争议即可</text>
+</svg>
