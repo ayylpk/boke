@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="图 1 过期不等于删除：惰性删除与定期删除两条路径">
+  <title>图 1 过期不等于删除：惰性删除与定期删除两条路径</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="600" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">过期 ≠ 删除：一条 key 的两条清除路径</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">TTL 到点只是逻辑过期；内存里的数据要靠「被访问」或「被抽样」才会真正删掉</text>
+
+  <!-- 顶部 -->
+  <rect x="290" y="92" width="380" height="50" rx="12" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.4"/>
+  <text x="480" y="122" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#8a5a2b">TTL 到点：逻辑上已过期，内存还没释放</text>
+
+  <!-- 分叉箭头 -->
+  <g stroke="#c5b5cb" stroke-width="1.5" fill="none">
+    <path d="M410 142 L270 186"/>
+    <path d="M550 142 L690 186"/>
+  </g>
+  <path d="M262 189l14-11 1 14z" fill="#c5b5cb"/>
+  <path d="M698 189l-15-11 -1 14z" fill="#c5b5cb"/>
+
+  <!-- 左：惰性删除 -->
+  <rect x="36" y="190" width="430" height="330" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="58" y="216" class="mono" font-size="10.5" fill="#675473" letter-spacing="1">路径 1 · 惰性删除（访问时）</text>
+  <text x="58" y="246" class="serif" font-size="19" font-weight="700" fill="#302b38">被访问到 → 顺手删掉</text>
+  <line x1="58" y1="260" x2="444" y2="260" stroke="#e2d5e5" stroke-width="1"/>
+
+  <rect x="54" y="272" width="394" height="86" rx="8" fill="#ffffff" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="68" y="294" class="mono" font-size="10" fill="#4a4152">SET name zhangsan EX 10</text>
+  <text x="68" y="314" class="mono" font-size="10" fill="#8a7a92"># 等 10 秒，什么都不做：key 还在内存里</text>
+  <text x="68" y="334" class="mono" font-size="10" fill="#675473">GET name → 发现过期 → 删除 → 返回 nil</text>
+
+  <g fill="#675473">
+    <circle cx="64" cy="382" r="3"/>
+    <circle cx="64" cy="406" r="3"/>
+    <circle cx="64" cy="430" r="3"/>
+  </g>
+  <g class="sans" font-size="12" fill="#4a4152">
+    <text x="76" y="386">优点：对 CPU 极其友好，只检查被访问的 key</text>
+    <text x="76" y="410">缺点：冷 key 过期后再没人碰，就一直占内存</text>
+    <text x="76" y="434" fill="#675473">→ DBSIZE 比预期大、内存不降的头号原因</text>
+  </g>
+  <text x="58" y="474" class="sans" font-size="10.5" fill="#a89bb0">对应函数：expireIfNeeded()；删除会同步给从库与 AOF</text>
+  <text x="58" y="496" class="sans" font-size="10.5" fill="#a89bb0">只要被访问到，就绝不会读到已过期的值</text>
+
+  <!-- 右：定期删除 -->
+  <rect x="494" y="190" width="430" height="330" rx="14" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="516" y="216" class="mono" font-size="10.5" fill="#a46b5e" letter-spacing="1">路径 2 · 定期删除（后台抽样）</text>
+  <text x="516" y="246" class="serif" font-size="19" font-weight="700" fill="#8a5a2b">每秒 10 次，每次抽 20 个</text>
+  <line x1="516" y1="260" x2="902" y2="260" stroke="#f0dcc0" stroke-width="1"/>
+
+  <g fill="#c08a55">
+    <circle cx="522" cy="282" r="3"/>
+    <circle cx="522" cy="306" r="3"/>
+    <circle cx="522" cy="330" r="3"/>
+    <circle cx="522" cy="354" r="3"/>
+  </g>
+  <g class="sans" font-size="11.8" fill="#4a4152">
+    <text x="534" y="286">触发：serverCron → activeExpireCycle()</text>
+    <text x="534" y="310">抽样：从 expires 字典随机抽 20 个 key</text>
+    <text x="534" y="334">继续：过期比例 &gt; 10% 就再抽一轮</text>
+    <text x="534" y="358">刹车：时间用完立刻退出，让出 CPU</text>
+  </g>
+
+  <rect x="516" y="380" width="180" height="66" rx="10" fill="#ffffff" stroke="#e7c39f" stroke-width="1.2"/>
+  <text x="606" y="400" text-anchor="middle" class="sans" font-size="10.5" fill="#a46b5e">slow 周期</text>
+  <text x="606" y="424" text-anchor="middle" class="serif" font-size="16" font-weight="700" fill="#8a5a2b">单次 ≤ 25ms</text>
+  <text x="606" y="440" text-anchor="middle" class="sans" font-size="9" fill="#a89bb0">hz=10 时，周期的 25%</text>
+
+  <rect x="712" y="380" width="190" height="66" rx="10" fill="#ffffff" stroke="#e7c39f" stroke-width="1.2"/>
+  <text x="807" y="400" text-anchor="middle" class="sans" font-size="10.5" fill="#a46b5e">fast 周期</text>
+  <text x="807" y="424" text-anchor="middle" class="serif" font-size="16" font-weight="700" fill="#8a5a2b">单次 ≤ 1ms</text>
+  <text x="807" y="440" text-anchor="middle" class="sans" font-size="9" fill="#a89bb0">beforeSleep 前，过期 ≥10% 才跑</text>
+
+  <text x="516" y="474" class="sans" font-size="11.5" fill="#a46b5e">为什么不全量扫？全量遍历会阻塞单线程主线程</text>
+  <text x="516" y="496" class="sans" font-size="11.5" fill="#8a7a92">抽样 + 时间片 = CPU 与内存之间的折中</text>
+
+  <!-- 底部 -->
+  <rect x="36" y="542" width="888" height="42" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="480" y="568" text-anchor="middle" class="sans" font-size="11.5" fill="#4a4152">如果没人访问的过期 key 一直没被抽到，内存先顶到 maxmemory → 由下一章的淘汰策略兜底</text>
+</svg>

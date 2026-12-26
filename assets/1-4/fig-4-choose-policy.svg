@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 4 maxmemory-policy 选型决策">
+  <title>图 4 maxmemory-policy 选型决策</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">maxmemory-policy 怎么选：先问有没有不能丢的数据</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">默认是 noeviction —— 不设策略，内存满时写命令直接报 OOM</text>
+
+  <!-- 根问题 -->
+  <rect x="240" y="92" width="480" height="52" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+  <text x="480" y="124" text-anchor="middle" class="serif" font-size="14.5" font-weight="700" fill="#302b38">这个实例里，有没有绝对不能丢的数据？</text>
+
+  <!-- 分叉线 -->
+  <g stroke="#c5b5cb" stroke-width="1.5" fill="none">
+    <line x1="480" y1="144" x2="480" y2="162"/>
+    <line x1="171" y1="162" x2="789" y2="162"/>
+    <line x1="171" y1="162" x2="171" y2="190"/>
+    <line x1="480" y1="162" x2="480" y2="190"/>
+    <line x1="789" y1="162" x2="789" y2="190"/>
+  </g>
+  <g fill="#c5b5cb">
+    <path d="M171 196l-5-10h10z"/>
+    <path d="M480 196l-5-10h10z"/>
+    <path d="M789 196l-5-10h10z"/>
+  </g>
+
+  <!-- 左：不能丢 -->
+  <rect x="36" y="196" width="270" height="176" rx="14" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="56" y="222" class="mono" font-size="10.5" fill="#a46b5e" letter-spacing="1">有 · 不能丢</text>
+  <text x="56" y="248" class="serif" font-size="17" font-weight="700" fill="#8a5a2b">noeviction</text>
+  <g class="sans" font-size="11.2" fill="#4a4152">
+    <text x="56" y="276">不淘汰；写满直接报 OOM</text>
+    <text x="56" y="298">靠内存监控 + 扩容保平安</text>
+    <text x="56" y="320">缓存与队列/数据库别挤在一起</text>
+  </g>
+
+  <!-- 中：纯缓存 -->
+  <rect x="345" y="196" width="270" height="176" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="365" y="222" class="mono" font-size="10.5" fill="#675473" letter-spacing="1">没有 · 纯缓存</text>
+  <text x="365" y="248" class="serif" font-size="17" font-weight="700" fill="#302b38">allkeys-* 里挑</text>
+  <g class="sans" font-size="11.2" fill="#4a4152">
+    <text x="365" y="276">热点明显 → allkeys-lru（默认推荐）</text>
+    <text x="365" y="298">怕批量任务冲热点 → allkeys-lfu</text>
+    <text x="365" y="320">访问均匀、循环读 → allkeys-random</text>
+  </g>
+
+  <!-- 右：混存 -->
+  <rect x="654" y="196" width="270" height="176" rx="14" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="674" y="222" class="mono" font-size="10.5" fill="#a46b5e" letter-spacing="1">混存 · 缓存 + 持久</text>
+  <text x="674" y="248" class="serif" font-size="17" font-weight="700" fill="#8a5a2b">volatile-* 里挑</text>
+  <g class="sans" font-size="11.2" fill="#4a4152">
+    <text x="674" y="276">volatile-lru / volatile-lfu</text>
+    <text x="674" y="298">给「可先扔」的数据设短 TTL → volatile-ttl</text>
+    <text x="674" y="320">没 TTL 的 key 永不淘汰：能拆就拆</text>
+  </g>
+
+  <!-- 底部：配套配置 -->
+  <rect x="36" y="392" width="888" height="148" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="418" class="sans" font-size="11" font-weight="700" fill="#8a7a92">配套配置</text>
+
+  <rect x="54" y="428" width="420" height="98" rx="8" fill="#faf7fb" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="68" y="450" class="mono" font-size="10" fill="#4a4152">maxmemory 4gb</text>
+  <text x="68" y="470" class="mono" font-size="10" fill="#675473">maxmemory-policy allkeys-lru</text>
+  <text x="68" y="490" class="mono" font-size="10" fill="#4a4152">maxmemory-samples 5</text>
+  <text x="68" y="510" class="mono" font-size="10" fill="#8a5a2b">lfu-log-factor 10 ; lfu-decay-time 1</text>
+
+  <g class="sans" font-size="11.2" fill="#4a4152">
+    <text x="496" y="452">· 改前先看 INFO keyspace 的 expires 占比</text>
+    <text x="496" y="476">· 运行时 CONFIG SET 可动态改，CONFIG REWRITE 落盘</text>
+    <text x="496" y="500">· evicted_keys 高 = 内存不够；expired_keys 高 = TTL 生效</text>
+    <text x="496" y="524">· volatile-* 遇到没有 TTL 的 key，等于 noeviction</text>
+  </g>
+</svg>

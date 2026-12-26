@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-label="图 2 8 种淘汰策略：2 个范围 × 4 种算法">
+  <title>图 2 8 种淘汰策略：2 个范围 × 4 种算法</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="600" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">8 种淘汰策略：2 个范围 × 4 种算法，外加 1 个不淘汰</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">默认是 noeviction；volatile-* 只挑带 TTL 的 key —— 一个都没有时就退化成 noeviction</text>
+
+  <!-- noeviction -->
+  <rect x="36" y="92" width="888" height="42" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.3"/>
+  <text x="56" y="118" class="sans" font-size="11.5" fill="#4a4152"><tspan class="mono" fill="#8a5a2b">noeviction</tspan>（默认）：不淘汰，写命令直接返回 OOM 错误；读、DEL 仍可执行 —— 适合当数据库用、数据不能丢的场景</text>
+
+  <!-- 列头 -->
+  <rect x="150" y="146" width="188" height="40" rx="8" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="244" y="164" text-anchor="middle" class="serif" font-size="15" font-weight="700" fill="#302b38">random</text>
+  <text x="244" y="180" text-anchor="middle" class="sans" font-size="9.8" fill="#675473">随机删</text>
+
+  <rect x="344" y="146" width="188" height="40" rx="8" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="438" y="164" text-anchor="middle" class="serif" font-size="15" font-weight="700" fill="#302b38">lru</text>
+  <text x="438" y="180" text-anchor="middle" class="sans" font-size="9.8" fill="#675473">最近最少使用（看上次访问）</text>
+
+  <rect x="538" y="146" width="188" height="40" rx="8" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="632" y="164" text-anchor="middle" class="serif" font-size="15" font-weight="700" fill="#302b38">lfu</text>
+  <text x="632" y="180" text-anchor="middle" class="sans" font-size="9.8" fill="#675473">最不经常使用（看访问次数）</text>
+
+  <rect x="732" y="146" width="188" height="40" rx="8" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="826" y="164" text-anchor="middle" class="serif" font-size="15" font-weight="700" fill="#302b38">ttl</text>
+  <text x="826" y="180" text-anchor="middle" class="sans" font-size="9.8" fill="#675473">剩余 TTL 最小的先删</text>
+
+  <!-- 行标签 -->
+  <rect x="36" y="196" width="106" height="176" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+  <text x="89" y="258" text-anchor="middle" class="serif" font-size="15" font-weight="700" fill="#675473">allkeys-*</text>
+  <text x="89" y="282" text-anchor="middle" class="sans" font-size="10" fill="#4a4152">全体 key</text>
+  <text x="89" y="300" text-anchor="middle" class="sans" font-size="10" fill="#4a4152">都可能被淘汰</text>
+  <text x="89" y="322" text-anchor="middle" class="sans" font-size="9.2" fill="#8a7a92">不管有没有 TTL</text>
+
+  <rect x="36" y="382" width="106" height="176" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.4"/>
+  <text x="89" y="444" text-anchor="middle" class="serif" font-size="15" font-weight="700" fill="#8a5a2b">volatile-*</text>
+  <text x="89" y="468" text-anchor="middle" class="sans" font-size="10" fill="#4a4152">只在设了 TTL</text>
+  <text x="89" y="486" text-anchor="middle" class="sans" font-size="10" fill="#4a4152">的 key 里挑</text>
+  <text x="89" y="508" text-anchor="middle" class="sans" font-size="9.2" fill="#a46b5e">没 TTL 的不碰</text>
+
+  <!-- 第一行：allkeys -->
+  <rect x="150" y="196" width="188" height="176" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="162" y="222" class="mono" font-size="11.5" font-weight="700" fill="#675473">allkeys-random</text>
+  <text x="162" y="248" class="sans" font-size="11" fill="#4a4152">随机挑一个删掉</text>
+  <line x1="162" y1="264" x2="326" y2="264" stroke="#ece3ef" stroke-width="1"/>
+  <text x="162" y="284" class="sans" font-size="9.5" fill="#a89bb0">适合</text>
+  <text x="162" y="306" class="sans" font-size="10.8" fill="#4a4152">访问分布均匀、</text>
+  <text x="162" y="326" class="sans" font-size="10.8" fill="#4a4152">循环读取、无热点</text>
+
+  <rect x="344" y="196" width="188" height="176" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="356" y="222" class="mono" font-size="11.5" font-weight="700" fill="#675473">allkeys-lru</text>
+  <text x="356" y="248" class="sans" font-size="11" fill="#4a4152">最久没被访问的先删</text>
+  <line x1="356" y1="264" x2="520" y2="264" stroke="#ece3ef" stroke-width="1"/>
+  <text x="356" y="284" class="sans" font-size="9.5" fill="#a89bb0">适合</text>
+  <text x="356" y="306" class="sans" font-size="10.8" fill="#4a4152">纯缓存首选</text>
+  <text x="356" y="326" class="sans" font-size="10.8" fill="#8a7a92">不知道选啥就选它</text>
+
+  <rect x="538" y="196" width="188" height="176" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="550" y="222" class="mono" font-size="11.5" font-weight="700" fill="#675473">allkeys-lfu</text>
+  <text x="550" y="248" class="sans" font-size="11" fill="#4a4152">访问次数最少的先删</text>
+  <line x1="550" y1="264" x2="714" y2="264" stroke="#ece3ef" stroke-width="1"/>
+  <text x="550" y="284" class="sans" font-size="9.5" fill="#a89bb0">适合</text>
+  <text x="550" y="306" class="sans" font-size="10.8" fill="#4a4152">热点稳定、怕被</text>
+  <text x="550" y="326" class="sans" font-size="10.8" fill="#4a4152">批量任务冲掉热点</text>
+
+  <rect x="732" y="196" width="188" height="176" rx="10" fill="#faf7fb" stroke="#d9cfdd" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="744" y="222" class="mono" font-size="11.5" font-weight="700" fill="#a89bb0">allkeys-ttl</text>
+  <text x="744" y="248" class="sans" font-size="11" fill="#a89bb0">不存在这个策略</text>
+  <line x1="744" y1="264" x2="908" y2="264" stroke="#ece3ef" stroke-width="1"/>
+  <text x="744" y="284" class="sans" font-size="9.5" fill="#a89bb0">为什么</text>
+  <text x="744" y="306" class="sans" font-size="10.8" fill="#8a7a92">ttl 只能配 volatile</text>
+  <text x="744" y="326" class="sans" font-size="10.8" fill="#8a7a92">没 TTL 就没有剩余 TTL</text>
+
+  <!-- 第二行：volatile -->
+  <rect x="150" y="382" width="188" height="176" rx="10" fill="#fffdf8" stroke="#e7c39f" stroke-width="1.3"/>
+  <text x="162" y="408" class="mono" font-size="11.3" font-weight="700" fill="#8a5a2b">volatile-random</text>
+  <text x="162" y="434" class="sans" font-size="11" fill="#4a4152">带 TTL 的 key 里随机删</text>
+  <line x1="162" y1="450" x2="326" y2="450" stroke="#f3e6d4" stroke-width="1"/>
+  <text x="162" y="470" class="sans" font-size="9.5" fill="#a89bb0">适合</text>
+  <text x="162" y="492" class="sans" font-size="10.8" fill="#4a4152">缓存与持久数据</text>
+  <text x="162" y="512" class="sans" font-size="10.8" fill="#4a4152">混存</text>
+
+  <rect x="344" y="382" width="188" height="176" rx="10" fill="#fffdf8" stroke="#e7c39f" stroke-width="1.3"/>
+  <text x="356" y="408" class="mono" font-size="11.3" font-weight="700" fill="#8a5a2b">volatile-lru</text>
+  <text x="356" y="434" class="sans" font-size="11" fill="#4a4152">带 TTL 的 key 里最久未访问</text>
+  <line x1="356" y1="450" x2="520" y2="450" stroke="#f3e6d4" stroke-width="1"/>
+  <text x="356" y="470" class="sans" font-size="9.5" fill="#a89bb0">适合</text>
+  <text x="356" y="492" class="sans" font-size="10.8" fill="#4a4152">缓存 + 持久混存</text>
+  <text x="356" y="512" class="sans" font-size="10.8" fill="#8a7a92">能拆实例就拆</text>
+
+  <rect x="538" y="382" width="188" height="176" rx="10" fill="#fffdf8" stroke="#e7c39f" stroke-width="1.3"/>
+  <text x="550" y="408" class="mono" font-size="11.3" font-weight="700" fill="#8a5a2b">volatile-lfu</text>
+  <text x="550" y="434" class="sans" font-size="11" fill="#4a4152">带 TTL 的 key 里访问最少</text>
+  <line x1="550" y1="450" x2="714" y2="450" stroke="#f3e6d4" stroke-width="1"/>
+  <text x="550" y="470" class="sans" font-size="9.5" fill="#a89bb0">适合</text>
+  <text x="550" y="492" class="sans" font-size="10.8" fill="#4a4152">混存 + 有稳定热点</text>
+  <text x="550" y="512" class="sans" font-size="10.8" fill="#8a7a92">同上</text>
+
+  <rect x="732" y="382" width="188" height="176" rx="10" fill="#fffdf8" stroke="#e7c39f" stroke-width="1.3"/>
+  <text x="744" y="408" class="mono" font-size="11.3" font-weight="700" fill="#8a5a2b">volatile-ttl</text>
+  <text x="744" y="434" class="sans" font-size="11" fill="#4a4152">剩余 TTL 最小的先删</text>
+  <line x1="744" y1="450" x2="908" y2="450" stroke="#f3e6d4" stroke-width="1"/>
+  <text x="744" y="470" class="sans" font-size="9.5" fill="#a89bb0">适合</text>
+  <text x="744" y="492" class="sans" font-size="10.8" fill="#4a4152">越早过期越先扔</text>
+  <text x="744" y="512" class="sans" font-size="10.8" fill="#4a4152">适合分级 TTL</text>
+
+  <text x="56" y="582" class="sans" font-size="10" fill="#a89bb0">Redis 8.6 新增 allkeys-lrm / volatile-lrm：LRM 只在写操作更新时间戳、读不更新，专门淘汰「很久没改过」的 key。</text>
+</svg>
