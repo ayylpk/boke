@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 3 LRU 与 LFU：近似实现与那个 24bit 字段">
+  <title>图 3 LRU 与 LFU：近似实现与那个 24bit 字段</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">LRU 与 LFU：Redis 都不用精确实现</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">对象里只有一个 24bit 字段：LRU 拿来存上次访问时间；LFU 拆成 16bit 衰减时间 + 8bit 对数计数</text>
+
+  <!-- 左：LRU -->
+  <rect x="36" y="92" width="430" height="306" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="58" y="120" class="mono" font-size="10.5" fill="#675473" letter-spacing="1">LRU · 看「上次访问」</text>
+  <text x="58" y="150" class="serif" font-size="19" font-weight="700" fill="#302b38">采样几个，挑最久没用的</text>
+  <line x1="58" y1="164" x2="444" y2="164" stroke="#e2d5e5" stroke-width="1"/>
+
+  <g fill="#675473">
+    <circle cx="64" cy="190" r="3"/>
+    <circle cx="64" cy="216" r="3"/>
+    <circle cx="64" cy="242" r="3"/>
+    <circle cx="64" cy="268" r="3"/>
+  </g>
+  <g class="sans" font-size="11.8" fill="#4a4152">
+    <text x="78" y="194">每个对象记 24bit 上次访问时间（秒级精度）</text>
+    <text x="78" y="220">淘汰时随机采样 maxmemory-samples 个（默认 5）</text>
+    <text x="78" y="246">配合 16 个候选淘汰池（3.0+），挑最久未用的删</text>
+    <text x="78" y="272">不维护全局链表：省内存，但结果不精确</text>
+  </g>
+
+  <rect x="58" y="298" width="386" height="72" rx="10" fill="#ffffff" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="74" y="326" class="sans" font-size="11.2" fill="#4a4152">maxmemory-samples 5 → 10：</text>
+  <text x="74" y="350" class="sans" font-size="11.2" fill="#675473">越接近理论 LRU，代价是采样越多、CPU 越贵</text>
+
+  <!-- 右：LFU -->
+  <rect x="494" y="92" width="430" height="306" rx="14" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="516" y="120" class="mono" font-size="10.5" fill="#a46b5e" letter-spacing="1">LFU · 看「访问频率」</text>
+  <text x="516" y="150" class="serif" font-size="19" font-weight="700" fill="#8a5a2b">16bit 衰减时间 + 8bit 计数</text>
+  <line x1="516" y1="164" x2="902" y2="164" stroke="#f0dcc0" stroke-width="1"/>
+
+  <!-- 24bit 字段示意 -->
+  <rect x="516" y="178" width="248" height="40" rx="4" fill="#ffffff" stroke="#c08a55" stroke-width="1.4"/>
+  <text x="640" y="197" text-anchor="middle" class="serif" font-size="13" font-weight="700" fill="#8a5a2b">16bit · 上次衰减时间</text>
+  <text x="640" y="212" text-anchor="middle" class="sans" font-size="9.2" fill="#a46b5e">单位：分钟</text>
+  <rect x="768" y="178" width="130" height="40" rx="4" fill="#ffe3c2" stroke="#c08a55" stroke-width="1.4"/>
+  <text x="833" y="197" text-anchor="middle" class="serif" font-size="13" font-weight="700" fill="#8a5a2b">8bit · 对数计数</text>
+  <text x="833" y="212" text-anchor="middle" class="sans" font-size="9.2" fill="#a46b5e">0 ~ 255</text>
+
+  <g fill="#c08a55">
+    <circle cx="522" cy="244" r="3"/>
+    <circle cx="522" cy="270" r="3"/>
+    <circle cx="522" cy="296" r="3"/>
+  </g>
+  <g class="sans" font-size="11.5" fill="#4a4152">
+    <text x="536" y="248">计数按概率 +1：lfu-log-factor 默认 10</text>
+    <text x="536" y="274">每分钟衰减：lfu-decay-time 默认 1，久不访问就降</text>
+    <text x="536" y="300">新 key 初始计数 5：避免刚写入就被误杀</text>
+  </g>
+
+  <rect x="516" y="314" width="386" height="62" rx="10" fill="#ffffff" stroke="#e7c39f" stroke-width="1.2"/>
+  <text x="532" y="338" class="sans" font-size="11.2" fill="#4a4152">lfu-log-factor 越大越难涨：区分高频好、低频糙</text>
+  <text x="532" y="360" class="sans" font-size="11.2" fill="#a46b5e">lfu-decay-time 设 0 = 永不衰减；默认 1 分钟</text>
+
+  <!-- 底部：两个坑 -->
+  <rect x="36" y="416" width="888" height="128" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="442" class="sans" font-size="11" font-weight="700" fill="#8a7a92">两个各有一个坑</text>
+
+  <text x="58" y="470" class="serif" font-size="14" font-weight="700" fill="#302b38">LRU 的坑：缓存污染</text>
+  <text x="58" y="494" class="sans" font-size="11.5" fill="#4a4152">一次全表扫描把大量冷 key 刷成「最近访问」，真热点反被挤掉。</text>
+  <text x="58" y="522" class="sans" font-size="11" fill="#8a7a92">→ 热点稳定、怕批量任务的场景，换 LFU</text>
+
+  <line x1="480" y1="428" x2="480" y2="532" stroke="#ece3ef" stroke-width="1"/>
+
+  <text x="500" y="470" class="serif" font-size="14" font-weight="700" fill="#8a5a2b">LFU 的坑：新 key 误杀</text>
+  <text x="500" y="494" class="sans" font-size="11.5" fill="#4a4152">新 key 从 5 起步，瞬间写入一大批时容易被老 key 压住先淘汰。</text>
+  <text x="500" y="522" class="sans" font-size="11" fill="#8a7a92">→ 别在内存快满时一次性灌大量新 key</text>
+</svg>

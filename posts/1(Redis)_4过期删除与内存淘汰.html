@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Redis 过期删除与内存淘汰：TTL 到了，key 为什么不消失？ · 栈边札记</title>
+  <meta name="description" content="设了 EXPIRE 不等于到点就删：Redis 用惰性删除 + 定期抽样删除，过期 key 可能长期占着内存；内存顶到 maxmemory 才轮到淘汰策略兜底——默认 noeviction，其余 7 种是「范围 × 算法」的组合（Redis 8.6 又加了 LRM）。顺带讲清定期删除的 slow/fast 参数、LRU/LFU 的近似实现，以及怎么选、怎么排。">
+  <meta property="og:title" content="Redis 过期删除与内存淘汰：TTL 到了，key 为什么不消失？">
+  <meta property="og:description" content="设了 EXPIRE 不等于到点就删：Redis 用惰性删除 + 定期抽样删除，过期 key 可能长期占着内存；内存顶到 maxmemory 才轮到淘汰策略兜底——默认 noeviction，其余 7 种是「范围 × 算法」的组合（Redis 8.6 又加了 LRM）。顺带讲清定期删除的 slow/fast 参数、LRU/LFU 的近似实现，以及怎么选、怎么排。">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://www.sorasakihina.cn/posts/1(Redis)_4%E8%BF%87%E6%9C%9F%E5%88%A0%E9%99%A4%E4%B8%8E%E5%86%85%E5%AD%98%E6%B7%98%E6%B1%B0.html">
+    <link rel="alternate" type="application/rss+xml" title="栈边札记" href="https://www.sorasakihina.cn/rss.xml">
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=9">
+  <script src="../assets/reader.js?v=4" defer></script>
+</head>
+<body>
+<header class="bar frame">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="../assets/mark.svg" alt="">栈边札记</a>
+  <nav aria-label="主导航"><a href="../knowledge.html" aria-current="page">知识库</a><a href="../articles.html" >搜索</a><a href="../about.html" >关于</a></nav>
+  <div class="tools"><button type="button" class="hina-watch" aria-label="日奈的便笺" title="日奈的便笺" aria-haspopup="dialog"><img src="../assets/hina-sigil.svg" alt=""></button><select class="season" aria-label="季节主题"><option value="auto">自动</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select><button class="icon mode" aria-label="切换深色模式"></button></div>
+</header>
+<main class="inner frame reader"><article class="article-page" data-category="redis">
+    <div class="crumb"><a href="../knowledge.html">知识库</a> / <a href="../category-stack.html">技术栈</a> / <a href="../category-redis.html">Redis</a>
+      <button class="article-seal" type="button" aria-haspopup="dialog" aria-label="日奈的便笺"><img src="../assets/hina.svg" alt=""></button>
+    </div>
+    <h1>Redis 过期删除与内存淘汰：TTL 到了，key 为什么不消失？</h1>
+    <p class="lede">设了 EXPIRE 不等于到点就删：Redis 用惰性删除 + 定期抽样删除，过期 key 可能长期占着内存；内存顶到 maxmemory 才轮到淘汰策略兜底——默认 noeviction，其余 7 种是「范围 × 算法」的组合（Redis 8.6 又加了 LRM）。顺带讲清定期删除的 slow/fast 参数、LRU/LFU 的近似实现，以及怎么选、怎么排。</p>
+    <div class="meta"><span class="article-category-chip">概念</span><span>进阶</span><time>2026-12-26</time><span>约 18 分钟</span><a href="../articles.html?tag=Redis">#Redis</a><a href="../articles.html?tag=%E8%BF%87%E6%9C%9F%E5%88%A0%E9%99%A4">#过期删除</a><a href="../articles.html?tag=%E5%86%85%E5%AD%98%E6%B7%98%E6%B1%B0">#内存淘汰</a><a href="../articles.html?tag=LRU">#LRU</a><a href="../articles.html?tag=LFU">#LFU</a><a href="../articles.html?tag=maxmemory">#maxmemory</a></div>
+    <div class="prose"><p>前面几篇讲缓存穿透、击穿、雪崩时，一直在用 TTL；持久化那篇也顺带提过「过期 key 会被处理」。这一篇补上那个一直被默认的前提：<strong>给 key 设了过期时间，到点之后是谁、什么时候把它删掉？</strong> 以及更常见的追问：既然设了过期，为什么 <code>DBSIZE</code> 比预期大、内存没降？内存真的到顶了又删谁？</p>
+<p>先把两个容易混的概念分开：</p>
+<ul>
+<li><strong>过期删除</strong>：key 的 TTL 到了，它该被清掉。由「惰性删除 + 定期删除」负责。</li>
+<li><strong>内存淘汰</strong>：内存到了 <code>maxmemory</code>，按 <code>maxmemory-policy</code> 挑一批 key 删掉腾地方。是兜底机制。</li>
+</ul>
+<h2 id="part-1">一、过期后不会立刻删：惰性删除 + 定期删除</h2>
+<p>先记住三个前提：</p>
+<ol>
+<li><strong>Redis 不给每个 key 挂定时器。</strong> 百万级 key 就是百万级定时任务，光维护这些定时器的开销就受不了。</li>
+<li><strong>TTL 不存在 key 对象里。</strong> 不设过期的 key 不该为「用不到的功能」多占一个字段；设了过期时间的 key，统一记在另一个 <code>expires</code> 字典里（key → 过期时间戳）。</li>
+<li><strong>过期 ≠ 被删除。</strong> TTL 到点只是「逻辑上过期」，内存里那份键值对还在。真要释放内存，得靠下面两条路径。</li>
+</ol>
+<p>两条路径的分工是：<strong>惰性删除</strong>在访问时顺手查，<strong>定期删除</strong>在后台抽样清。两者配合，过期 key 最终都会被删；但「最终」可能是很久以后。</p>
+<h3>惰性删除：被访问到才检查</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>127.0.0.1:6379&gt; SET name zhangsan EX 10      <span class="hljs-comment"># 10 秒后过期</span>
+OK
+
+<span class="hljs-comment"># —— 等 10 秒，中间什么都不做：key 还在内存里 ——</span>
+127.0.0.1:6379&gt; DBSIZE                        <span class="hljs-comment"># 依然会被算进去</span>
+(<span class="hljs-built_in">integer</span>) 1
+
+127.0.0.1:6379&gt; GET name                      <span class="hljs-comment"># 访问时发现过期 → 删除 → 返回 nil</span>
+(nil)
+</code></pre></section><p>每次读写 key 之前，Redis 都会先做一次 <code>expireIfNeeded</code> 判断：过期了就删掉（并把这次删除同步给从库和 AOF），再把这个 key 当作不存在。</p>
+<ul>
+<li><strong>优点</strong>：对 CPU 极其友好。只有被访问到的 key 才需要付出检查成本，不浪费任何后台时间。</li>
+<li><strong>缺点</strong>：对内存不友好。<strong>冷 key 一过期就再也没人碰，它就一直占着内存</strong>——<code>DBSIZE</code> 比预期大、内存没及时释放，头号原因就在这里。</li>
+</ul>
+<h3>定期删除：每秒抽 10 次，每次抽 20 个</h3>
+<p>只靠惰性删除不够，Redis 还会周期性主动扫一遍。它由 <code>serverCron</code> 定时任务驱动，调用 <code>activeExpireCycle()</code>，不是全量遍历，而是<strong>随机抽样</strong>：</p>
+<ol>
+<li>从 <code>expires</code> 字典随机抽 <strong>20 个</strong> key（默认配置下）；</li>
+<li>逐个判断是否过期，过期的删掉；</li>
+<li>如果这一批里过期的比例 <strong>超过 10%</strong>，说明过期 key 还很密，再来一轮；否则换下一个 db；</li>
+<li>一轮有<strong>时间上限</strong>，到点立刻退出，把 CPU 让给客户端请求。</li>
+</ol>
+<blockquote>
+<p><strong>版本差</strong>：草稿和很多旧资料写的「过期比例超过 25% 就继续抽」是 <strong>Redis 6.0 之前</strong>的规则。6.0 重写了主动过期循环，默认阈值降到 <strong>10%</strong>（源码 <code>ACTIVE_EXPIRE_CYCLE_ACCEPTABLE_STALE = 10</code>），并且改成可按 <code>active-expire-effort</code> 调整。面试按 6.x / 7.x 答 10%，被追问「以前是多少」再答 25%。</p>
+</blockquote>
+<p>主动过期分两种模式：slow 和 fast。</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>slow（慢周期）</th>
+<th>fast（快周期）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>触发位置</td>
+<td><code>serverCron</code> 定时任务</td>
+<td>事件循环 <code>beforeSleep()</code>，每次休眠前</td>
+</tr>
+<tr>
+<td>频率</td>
+<td>每秒 <code>hz</code> 次（默认 10，约每 100ms 一次）</td>
+<td>事件循环每次休眠前，但两次 fast 至少间隔 2ms</td>
+</tr>
+<tr>
+<td>生效条件</td>
+<td>到时间就执行</td>
+<td>估算的过期 key 占比 ≥ 10%，或上一轮 slow 超时没跑完，才启动</td>
+</tr>
+<tr>
+<td>时间上限</td>
+<td>周期的 25%：<code>hz=10</code> 时 = 25ms</td>
+<td>1ms（1000µs）</td>
+</tr>
+<tr>
+<td>处理量</td>
+<td>每个 db 抽 20 个，过期比例 &gt; 10% 继续抽，直到时间用完</td>
+<td>同上，只是时间更短、更轻量</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../assets/1-4/fig-1-expire-paths.svg"><img src="../assets/1-4/fig-1-expire-paths.svg" alt="图 1 过期不等于删除：惰性删除与定期删除两条路径"></a></p>
+<p>几个值得多看一眼的点：</p>
+<ul>
+<li><strong>为什么抽样、不全量？</strong> 全量遍历所有 key 会长时间阻塞单线程主线程，延迟直接起飞。抽样 + 时间片，是在 CPU 和内存之间取折中：过期 key 密集时快速清，稀疏时少干活。</li>
+<li><strong>「过期了内存没降」是预期行为，不是 bug。</strong> 假设活跃 key 有几百万、真正过期的只占 1%，抽 20 个很可能一个都抽不中；这些冷 key 只能等下一次被访问（惰性）或者等过期比例升上来（定期）。极端情况下，大量一次性短 TTL key 又没人读，内存会一直挂着——这时才轮到淘汰策略兜底。</li>
+<li><strong><code>active-expire-effort</code>（1~10，默认 1）是「力度」不是「开关」。</strong> 每加 1：每轮抽样 +5 个（最多 65 个），fast 上限 +0.25ms，slow 时间占比 +2%，可容忍的过期比例 −1%（拉满时只容忍 1%）。调高清理更积极，但更耗 CPU。</li>
+<li><strong>别一上来就 <code>hz 100</code>。</strong> 定期删除确实更勤了，但 <code>serverCron</code> 里的其他后台任务也跟着变勤，CPU 抖动和尾延迟都会变大。真要让内存降下来，先把 TTL 设合理、给过期时间加随机抖动（防同一秒大批过期，也就是上一篇说的雪崩），还紧再上淘汰策略。</li>
+<li><strong>从库不自己删过期 key。</strong> 主库删掉后把 <code>DEL</code> 同步给从库；从库读到一个「逻辑上已过期、但还没收到 DEL」的 key 时，按过期处理返回 <code>nil</code>，不会把脏数据读出去。</li>
+</ul>
+<h2 id="part-2">二、内存到顶：maxmemory 与 8 种淘汰策略</h2>
+<p>过期删除管的是「到期的 key」，淘汰管的是「还没到期但内存不够了」——两件不同的事。</p>
+<h3>触发时机：maxmemory</h3>
+<ul>
+<li><code>maxmemory</code> 设内存上限（64 位系统默认 0，不限制）。每次执行命令时都会检查内存，一旦 <code>used_memory</code> 超过上限，就按 <code>maxmemory-policy</code> 淘汰 key，直到降回上限以下。</li>
+<li>默认策略是 <strong><code>noeviction</code></strong>：不淘汰，写命令直接报错 <code>OOM command not allowed when used memory &gt; 'maxmemory'</code>；读命令和 <code>DEL</code> 之类的照常能用。线上「突然写不进去」多半就是没改默认值。</li>
+<li>如果策略跑完也腾不出足够内存，同样是报 OOM 错误。</li>
+<li>一个小口径：<code>maxmemory</code> 比的是 <code>used_memory</code>，不含主从复制缓冲、AOF 缓冲这些（<code>INFO memory</code> 里的 <code>mem_not_counted_for_evict</code> 单独统计）。开着复制或持久化时，要给缓冲留余量，别把 <code>maxmemory</code> 顶着物理内存设。</li>
+</ul>
+<h3>8 种策略：2 个范围 × 4 种算法 + 不淘汰</h3>
+<p><strong>范围</strong>两种：</p>
+<ul>
+<li><code>allkeys-*</code>：所有 key 都可能被淘汰，不管有没有 TTL；</li>
+<li><code>volatile-*</code>：只在<strong>设了 TTL 的 key</strong> 里挑，没有过期时间的数据永远不会被淘汰。</li>
+</ul>
+<p><strong>算法</strong>四种：<code>random</code>（随机）、<code>lru</code>（最近最少使用，看上次访问时间）、<code>lfu</code>（最不经常使用，看访问频率，Redis 4.0+）、<code>ttl</code>（剩余 TTL 最小的先删，只有 volatile 有）。</p>
+<table>
+<thead>
+<tr>
+<th>策略</th>
+<th>范围</th>
+<th>淘汰谁</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>noeviction</code></td>
+<td>—</td>
+<td>不淘汰，写入直接报错（默认）</td>
+<td>当数据库用、数据不能丢</td>
+</tr>
+<tr>
+<td><code>allkeys-random</code></td>
+<td>全体 key</td>
+<td>随机删</td>
+<td>访问分布均匀、无明显热点</td>
+</tr>
+<tr>
+<td><code>allkeys-lru</code></td>
+<td>全体 key</td>
+<td>最近最少使用（时间维度）</td>
+<td>纯缓存首选</td>
+</tr>
+<tr>
+<td><code>allkeys-lfu</code></td>
+<td>全体 key</td>
+<td>最不经常使用（频率维度）</td>
+<td>有明显热点、怕被批量任务冲掉</td>
+</tr>
+<tr>
+<td><code>volatile-random</code></td>
+<td>设了 TTL 的 key</td>
+<td>随机删</td>
+<td>缓存与持久数据混存</td>
+</tr>
+<tr>
+<td><code>volatile-lru</code></td>
+<td>设了 TTL 的 key</td>
+<td>最近最少使用</td>
+<td>缓存与持久数据混存</td>
+</tr>
+<tr>
+<td><code>volatile-lfu</code></td>
+<td>设了 TTL 的 key</td>
+<td>最不经常使用</td>
+<td>同上，按频率</td>
+</tr>
+<tr>
+<td><code>volatile-ttl</code></td>
+<td>设了 TTL 的 key</td>
+<td>剩余 TTL 最小的先删</td>
+<td>给「可先扔」的数据设更短 TTL</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../assets/1-4/fig-2-evict-matrix.svg"><img src="../assets/1-4/fig-2-evict-matrix.svg" alt="图 2 8 种淘汰策略：2 个范围 × 4 种算法"></a></p>
+<p>三个容易踩的坑：</p>
+<ol>
+<li><strong><code>volatile-*</code> 遇到没有 TTL 的 key，等于 <code>noeviction</code>。</strong> 实例里全是持久 key 时，它会一个都不淘汰、然后写命令报 OOM。混存场景最常见。</li>
+<li><strong>设 TTL 本身是要占内存的</strong>（<code>expires</code> 字典）。纯缓存场景用 <code>allkeys-*</code> 更省，也不需要给每个 key 都设过期。</li>
+<li><strong>「缓存 + 不能丢的数据」放一个实例本来就是不推荐的。</strong> 官方文档也建议：能拆就拆成两个实例，而不是靠 <code>volatile-*</code> 硬扛。</li>
+</ol>
+<blockquote>
+<p><strong>版本补丁</strong>：Redis 8.6 官方文档新增了 <code>allkeys-lrm</code> / <code>volatile-lrm</code>。LRM（Least Recently Modified）只看「上次修改时间」——只在写操作时更新时间戳，读不更新，适合「读得多、但很久没改过就可以扔」的数据。面试按主流的 8 种答，被追问再补这一条。</p>
+</blockquote>
+<h3>LRU 与 LFU：都是近似实现</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>LRU</th>
+<th>LFU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>判断依据</td>
+<td>距上次访问的时间，越久越先淘汰</td>
+<td>近期访问次数，越少越先淘汰</td>
+</tr>
+<tr>
+<td>解决什么</td>
+<td>通用缓存：最近没用过的先走</td>
+<td>有明显热点的场景</td>
+</tr>
+<tr>
+<td>典型问题</td>
+<td>一次批量扫表 / 全量导出会把大量冷 key 刷成「最近访问」，把真热点挤掉（缓存污染）</td>
+<td>新 key 天生计数低，刚写入时容易被误杀；计数需要时间积累</td>
+</tr>
+<tr>
+<td>Redis 实现</td>
+<td>近似 LRU：随机采样 <code>maxmemory-samples</code>（默认 5）个 key，挑其中最久未访问的；3.0 起还维护 16 个候选的淘汰池（eviction pool），不保存全局链表</td>
+<td>近似 LFU：对象的 24bit 字段拆成 8bit 对数计数（0~255，概率递增，<code>lfu-log-factor</code> 默认 10，约 100 万次访问到顶）+ 16bit 上次衰减时间（分钟）；<code>lfu-decay-time</code> 默认 1 分钟，新 key 初始计数 5</td>
+</tr>
+</tbody>
+</table>
+<p>为什么不用精确 LRU？维护所有 key 的全局链表，每个 key 多两个指针，每次访问还要挪节点，内存和 CPU 都不划算；而真实访问大多服从幂律分布（少数 key 拿走多数访问），采样近似和理论 LRU 的命中率差不了多少。文档也说：把 <code>maxmemory-samples</code> 调到 10，就已经非常接近理论 LRU，代价是每次淘汰多采样、多费点 CPU。</p>
+<p><a href="../assets/1-4/fig-3-lru-vs-lfu.svg"><img src="../assets/1-4/fig-3-lru-vs-lfu.svg" alt="图 3 LRU 与 LFU：近似实现与那个 24bit 字段"></a></p>
+<p>LFU 两个参数值得记一下：</p>
+<ul>
+<li><code>lfu-log-factor</code>（默认 10）：控制计数涨得多快。越大越难涨、越能区分高频；越小对低频访问的分辨率越高。</li>
+<li><code>lfu-decay-time</code>（默认 1，单位分钟）：访问频率会被「衰减」，避免一个曾经很热、现在已经没人访问的 key 永远赖着不走；设 0 表示永不衰减（RDB 里存的是绝对值）。</li>
+</ul>
+<h2 id="part-3">三、怎么选、怎么配、怎么查</h2>
+<h3>选型：先问一句「这个实例里有没有不能丢的数据」</h3>
+<p><a href="../assets/1-4/fig-4-choose-policy.svg"><img src="../assets/1-4/fig-4-choose-policy.svg" alt="图 4 maxmemory-policy 选型决策"></a></p>
+<ol>
+<li><strong>有绝对不能丢的数据</strong>（当数据库 / 队列 / 配置中心用）：<code>noeviction</code>，靠内存监控和扩容保平安，别指望淘汰策略替你兜；更好的做法是把缓存和持久数据拆成两个实例。</li>
+<li><strong>纯缓存</strong>：
+<ul>
+<li>访问有热点（二八分布，绝大多数场景）：<code>allkeys-lru</code>。官方说法是「没有理由选别的，它就是默认推荐」。</li>
+<li>热点很稳定，但怕全表扫描、离线导出这类批量访问把热点冲掉：<code>allkeys-lfu</code>。</li>
+<li>所有 key 访问频率差不多、循环读取：<code>allkeys-random</code>。</li>
+</ul>
+</li>
+<li><strong>缓存 + 持久数据混存</strong>：<code>volatile-lru</code> / <code>volatile-lfu</code> / <code>volatile-ttl</code>（给「可以先扔」的数据设更短的 TTL，就选 <code>volatile-ttl</code>）。但能拆实例就拆。</li>
+</ol>
+<h3>配置示例</h3>
+<section class="snippet"><header>ini<button type="button">复制代码</button></header><pre tabindex="0"><code>maxmemory 4gb
+maxmemory-policy allkeys-lru
+maxmemory-samples 5        <span class="hljs-comment"># 采样数：越大越接近真实 LRU/LFU，越耗 CPU</span>
+
+<span class="hljs-comment"># 用 lfu 策略时再关心这两项</span>
+lfu-log-factor 10          <span class="hljs-comment"># 计数增长快慢：越大越难涨</span>
+lfu-decay-time 1           <span class="hljs-comment"># 衰减周期（分钟）；0 表示不衰减</span>
+
+<span class="hljs-comment"># 过期清理</span>
+hz 10                      <span class="hljs-comment"># 后台任务频率，默认 10</span>
+active-expire-effort 1     <span class="hljs-comment"># 清理力度 1~10，默认 1</span>
+</code></pre></section><p>运行时可以 <code>CONFIG SET maxmemory 4gb</code>、<code>CONFIG SET maxmemory-policy allkeys-lru</code> 动态改，再 <code>CONFIG REWRITE</code> 写回配置文件。改之前先看 <code>INFO keyspace</code>：<code>keys=X,expires=Y</code>，如果 <code>expires</code> 远小于 <code>keys</code>，说明大部分 key 根本没设 TTL，<code>volatile-*</code> 要慎用。</p>
+<h3>排查：到底是谁删了我的 key？</h3>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code>INFO stats
+<span class="hljs-comment"># expired_keys   过期被清掉的</span>
+<span class="hljs-comment"># evicted_keys   内存不够被淘汰掉的</span>
+<span class="hljs-comment"># keyspace_hits / keyspace_misses</span>
+
+INFO memory
+<span class="hljs-comment"># used_memory_human / used_memory_dataset / mem_fragmentation_ratio</span>
+
+INFO keyspace
+<span class="hljs-comment"># db0:keys=4812331,expires=120,avg_ttl=0   ← expires 占比一眼可见</span>
+</code></pre></section><ul>
+<li><code>expired_keys</code> 高：正常，TTL 在起作用；但如果 TTL 设得太短，命中率也会跟着掉。</li>
+<li><code>evicted_keys</code> 高：内存不够了。要么扩容，要么查大 key，要么换策略。</li>
+<li><code>DBSIZE</code> 比预期大、内存不降：先看 <code>expires</code> 占比，再看是不是一批「写了就没人读」的冷 key——这是惰性删除 + 抽样的正常结果；可以把 <code>active-expire-effort</code> 从 1 调到 2~4，别一上来拉高 <code>hz</code>。</li>
+<li>删大 key 用 <code>UNLINK</code>（4.0+，异步释放内存）而不是 <code>DEL</code>（同步删，大 key 会卡主线程）；查单个 key 占用用 <code>MEMORY USAGE key</code>，找大 key 用 <code>redis-cli --bigkeys</code> / <code>--memkeys</code>，生产别用 <code>KEYS *</code>。</li>
+<li>过期时间加随机抖动：<code>基础值 + 随机(0, 10%)</code>，避免一大批 key 在同一秒过期、同时触发清理又同时回源。</li>
+</ul>
+<h2 id="part-4">一页速查</h2>
+<ul>
+<li><strong>过期 ≠ 删除</strong>：TTL 到点只是逻辑过期，键值对还在内存里占着。</li>
+<li><strong>两条删除路径</strong>：惰性删除（访问时 <code>expireIfNeeded</code>，过期就删并返回 nil）+ 定期删除（<code>serverCron</code> 调 <code>activeExpireCycle</code> 抽样清理）。</li>
+<li><strong>定期删除参数（6.x/7.x）</strong>：<code>hz</code> 默认 10；每次每 db 抽 20 个；过期比例 &gt; 10% 继续抽（6.0 之前是 25%）；slow 上限为周期的 25%（<code>hz=10</code> → 25ms）；fast 在 <code>beforeSleep</code> 跑、上限 1ms、过期占比 ≥ 10% 才启动、间隔至少 2ms。</li>
+<li><strong>为什么抽样</strong>：全量扫会阻塞单线程主线程；抽样 + 时间片是折中，所以「过期了内存没降」是预期行为。</li>
+<li><strong><code>active-expire-effort</code></strong>：默认 1，范围 1~10；每 +1，抽样 +5 个、fast +0.25ms、slow 占比 +2%、容忍过期比例 −1%。别乱拉 <code>hz</code>。</li>
+<li><strong>从库</strong>：不主动删过期 key，等主库同步 <code>DEL</code>；读到已过期 key 返回 nil。</li>
+<li><strong>淘汰触发</strong>：<code>used_memory &gt; maxmemory</code> 时按 <code>maxmemory-policy</code> 淘汰直到降回上限；<code>noeviction</code>（默认）直接对写命令报 OOM。</li>
+<li><strong>8 种策略</strong>：1 个不淘汰 + 2 个范围（allkeys / volatile）× 4 个算法（random / lru / lfu / ttl）；<code>volatile-*</code> 没有带 TTL 的 key 时等价于 <code>noeviction</code>。Redis 8.6 新增 LRM（<code>allkeys-lrm</code> / <code>volatile-lrm</code>）。</li>
+<li><strong>LRU 近似</strong>：采样 <code>maxmemory-samples</code>（默认 5）个 + 16 个候选的淘汰池，不维护链表。</li>
+<li><strong>LFU 近似</strong>：8bit 对数计数（<code>lfu-log-factor</code> 默认 10，初始 5）+ 16bit 衰减时间（<code>lfu-decay-time</code> 默认 1 分钟）。</li>
+<li><strong>选型</strong>：纯缓存 <code>allkeys-lru</code>（不知道选啥就它），怕批量任务冲热点用 <code>allkeys-lfu</code>，访问均匀用 <code>allkeys-random</code>，混存用 <code>volatile-*</code>（最好拆实例），不能丢用 <code>noeviction</code>。</li>
+<li><strong>排查</strong>：分清 <code>expired_keys</code> 和 <code>evicted_keys</code>；删大 key 用 <code>UNLINK</code>；过期时间加随机抖动。</li>
+</ul>
+<p>记一句：<strong>过期删除管「到期的」，内存淘汰管「没钱了的」——前者靠访问和抽样慢慢清，后者靠近似 LRU/LFU 在满了以后替你做取舍。所以 TTL 不是定时器，maxmemory 也不是保险箱。</strong></p>
+</div>
+    <nav class="pager" aria-label="继续阅读"><a href="../posts/1(Redis)_3Redis如何实现的持久化.html"><small>← 上一篇</small>Redis 是如何实现持久化的？</a><a href="../articles.html">全部文章 →</a></nav>
+  </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">一、过期后不会立刻删：惰性删除 + 定期删除</a><a href="#part-2">二、内存到顶：maxmemory 与 8 种淘汰策略</a><a href="#part-3">三、怎么选、怎么配、怎么查</a><a href="#part-4">一页速查</a></details></main>
+<footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
+<dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">
+  <form method="dialog"><button class="hina-close" aria-label="关闭">×</button></form>
+  <img width="130" src="../assets/hina.svg" alt="空崎日奈">
+  <h2 id="greeting">辛苦了，老师。</h2><p>忙里也要记得喝口茶。剩下的代码，明天再一起慢慢看吧。</p><small>—— 空崎日奈</small>
+</dialog>
+
+</body>
+</html>
