@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="532" viewBox="0 0 960 532" role="img" aria-label="图 1 校招熄火：窗口还在，岗位没了">
+  <title>图 1 校招熄火：窗口还在，岗位没了</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="532" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">校招熄火：窗口还在，岗位没了</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">泡沫期的限时校招，只在“岗位多、学生少”时成立；景气反转，保护就变成了闸门</text>
+
+  <!-- 左：泡沫期 -->
+  <rect x="36" y="92" width="430" height="244" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="58" y="120" class="mono" font-size="10.5" fill="#675473" letter-spacing="1.2">泡沫期 · 1980s—1991</text>
+  <text x="58" y="150" class="serif" font-size="20" font-weight="700" fill="#302b38">企业进校抢人</text>
+  <line x1="58" y1="164" x2="444" y2="164" stroke="#e2d5e5" stroke-width="1"/>
+  <g fill="#675473">
+    <circle cx="64" cy="190" r="3"/>
+    <circle cx="64" cy="218" r="3"/>
+    <circle cx="64" cy="246" r="3"/>
+  </g>
+  <g class="sans" font-size="12.5" fill="#4a4152">
+    <text x="78" y="194">每年 8—10 月限时进校签约，其余时间禁止</text>
+    <text x="78" y="222">企业、学生、学校签署“就业内定协议”</text>
+    <text x="78" y="250">全程由大学监管，防止企业哄抢抬薪</text>
+  </g>
+  <rect x="58" y="282" width="386" height="32" rx="8" fill="#ffffff" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="251" y="303" text-anchor="middle" class="sans" font-size="11.5" fill="#675473">结果：学生只需参加校招，就能找到工作</text>
+
+  <!-- 右：1992 起 -->
+  <rect x="494" y="92" width="430" height="244" rx="14" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="516" y="120" class="mono" font-size="10.5" fill="#a46b5e" letter-spacing="1.2">1992 年起</text>
+  <text x="516" y="150" class="serif" font-size="20" font-weight="700" fill="#8a5a2b">校招窗口失灵</text>
+  <line x1="516" y1="164" x2="902" y2="164" stroke="#f0dcc0" stroke-width="1"/>
+  <g fill="#c08a55">
+    <circle cx="522" cy="190" r="3"/>
+    <circle cx="522" cy="218" r="3"/>
+    <circle cx="522" cy="246" r="3"/>
+  </g>
+  <g class="sans" font-size="12.5" fill="#4a4152">
+    <text x="536" y="194">企业缩招，1993 年参与校招企业比泡沫期少约 70%</text>
+    <text x="536" y="222">找不到工作的学生，只能涌进社招市场</text>
+    <text x="536" y="250">90 年代社招岗位，基本由中小企业构成</text>
+  </g>
+  <rect x="516" y="282" width="386" height="32" rx="8" fill="#ffffff" stroke="#e7c39f" stroke-width="1.2"/>
+  <text x="709" y="303" text-anchor="middle" class="sans" font-size="11.5" fill="#a46b5e">结果：限时窗口变成“毕业即失业”的闸门</text>
+
+  <!-- 底部：未就业人数增幅 -->
+  <rect x="36" y="352" width="888" height="148" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="380" class="sans" font-size="11" fill="#8a7a92">未能在校招找到工作的应届生</text>
+  <text x="58" y="490" class="sans" font-size="10" fill="#a89bb0">数据来源：书中引用文部省统计</text>
+
+  <!-- 基线 -->
+  <line x1="120" y1="472" x2="330" y2="472" stroke="#c5b5cb" stroke-width="1.4"/>
+  <!-- 1992：约 7 万 -->
+  <rect x="150" y="439" width="60" height="33" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="180" y="433" text-anchor="middle" class="serif" font-size="15" font-weight="700" fill="#675473">约 7 万</text>
+  <text x="180" y="461" text-anchor="middle" class="serif" font-size="12" font-weight="700" fill="#ffffff">1992</text>
+  <!-- 1995：约 17 万 -->
+  <rect x="260" y="392" width="60" height="80" rx="4" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.4"/>
+  <text x="290" y="386" text-anchor="middle" class="serif" font-size="15" font-weight="700" fill="#8a5a2b">约 17 万</text>
+  <text x="290" y="461" text-anchor="middle" class="serif" font-size="12" font-weight="700" fill="#ffffff">1995</text>
+
+  <line x1="356" y1="370" x2="356" y2="478" stroke="#e6dbe8" stroke-width="1"/>
+  <text x="378" y="398" class="sans" font-size="12.5" fill="#4a4152">1995 年的 17 万人，约占当年大学毕业生的四分之一</text>
+  <text x="378" y="424" class="sans" font-size="12.5" fill="#4a4152">这批人涌进社招，在就业市场形成了一个巨大的“堰塞湖”</text>
+  <text x="378" y="450" class="sans" font-size="12.5" fill="#8a7a92">——第一轮学历贬值就此开始</text>
+</svg>

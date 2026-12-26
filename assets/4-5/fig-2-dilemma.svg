@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 2 1996 年的两难：停不下来，只能边扩招边加码">
+  <title>图 2 1996 年的两难：停不下来，只能边扩招边加码</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">1996 年的两难：停不下来，只能边扩招边加码</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">扩招出了问题，但停招就等于把海量考研生直接推回就业市场</text>
+
+  <!-- 三格：问题 → 不能停 → 换挡 -->
+  <rect x="36" y="92" width="270" height="158" rx="14" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="56" y="118" class="mono" font-size="10.5" fill="#675473" letter-spacing="1">问题</text>
+  <text x="56" y="144" class="serif" font-size="18" font-weight="700" fill="#302b38">扩招过度，质量下滑</text>
+  <g fill="#675473">
+    <circle cx="62" cy="172" r="2.6"/>
+    <circle cx="62" cy="196" r="2.6"/>
+    <circle cx="62" cy="220" r="2.6"/>
+  </g>
+  <g class="sans" font-size="11.5" fill="#4a4152">
+    <text x="74" y="176">1995 年教育白皮书承认质量下滑</text>
+    <text x="74" y="200">师生比 1∶2.7 → 1∶5</text>
+    <text x="74" y="224">研究生院被叫作“休闲之地”</text>
+  </g>
+
+  <rect x="336" y="92" width="270" height="158" rx="14" fill="#f7eff8" stroke="#dccbde" stroke-width="1.5"/>
+  <text x="356" y="118" class="mono" font-size="10.5" fill="#675473" letter-spacing="1">但无法停招</text>
+  <text x="356" y="144" class="serif" font-size="18" font-weight="700" fill="#302b38">考研托着就业</text>
+  <g fill="#675473">
+    <circle cx="362" cy="172" r="2.6"/>
+    <circle cx="362" cy="196" r="2.6"/>
+    <circle cx="362" cy="220" r="2.6"/>
+  </g>
+  <g class="sans" font-size="11.5" fill="#4a4152">
+    <text x="374" y="176">1996 年新增 22 万失业大学生</text>
+    <text x="374" y="200">当年硕士笔试人数 11 万</text>
+    <text x="374" y="224">停招＝把人推回就业市场</text>
+  </g>
+
+  <rect x="636" y="92" width="288" height="158" rx="14" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="656" y="118" class="mono" font-size="10.5" fill="#a46b5e" letter-spacing="1">政府的选择</text>
+  <text x="656" y="144" class="serif" font-size="18" font-weight="700" fill="#8a5a2b">不能停，就换挡</text>
+  <g fill="#c08a55">
+    <circle cx="662" cy="172" r="2.6"/>
+    <circle cx="662" cy="196" r="2.6"/>
+    <circle cx="662" cy="220" r="2.6"/>
+  </g>
+  <g class="sans" font-size="11.5" fill="#4a4152">
+    <text x="674" y="176">质量改革：经费改为竞争制</text>
+    <text x="674" y="200">博士扩招：鼓励继续往上读</text>
+    <text x="674" y="224">延缓就业，同时赌“科学立国”</text>
+  </g>
+
+  <g fill="#c5b5cb">
+    <path d="M310 160l12 6l-12 6z"/>
+    <path d="M610 160l12 6l-12 6z"/>
+  </g>
+  <path d="M480 252l-5-10h10z" fill="#c5b5cb"/>
+  <line x1="480" y1="250" x2="480" y2="282" stroke="#c5b5cb" stroke-width="1.5"/>
+
+  <!-- 双轨 -->
+  <rect x="36" y="286" width="888" height="112" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <line x1="480" y1="300" x2="480" y2="384" stroke="#ece3ef" stroke-width="1"/>
+
+  <text x="58" y="312" class="sans" font-size="11" font-weight="700" fill="#675473">双轨之一 · 质量改革（从严考核）</text>
+  <g class="sans" font-size="11.5" fill="#4a4152">
+    <text x="58" y="334">经费从申请制改为竞争制，倒逼高校提高科研产出</text>
+    <text x="58" y="356">论文总量连续 3 年增长超 10%；硕士延毕率 8% 以下 → 最高 17%</text>
+    <text x="58" y="378">国立大学每年约 2,000 人退学</text>
+  </g>
+
+  <text x="502" y="312" class="sans" font-size="11" font-weight="700" fill="#a46b5e">双轨之二 · 博士扩招（继续延缓）</text>
+  <g class="sans" font-size="11.5" fill="#4a4152">
+    <text x="502" y="334">在读博士 7 万、博士后 1.5 万，约为扩招前的 3 倍</text>
+    <text x="502" y="356">把就业压力继续往后推，赌十年后新兴产业接盘</text>
+    <text x="502" y="378">但产业没来，博士开始过剩</text>
+  </g>
+
+  <path d="M480 400l-5-10h10z" fill="#c5b5cb"/>
+  <line x1="480" y1="398" x2="480" y2="418" stroke="#c5b5cb" stroke-width="1.5"/>
+
+  <!-- 代价 -->
+  <rect x="36" y="422" width="888" height="120" rx="14" fill="#fdf0e4" stroke="#ecc39f" stroke-width="1.5"/>
+  <text x="58" y="450" class="serif" font-size="17" font-weight="700" fill="#8a5a2b">代价落在学生身上：学业更难，导师更难对付</text>
+  <g class="sans" font-size="12" fill="#4a4152">
+    <text x="58" y="476">· 教授负责制，对学生的去留有一票裁定权，权力极大</text>
+    <text x="58" y="500">· 1998 年研究生实际科研时间仅 53%，其余都在处理非科研事务</text>
+    <text x="58" y="524">· 这种师生关系被叫作“主公与家臣”；2003 年《白色巨塔》引发社会讨论</text>
+  </g>
+</svg>

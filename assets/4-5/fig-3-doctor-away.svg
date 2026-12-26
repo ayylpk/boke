@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="图 3 博士远离：入学人数在缩，升博比例跌了四成">
+  <title>图 3 博士远离：入学人数在缩，升博比例跌了四成</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="540" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">“博士远离”：入学人数在缩，升博比例跌了四成</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">2024 年政府开始重新“劝人读博”，但年轻人已经用二十年给出了回答</text>
+
+  <!-- 左：博士课程入学者 -->
+  <rect x="36" y="92" width="440" height="300" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="122" class="sans" font-size="12" font-weight="700" fill="#4a4152">博士课程入学者（人）</text>
+  <text x="58" y="142" class="sans" font-size="10.5" fill="#8a7a92">2003 年峰值 18,232 → 2023 年 15,014</text>
+
+  <line x1="80" y1="350" x2="444" y2="350" stroke="#c5b5cb" stroke-width="1.4"/>
+  <rect x="100" y="195" width="76" height="155" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="138" y="187" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#675473">18,232</text>
+  <text x="138" y="370" text-anchor="middle" class="sans" font-size="11.5" fill="#675473">2003</text>
+
+  <rect x="210" y="222.4" width="76" height="127.6" rx="4" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.4"/>
+  <text x="248" y="214" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#8a5a2b">15,014</text>
+  <text x="248" y="370" text-anchor="middle" class="sans" font-size="11.5" fill="#8a5a2b">2023</text>
+
+  <line x1="310" y1="196" x2="310" y2="340" stroke="#ece3ef" stroke-width="1"/>
+  <g class="sans" font-size="11.5" fill="#4a4152">
+    <text x="324" y="238">其中非在职（无职）新生</text>
+    <text x="324" y="262">14,280 → 8,777 人</text>
+    <text x="324" y="286" fill="#8a5a2b" font-weight="700">降幅接近 40%</text>
+  </g>
+
+  <!-- 右：修士升博比例 -->
+  <rect x="484" y="92" width="440" height="300" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="506" y="122" class="sans" font-size="12" font-weight="700" fill="#4a4152">修士课程修了者升入博士的比例</text>
+  <text x="506" y="142" class="sans" font-size="10.5" fill="#8a7a92">2000 年 16.7% → 2020 年 9.4%（2023 年 9.7%）</text>
+
+  <line x1="528" y1="350" x2="892" y2="350" stroke="#c5b5cb" stroke-width="1.4"/>
+  <rect x="550" y="208" width="76" height="142" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="588" y="200" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#675473">16.7%</text>
+  <text x="588" y="370" text-anchor="middle" class="sans" font-size="11.5" fill="#675473">2000</text>
+
+  <rect x="668" y="270" width="76" height="80" rx="4" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.4"/>
+  <text x="706" y="262" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#8a5a2b">9.4%</text>
+  <text x="706" y="370" text-anchor="middle" class="sans" font-size="11.5" fill="#8a5a2b">2020</text>
+
+  <line x1="766" y1="230" x2="766" y2="340" stroke="#ece3ef" stroke-width="1"/>
+  <text x="782" y="268" class="serif" font-size="16" font-weight="700" fill="#8a5a2b">少了四成多</text>
+  <text x="782" y="290" class="sans" font-size="11" fill="#8a7a92">更多硕士选择</text>
+  <text x="782" y="308" class="sans" font-size="11" fill="#8a7a92">毕业直接就业</text>
+
+  <!-- 底部：2024 计划 -->
+  <rect x="36" y="412" width="888" height="104" rx="14" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="56" y="440" class="sans" font-size="11.5" fill="#4a4152">2024 年 3 月，文部科学省发布《博士人才活跃计划》（博士をとろう）：到 2040 年把每百万人口年度博士数提高到 2020 年的约 3 倍</text>
+  <text x="56" y="464" class="sans" font-size="11.5" fill="#4a4152">（123 人 → 约 369 人）；进学率目标 2.7%（2020）→ 5%（2030）→ 8%（2040）；博士就业率目标 70%（2023）→ 80%（2040）</text>
+  <text x="56" y="492" class="sans" font-size="10.5" fill="#a89bb0">数据来源：文部科学省《学校基本调查》《博士人才活跃计划》，NISTEP 调查；2023 年为令和 5 年度数据</text>
+</svg>
