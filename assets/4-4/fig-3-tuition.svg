@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="图 3 国立与私立大学学费走势（1975—2010）">
+  <title>图 3 国立与私立大学学费走势（1975—2010）</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <linearGradient id="fill-p" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7c39f" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#e7c39f" stop-opacity=".04"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="540" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">国立与私立大学学费走势（1975—2010）</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">涨价主要发生在 1975—2000 年；2004 年法人化之后，国立学费并没有“一夜暴涨”</text>
+
+  <!-- 图例 -->
+  <line x1="634" y1="100" x2="668" y2="100" stroke="#675473" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="651" cy="100" r="4" fill="#fff7ea" stroke="#675473" stroke-width="1.8"/>
+  <text x="676" y="104" class="sans" font-size="11.5" fill="#675473">国立大学</text>
+  <line x1="760" y1="100" x2="794" y2="100" stroke="#c08a55" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="777" cy="100" r="4" fill="#fff7ea" stroke="#c08a55" stroke-width="1.8"/>
+  <text x="802" y="104" class="sans" font-size="11.5" fill="#a46b5e">私立大学（平均）</text>
+
+  <!-- 网格 -->
+  <g stroke="#e9e0ec" stroke-width="1">
+    <line x1="100" y1="120" x2="900" y2="120"/>
+    <line x1="100" y1="213.3" x2="900" y2="213.3"/>
+    <line x1="100" y1="306.7" x2="900" y2="306.7"/>
+    <line x1="100" y1="400" x2="900" y2="400"/>
+  </g>
+  <g class="sans" font-size="10.5" fill="#8a7a92" text-anchor="end">
+    <text x="88" y="124">90 万</text>
+    <text x="88" y="217">60 万</text>
+    <text x="88" y="311">30 万</text>
+    <text x="88" y="404">0</text>
+  </g>
+
+  <!-- 私立面积 -->
+  <polygon points="130,343.2 347.1,252.1 564.3,173.4 672.9,154.3 781.4,141.6 890,133 890,400 130,400" fill="url(#fill-p)"/>
+
+  <!-- 私立折线 -->
+  <polyline points="130,343.2 347.1,252.1 564.3,173.4 672.9,154.3 781.4,141.6 890,133" fill="none" stroke="#c08a55" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- 国立折线 -->
+  <polyline points="130,388.8 347.1,321.6 564.3,260.8 672.9,251 781.4,233.3 890,233.3" fill="none" stroke="#675473" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- 数据点 -->
+  <g fill="#fff7ea" stroke="#c08a55" stroke-width="1.8">
+    <circle cx="130" cy="343.2" r="4"/>
+    <circle cx="347.1" cy="252.1" r="4"/>
+    <circle cx="564.3" cy="173.4" r="4"/>
+    <circle cx="672.9" cy="154.3" r="4"/>
+    <circle cx="781.4" cy="141.6" r="4"/>
+    <circle cx="890" cy="133" r="4"/>
+  </g>
+  <g fill="#fff7ea" stroke="#675473" stroke-width="1.8">
+    <circle cx="130" cy="388.8" r="4"/>
+    <circle cx="347.1" cy="321.6" r="4"/>
+    <circle cx="564.3" cy="260.8" r="4"/>
+    <circle cx="672.9" cy="251" r="4"/>
+    <circle cx="781.4" cy="233.3" r="4"/>
+    <circle cx="890" cy="233.3" r="4"/>
+  </g>
+
+  <!-- 数值标注 -->
+  <text x="130" y="377" text-anchor="middle" class="serif" font-size="12.5" font-weight="700" fill="#675473">3.6 万</text>
+  <text x="564.3" y="248" text-anchor="middle" class="serif" font-size="12.5" font-weight="700" fill="#675473">44.76 万</text>
+  <text x="672.9" y="276" text-anchor="middle" class="serif" font-size="12.5" font-weight="700" fill="#675473">47.88 万</text>
+  <text x="888" y="258" text-anchor="end" class="serif" font-size="12.5" font-weight="700" fill="#675473">53.58 万（2005 年起标准额）</text>
+
+  <text x="138" y="332" class="serif" font-size="12.5" font-weight="700" fill="#a46b5e">18.27 万</text>
+  <text x="564.3" y="161" text-anchor="middle" class="serif" font-size="12.5" font-weight="700" fill="#a46b5e">72.84 万</text>
+  <text x="888" y="156" text-anchor="end" class="serif" font-size="12.5" font-weight="700" fill="#a46b5e">85.83 万</text>
+
+  <!-- 年份 -->
+  <g class="sans" font-size="11" fill="#8a7a92" text-anchor="middle">
+    <text x="130" y="424">1975</text>
+    <text x="347.1" y="424">1985</text>
+    <text x="564.3" y="424">1995</text>
+    <text x="672.9" y="424">2000</text>
+    <text x="781.4" y="424">2005</text>
+    <text x="890" y="424">2010</text>
+  </g>
+
+  <!-- 更正说明 -->
+  <rect x="36" y="444" width="888" height="72" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="56" y="468" class="sans" font-size="11.5" fill="#8a5a2b">流传说法：“2000 年国立大学学费不到 6 万日元，2010 年涨到 53 万”——与文部科学省数据不符。</text>
+  <text x="56" y="490" class="sans" font-size="11.5" fill="#4a4152">实际：2000 年为 47.88 万日元，2005 年起为 53.58 万日元标准额；“不到 6 万”是 1975 年的价格（3.6 万）。</text>
+  <text x="56" y="510" class="sans" font-size="10.5" fill="#a89bb0">数据来源：文部科学省《国公私立大学の授業料等の推移》（入学年度，私立为平均额）</text>
+</svg>

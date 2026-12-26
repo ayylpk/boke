@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="图 1 七年翻一倍：大学院生规模与硕博招生">
+  <title>图 1 七年翻一倍：大学院生规模与硕博招生</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">七年翻一倍：大学院生规模与硕博招生</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">1991 年答申提出“到 2000 年至少翻倍”；数量目标达成了，导师、经费与就业出口都没跟上</text>
+
+  <!-- 左：大学院在学者总数 -->
+  <rect x="36" y="92" width="404" height="400" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="122" class="sans" font-size="12" font-weight="700" fill="#4a4152">大学院在学者总数（人）</text>
+  <line x1="80" y1="430" x2="416" y2="430" stroke="#c5b5cb" stroke-width="1.4"/>
+
+  <rect x="92" y="323" width="72" height="107" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="128" y="315" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#675473">98,650</text>
+  <text x="128" y="452" text-anchor="middle" class="sans" font-size="11.5" fill="#675473">1991</text>
+
+  <rect x="200" y="208" width="72" height="222" rx="4" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.4"/>
+  <text x="236" y="200" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#8a5a2b">205,311</text>
+  <text x="236" y="452" text-anchor="middle" class="sans" font-size="11.5" fill="#8a5a2b">2000</text>
+
+  <rect x="308" y="188" width="72" height="242" rx="4" fill="#f0a860" stroke="#8a5a2b" stroke-width="1.4"/>
+  <text x="344" y="180" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#8a5a2b">223,512</text>
+  <text x="344" y="452" text-anchor="middle" class="sans" font-size="11.5" fill="#8a5a2b">2002</text>
+
+  <text x="58" y="478" class="sans" font-size="10.5" fill="#8a7a92">1991→2000 增长约 108%，目标达成；2002 年在校生 22.35 万</text>
+
+  <!-- 右：硕博入学者 -->
+  <rect x="456" y="92" width="468" height="400" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="478" y="122" class="sans" font-size="12" font-weight="700" fill="#4a4152">硕博课程入学者（人）</text>
+
+  <!-- 图例 -->
+  <rect x="742" y="112" width="12" height="12" rx="2" fill="#bfaef0" stroke="#675473" stroke-width="1.2"/>
+  <text x="760" y="123" class="sans" font-size="11" fill="#675473">1990</text>
+  <rect x="806" y="112" width="12" height="12" rx="2" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.2"/>
+  <text x="824" y="123" class="sans" font-size="11" fill="#8a5a2b">2000</text>
+
+  <line x1="480" y1="430" x2="902" y2="430" stroke="#c5b5cb" stroke-width="1.4"/>
+
+  <!-- 修士组 -->
+  <rect x="500" y="338" width="64" height="92" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="532" y="330" text-anchor="middle" class="serif" font-size="13" font-weight="700" fill="#675473">30,733</text>
+  <rect x="572" y="219" width="64" height="211" rx="4" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.4"/>
+  <text x="604" y="211" text-anchor="middle" class="serif" font-size="13" font-weight="700" fill="#8a5a2b">70,336</text>
+  <text x="568" y="452" text-anchor="middle" class="sans" font-size="11.5" fill="#4a4152">修士课程</text>
+
+  <!-- 博士组 -->
+  <rect x="694" y="407" width="64" height="23" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="726" y="399" text-anchor="middle" class="serif" font-size="13" font-weight="700" fill="#675473">7,813</text>
+  <rect x="766" y="379" width="64" height="51" rx="4" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.4"/>
+  <text x="798" y="371" text-anchor="middle" class="serif" font-size="13" font-weight="700" fill="#8a5a2b">17,023</text>
+  <text x="762" y="452" text-anchor="middle" class="sans" font-size="11.5" fill="#4a4152">博士课程</text>
+
+  <text x="478" y="478" class="sans" font-size="10.5" fill="#8a7a92">1990→2000：修士约 2.3 倍、博士约 2.2 倍；2002 年修士在校 155,267 人、博士 68,245 人</text>
+</svg>
