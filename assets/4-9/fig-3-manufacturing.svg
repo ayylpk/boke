@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="图 3 制造业就业与半导体份额：两条一起下坡">
+  <title>图 3 制造业就业与半导体份额：两条一起下坡</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">制造业就业与半导体份额：两条一起下坡</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">制造业就业 1,569 万（1992）→ 1,053 万（2022）（总务省）；半导体份额 50.3%（1988）→ 不足 10%（2019）（经产省）</text>
+
+  <!-- 左 -->
+  <rect x="36" y="92" width="430" height="400" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="124" class="sans" font-size="12" font-weight="700" fill="#4a4152">制造业就业者（万人）</text>
+  <line x1="80" y1="440" x2="430" y2="440" stroke="#c5b5cb" stroke-width="1.4"/>
+
+  <rect x="150" y="166" width="100" height="274" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="200" y="156" text-anchor="middle" class="serif" font-size="16" font-weight="700" fill="#675473">1,569</text>
+  <text x="200" y="462" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">1992</text>
+  <text x="200" y="482" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">占总就业 24%</text>
+
+  <rect x="300" y="256" width="100" height="184" rx="4" fill="#f0a58f" stroke="#c9776a" stroke-width="1.4"/>
+  <text x="350" y="246" text-anchor="middle" class="serif" font-size="16" font-weight="700" fill="#9a4b3c">1,053</text>
+  <text x="350" y="462" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">2022</text>
+  <text x="350" y="482" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">占总就业 15%</text>
+
+  <!-- 右 -->
+  <rect x="494" y="92" width="430" height="400" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="516" y="124" class="sans" font-size="12" font-weight="700" fill="#4a4152">半导体世界份额（%）</text>
+  <line x1="540" y1="440" x2="900" y2="440" stroke="#c5b5cb" stroke-width="1.4"/>
+
+  <rect x="610" y="205" width="100" height="235" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="660" y="195" text-anchor="middle" class="serif" font-size="16" font-weight="700" fill="#675473">50.3%</text>
+  <text x="660" y="462" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">1988</text>
+
+  <rect x="760" y="393" width="100" height="47" rx="4" fill="#f0a58f" stroke="#c9776a" stroke-width="1.4"/>
+  <text x="810" y="383" text-anchor="middle" class="serif" font-size="16" font-weight="700" fill="#9a4b3c">&lt;10%</text>
+  <text x="810" y="462" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">2019</text>
+
+  <text x="516" y="482" class="sans" font-size="10.5" fill="#8a7a92">1988 → 2019：从“世界一半”到不足一成</text>
+</svg>

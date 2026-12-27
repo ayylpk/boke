@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="图 4 从 13.3 到 2.9：公立学校教师录用倍率">
+  <title>图 4 从 13.3 到 2.9：公立学校教师录用倍率</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">从 13.3 到 2.9：公立学校教师录用倍率</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">倍率＝报考人数 ÷ 录用人数；年度为录用年度，考试在前一年实施（文部科学省调查）</text>
+
+  <rect x="36" y="92" width="888" height="400" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="114" class="sans" font-size="12" font-weight="700" fill="#4a4152">全国录用倍率（倍）</text>
+
+  <line x1="100" y1="360" x2="900" y2="360" stroke="#e5bfb9" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="110" y="352" class="sans" font-size="10.5" fill="#9a4b3c">警戒线：3.0 倍</text>
+
+  <line x1="100" y1="420" x2="900" y2="420" stroke="#c5b5cb" stroke-width="1.4"/>
+
+  <polyline points="140,154 480,344 710,356 800,362" fill="none" stroke="#8a7a92" stroke-width="2.4"/>
+
+  <circle cx="140" cy="154" r="6" fill="#bfaef0" stroke="#675473" stroke-width="1.6"/>
+  <text x="140" y="138" text-anchor="middle" class="serif" font-size="17" font-weight="700" fill="#675473">13.3</text>
+  <text x="140" y="448" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">2000</text>
+
+  <circle cx="480" cy="344" r="5.5" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.6"/>
+  <text x="480" y="330" text-anchor="middle" class="serif" font-size="15" font-weight="700" fill="#8a5a2b">3.8</text>
+  <text x="480" y="448" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">2021</text>
+
+  <circle cx="710" cy="356" r="5.5" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.6"/>
+  <text x="710" y="342" text-anchor="middle" class="serif" font-size="15" font-weight="700" fill="#8a5a2b">3.2</text>
+  <text x="710" y="448" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">2024</text>
+
+  <circle cx="800" cy="362" r="5.5" fill="#f0a58f" stroke="#c9776a" stroke-width="1.6"/>
+  <text x="800" y="348" text-anchor="middle" class="serif" font-size="15" font-weight="700" fill="#9a4b3c">2.9</text>
+  <text x="800" y="448" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">2025</text>
+
+  <text x="58" y="478" class="sans" font-size="10.5" fill="#8a7a92">2025 年度：小学 2.0、初中 3.6、高中 3.8，均为历史最低；报考 109,123 人、录用 37,375 人（录用为 1986 年度以来最高）</text>
+</svg>
