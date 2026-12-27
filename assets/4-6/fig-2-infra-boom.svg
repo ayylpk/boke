@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 2 大基建如何把地方公务员推成“美梦”">
+  <title>图 2 大基建如何把地方公务员推成“美梦”</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">大基建如何把地方公务员推成“美梦”</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">钱从国债流向基建，再流向地方财政与工资；这条链条的每一环，都写着同一个来源</text>
+
+  <!-- 链条四段 -->
+  <rect x="46" y="104" width="196" height="130" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="144" y="130" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#675473">大基建</text>
+  <text x="144" y="156" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">1992—1995 年 6 轮计划</text>
+  <text x="144" y="178" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">新增 40 万亿日元以上</text>
+  <text x="144" y="200" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">基建支出占财政 23%</text>
+
+  <text x="256" y="176" text-anchor="middle" class="sans" font-size="18" fill="#b9a8c1">→</text>
+
+  <rect x="270" y="104" width="196" height="130" rx="12" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.2"/>
+  <text x="368" y="130" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#8a5a2b">地方财政</text>
+  <text x="368" y="156" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">地方收入被充实</text>
+  <text x="368" y="178" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">部分地区超过泡沫前</text>
+  <text x="368" y="200" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">各地纷纷给公务员加薪</text>
+
+  <text x="480" y="176" text-anchor="middle" class="sans" font-size="18" fill="#b9a8c1">→</text>
+
+  <rect x="494" y="104" width="196" height="130" rx="12" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.2"/>
+  <text x="592" y="130" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#8a5a2b">公务员涨薪</text>
+  <text x="592" y="156" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">1995 横滨公交司机</text>
+  <text x="592" y="178" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">平均近 900 万日元</text>
+  <text x="592" y="200" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">高出社会平均约 30%</text>
+
+  <text x="704" y="176" text-anchor="middle" class="sans" font-size="18" fill="#b9a8c1">→</text>
+
+  <rect x="718" y="104" width="196" height="130" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="816" y="130" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#675473">报考热潮</text>
+  <text x="816" y="156" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">1994 年后每年 +20%</text>
+  <text x="816" y="178" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">1995 年 65 万人报考</text>
+  <text x="816" y="200" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">1998 年 64% 应届生</text>
+
+  <!-- 地基：国债 -->
+  <rect x="46" y="252" width="868" height="148" rx="14" fill="#fdf0ee" stroke="#e5bfb9" stroke-width="1.4"/>
+  <text x="70" y="282" class="sans" font-size="12" font-weight="700" fill="#9a4b3c">地基：国债</text>
+  <text x="70" y="306" class="sans" font-size="11.5" fill="#4a4152">1996 年未偿国债 244 万亿日元，占 GDP 比例接近一半（书里提到）</text>
+
+  <rect x="70" y="324" width="820" height="26" rx="5" fill="#f3e3df" stroke="#e5bfb9" stroke-width="1.2"/>
+  <rect x="70" y="324" width="394" height="26" rx="5" fill="#f0a58f" stroke="#c9776a" stroke-width="1.4"/>
+  <text x="84" y="342" class="sans" font-size="11" font-weight="700" fill="#7a3a2c">未偿国债 244 万亿</text>
+  <text x="478" y="342" class="sans" font-size="11" fill="#9a6b60">≈ GDP 的一半</text>
+
+  <text x="70" y="378" class="sans" font-size="10.5" fill="#9a6b60">修路修桥的钱是借来的；基建一停，地方财政和工资就一起停。</text>
+
+  <!-- 底部四个数字 -->
+  <rect x="40" y="416" width="207" height="122" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="143" y="462" text-anchor="middle" class="serif" font-size="22" font-weight="700" fill="#675473">65 万</text>
+  <text x="143" y="488" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">1995 年报考人数</text>
+  <text x="143" y="512" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">泡沫时期的 2 倍多</text>
+
+  <rect x="263" y="416" width="207" height="122" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="366" y="462" text-anchor="middle" class="serif" font-size="22" font-weight="700" fill="#675473">45,254</text>
+  <text x="366" y="488" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">1996 综合职申请（人）</text>
+  <text x="366" y="512" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">历史最高值</text>
+
+  <rect x="486" y="416" width="207" height="122" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="589" y="462" text-anchor="middle" class="serif" font-size="22" font-weight="700" fill="#8a5a2b">28.5 : 1</text>
+  <text x="589" y="488" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">1998 综合职竞争率</text>
+  <text x="589" y="512" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">个别优质岗位录取率 &lt;3%</text>
+
+  <rect x="709" y="416" width="207" height="122" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="812" y="462" text-anchor="middle" class="serif" font-size="22" font-weight="700" fill="#675473">64%</text>
+  <text x="812" y="488" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">1998 应届生参考率</text>
+  <text x="812" y="512" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">（书里提到）</text>
+</svg>

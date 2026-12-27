@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 5 2024—2026：新世代的四个数字">
+  <title>图 5 2024—2026：新世代的四个数字</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">2024—2026：新世代还考不考公务员</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">2024 年四个数字之外，2025—2026 年的官方口径显示：已经跌到低位，并开始小幅回升</text>
+
+  <!-- 上排四卡 -->
+  <rect x="40" y="96" width="207" height="150" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="143" y="150" text-anchor="middle" class="serif" font-size="24" font-weight="700" fill="#675473">4.7 万</text>
+  <text x="143" y="178" text-anchor="middle" class="sans" font-size="11.5" fill="#4a4152">2024 地方公务员报名</text>
+  <text x="143" y="202" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">同比 −7.2%</text>
+  <text x="143" y="224" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">（总务省，媒体引）</text>
+
+  <rect x="263" y="96" width="207" height="150" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="366" y="150" text-anchor="middle" class="serif" font-size="24" font-weight="700" fill="#8a5a2b">35 地区</text>
+  <text x="366" y="178" text-anchor="middle" class="sans" font-size="11.5" fill="#4a4152">报录比不足 1:3</text>
+  <text x="366" y="202" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">地方公务员（2024）</text>
+  <text x="366" y="224" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">（总务省，媒体引）</text>
+
+  <rect x="486" y="96" width="207" height="150" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="589" y="150" text-anchor="middle" class="serif" font-size="24" font-weight="700" fill="#9a4b3c">45 / 47</text>
+  <text x="589" y="178" text-anchor="middle" class="sans" font-size="11.5" fill="#4a4152">都道府县未招满</text>
+  <text x="589" y="202" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">2024 年度招聘计划</text>
+  <text x="589" y="224" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">（总务省，媒体引）</text>
+
+  <rect x="709" y="96" width="207" height="150" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="812" y="150" text-anchor="middle" class="serif" font-size="24" font-weight="700" fill="#675473">2.42 万</text>
+  <text x="812" y="178" text-anchor="middle" class="sans" font-size="11.5" fill="#4a4152">2024 一般职报名</text>
+  <text x="812" y="202" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">同比 −7.9%，12 年新低</text>
+  <text x="812" y="224" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">（人事院，媒体引）</text>
+
+  <!-- 下：官方口径三行 -->
+  <rect x="36" y="266" width="888" height="252" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="296" class="sans" font-size="12" font-weight="700" fill="#4a4152">换成人事院的官方口径（倍率 ＝ 申请者 ÷ 最终合格者）</text>
+
+  <rect x="58" y="312" width="844" height="44" rx="8" fill="#f8f3f9" stroke="#e2d6e6" stroke-width="1.2"/>
+  <text x="74" y="339" class="sans" font-size="11.5" font-weight="700" fill="#4a4152">2025 年度 综合职</text>
+  <text x="270" y="339" class="sans" font-size="11" fill="#302b38">申请 12,028 人 → 最终合格 1,793 人</text>
+  <rect x="760" y="319" width="126" height="30" rx="6" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="823" y="339" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#675473">6.7 倍</text>
+
+  <rect x="58" y="364" width="844" height="44" rx="8" fill="#f8f3f9" stroke="#e2d6e6" stroke-width="1.2"/>
+  <text x="74" y="391" class="sans" font-size="11.5" font-weight="700" fill="#4a4152">2025 年度 一般职（大卒）</text>
+  <text x="270" y="391" class="sans" font-size="11" fill="#302b38">申请 25,437 人 → 最终合格 8,815 人</text>
+  <rect x="760" y="371" width="126" height="30" rx="6" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.2"/>
+  <text x="823" y="391" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#8a5a2b">2.9 倍</text>
+
+  <rect x="58" y="416" width="844" height="44" rx="8" fill="#f8f3f9" stroke="#e2d6e6" stroke-width="1.2"/>
+  <text x="74" y="443" class="sans" font-size="11.5" font-weight="700" fill="#4a4152">2026 年度 综合职</text>
+  <text x="270" y="443" class="sans" font-size="11" fill="#302b38">申请 12,486 人，同比 +3.8%（四年来首次回升）</text>
+  <rect x="760" y="423" width="126" height="30" rx="6" fill="#eef7f2" stroke="#bfdccd" stroke-width="1.2"/>
+  <text x="823" y="443" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#2e6b4f">+3.8%</text>
+
+  <text x="58" y="488" class="sans" font-size="10.5" fill="#8a7a92">注：2025 年度综合职上一年度为 1,953 人、7.0 倍；2024 年度一般职申请 24,240 人、3.2 倍；</text>
+  <text x="58" y="508" class="sans" font-size="10.5" fill="#8a7a92">2026 年度秋季＋春季综合职申请合计 18,400 人，同比 +9.8%。</text>
+</svg>
