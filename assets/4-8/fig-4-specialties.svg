@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="图 4 各诊疗科医生数：1994 → 2014">
+  <title>图 4 各诊疗科医生数：1994 → 2014</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">各诊疗科医生数：1994 → 2014（1994 年 = 1.0）</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">麻醉 1.85、放射线 1.6、小儿科 1.25 在涨；产科 0.95、外科 0.95 在缩（厚生劳动省 2017 年医疗部会资料）</text>
+
+  <rect x="36" y="92" width="888" height="400" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="124" class="sans" font-size="12" font-weight="700" fill="#4a4152">2014 年医生数 ÷ 1994 年医生数</text>
+
+  <line x1="450" y1="142" x2="450" y2="446" stroke="#c5b5cb" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <text x="450" y="138" text-anchor="middle" class="sans" font-size="10" fill="#8a7a92">1994 年 = 1.0</text>
+
+  <text x="58" y="183" class="sans" font-size="12" fill="#4a4152">麻醉科</text>
+  <rect x="170" y="164" width="518" height="28" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="700" y="183" class="serif" font-size="13" font-weight="700" fill="#675473">1.85 倍</text>
+
+  <text x="58" y="245" class="sans" font-size="12" fill="#4a4152">放射线科</text>
+  <rect x="170" y="226" width="448" height="28" rx="4" fill="#c9bcf2" stroke="#675473" stroke-width="1.2"/>
+  <text x="630" y="245" class="serif" font-size="13" font-weight="700" fill="#675473">1.6 倍</text>
+
+  <text x="58" y="307" class="sans" font-size="12" fill="#4a4152">小儿科</text>
+  <rect x="170" y="288" width="350" height="28" rx="4" fill="#d9cfdd" stroke="#8a7a92" stroke-width="1.2"/>
+  <text x="532" y="307" class="serif" font-size="13" font-weight="700" fill="#4a4152">1.25 倍</text>
+
+  <text x="58" y="369" class="sans" font-size="12" fill="#4a4152">外科</text>
+  <rect x="170" y="350" width="266" height="28" rx="4" fill="#f0a58f" stroke="#c9776a" stroke-width="1.2"/>
+  <text x="448" y="369" class="serif" font-size="13" font-weight="700" fill="#9a4b3c">0.95 倍</text>
+
+  <text x="58" y="431" class="sans" font-size="12" fill="#4a4152">产妇人科</text>
+  <rect x="170" y="412" width="266" height="28" rx="4" fill="#f0a58f" stroke="#c9776a" stroke-width="1.2"/>
+  <text x="448" y="431" class="serif" font-size="13" font-weight="700" fill="#9a4b3c">0.95 倍</text>
+
+  <text x="58" y="474" class="sans" font-size="10.5" fill="#8a7a92">高风险、易出事的科室在缩；麻醉、放射线、小儿科在涨——医生在用脚投票。</text>
+</svg>

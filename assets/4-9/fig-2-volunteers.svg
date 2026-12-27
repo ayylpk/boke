@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="图 2 工学部志愿者指数：1992 = 100 → 2008">
+  <title>图 2 工学部志愿者指数：1992 = 100 → 2008</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">工学部志愿者指数：1992 = 100 → 2008 年 61.1</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">河合塾数据（滝紀子《工学教育》2009）；同期“大学志愿者”整体为 71.6</text>
+
+  <rect x="36" y="92" width="888" height="400" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="124" class="sans" font-size="12" font-weight="700" fill="#4a4152">志愿者指数（1992 年 = 100）</text>
+
+  <line x1="120" y1="180" x2="880" y2="180" stroke="#e2d6e6" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <text x="70" y="184" class="sans" font-size="10.5" fill="#8a7a92">100</text>
+  <line x1="120" y1="400" x2="880" y2="400" stroke="#e2d6e6" stroke-width="1.2" stroke-dasharray="5 5"/>
+  <text x="74" y="404" class="sans" font-size="10.5" fill="#8a7a92">60</text>
+
+  <polyline points="170,180 790,336" fill="none" stroke="#ffb36b" stroke-width="2.6"/>
+  <polyline points="170,180 790,394" fill="none" stroke="#675473" stroke-width="2.6"/>
+
+  <circle cx="170" cy="180" r="5.5" fill="#d9cfdd" stroke="#4a4152" stroke-width="1.4"/>
+  <text x="170" y="166" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">1992 = 100</text>
+
+  <circle cx="790" cy="336" r="5.5" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.4"/>
+  <text x="790" y="322" text-anchor="middle" class="serif" font-size="14" font-weight="700" fill="#8a5a2b">大学整体 71.6</text>
+
+  <circle cx="790" cy="394" r="5.5" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="790" y="416" text-anchor="middle" class="serif" font-size="14" font-weight="700" fill="#675473">工学部 61.1</text>
+
+  <text x="170" y="462" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">1992</text>
+  <text x="790" y="462" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">2008</text>
+
+  <text x="58" y="486" class="sans" font-size="10.5" fill="#8a7a92">1992 年后工学部志愿者的下滑快于大学整体：以 1992 年为 100，到 2008 年少了近四成。</text>
+</svg>

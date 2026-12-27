@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 1 105 万是怎么堆起来又退下去的">
+  <title>图 1 105 万是怎么堆起来又退下去的</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">105 万是怎么堆起来又退下去的</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">两次婴儿潮把公立教师推到约 105 万；入口一关，二十年后变成招不满（书里提到 + 文部科学省）</text>
+
+  <!-- 上：105万 + 在校生 -->
+  <rect x="36" y="92" width="888" height="150" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="122" class="sans" font-size="11.5" fill="#4a4152">1991 年：小学・初中・高中教师合计（书里提到）</text>
+  <text x="58" y="182" class="serif" font-size="32" font-weight="700" fill="#675473">约 105 万人</text>
+  <text x="58" y="214" class="sans" font-size="10.5" fill="#8a7a92">1991 年达到高峰；此后连续十几年缩招</text>
+
+  <text x="560" y="122" class="sans" font-size="11.5" fill="#4a4152">小学在校生（万人）</text>
+  <line x1="560" y1="212" x2="896" y2="212" stroke="#c5b5cb" stroke-width="1.4"/>
+  <rect x="630" y="152" width="70" height="60" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="665" y="144" text-anchor="middle" class="serif" font-size="12.5" font-weight="700" fill="#675473">1,200</text>
+  <text x="665" y="230" text-anchor="middle" class="sans" font-size="11" fill="#4a4152">1982</text>
+  <rect x="760" y="178" width="70" height="34" rx="4" fill="#f0a860" stroke="#8a5a2b" stroke-width="1.4"/>
+  <text x="795" y="170" text-anchor="middle" class="serif" font-size="12.5" font-weight="700" fill="#8a5a2b">680</text>
+  <text x="795" y="230" text-anchor="middle" class="sans" font-size="11" fill="#4a4152">1995</text>
+
+  <!-- 下：时间线 -->
+  <rect x="36" y="258" width="888" height="270" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <line x1="76" y1="392" x2="884" y2="392" stroke="#c5b5cb" stroke-width="1.6"/>
+
+  <line x1="120" y1="356" x2="120" y2="386" stroke="#d8c6da" stroke-width="1.2"/>
+  <circle cx="120" cy="392" r="5" fill="#bfaef0" stroke="#675473" stroke-width="1.2"/>
+  <text x="120" y="326" text-anchor="middle" class="sans" font-size="10.5" fill="#302b38">第二次婴儿潮</text>
+  <text x="120" y="344" text-anchor="middle" class="sans" font-size="10.5" fill="#302b38">大量录用</text>
+  <text x="120" y="418" text-anchor="middle" class="serif" font-size="12" font-weight="700" fill="#675473">1970s 前半</text>
+
+  <line x1="265" y1="356" x2="265" y2="386" stroke="#d8c6da" stroke-width="1.2"/>
+  <circle cx="265" cy="392" r="5" fill="#bfaef0" stroke="#675473" stroke-width="1.2"/>
+  <text x="265" y="326" text-anchor="middle" class="sans" font-size="10.5" fill="#302b38">开始抑制</text>
+  <text x="265" y="344" text-anchor="middle" class="sans" font-size="10.5" fill="#302b38">教师培养</text>
+  <text x="265" y="418" text-anchor="middle" class="serif" font-size="12" font-weight="700" fill="#675473">1984</text>
+
+  <line x1="410" y1="356" x2="410" y2="386" stroke="#d8c6da" stroke-width="1.2"/>
+  <circle cx="410" cy="392" r="5" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.2"/>
+  <text x="410" y="326" text-anchor="middle" class="sans" font-size="10.5" fill="#302b38">第三次婴儿潮</text>
+  <text x="410" y="344" text-anchor="middle" class="sans" font-size="10.5" fill="#302b38">当年招 3.8 万</text>
+  <text x="410" y="418" text-anchor="middle" class="serif" font-size="12" font-weight="700" fill="#8a5a2b">1985</text>
+
+  <line x1="555" y1="356" x2="555" y2="386" stroke="#d8c6da" stroke-width="1.2"/>
+  <circle cx="555" cy="392" r="5" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.2"/>
+  <text x="555" y="326" text-anchor="middle" class="sans" font-size="10.5" fill="#302b38">教师规模</text>
+  <text x="555" y="344" text-anchor="middle" class="sans" font-size="10.5" fill="#302b38">达到峰值</text>
+  <text x="555" y="418" text-anchor="middle" class="serif" font-size="12" font-weight="700" fill="#675473">1991</text>
+
+  <line x1="700" y1="356" x2="700" y2="386" stroke="#d8c6da" stroke-width="1.2"/>
+  <circle cx="700" cy="392" r="5" fill="#f0a58f" stroke="#c9776a" stroke-width="1.2"/>
+  <text x="700" y="326" text-anchor="middle" class="sans" font-size="10.5" fill="#302b38">招聘量比 1989</text>
+  <text x="700" y="344" text-anchor="middle" class="sans" font-size="10.5" fill="#302b38">减少近六成</text>
+  <text x="700" y="418" text-anchor="middle" class="serif" font-size="12" font-weight="700" fill="#9a4b3c">1992—95</text>
+
+  <line x1="845" y1="356" x2="845" y2="386" stroke="#d8c6da" stroke-width="1.2"/>
+  <circle cx="845" cy="392" r="5" fill="#f0a58f" stroke="#c9776a" stroke-width="1.2"/>
+  <text x="845" y="326" text-anchor="middle" class="sans" font-size="10.5" fill="#302b38">缺口 2,558</text>
+  <text x="845" y="344" text-anchor="middle" class="sans" font-size="10.5" fill="#302b38">→ 4,317 人</text>
+  <text x="845" y="418" text-anchor="middle" class="serif" font-size="12" font-weight="700" fill="#9a4b3c">2021→25</text>
+
+  <text x="58" y="462" class="sans" font-size="10.5" fill="#8a7a92">2006 年度：义务教育费国库负担 1/2 → 1/3，约 8,500 亿日元转为税源让渡（总务省、国会）</text>
+  <text x="58" y="486" class="sans" font-size="10.5" fill="#8a7a92">2009—2022：教师资格更新制度从施行到废止（朝日新闻）；2010 年代起团块一代教师集中退休</text>
+</svg>

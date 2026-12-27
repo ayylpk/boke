@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="图 1 两个口径的理工科：17% 还是 35%">
+  <title>图 1 两个口径的理工科：17% 还是 35%</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">两个口径的理工科：17% 还是 35%</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">2020 年度大学新生狭义理工 17%（理 3 + 工 14）；含农学、医疗保健的“理工农医”35%（2021）</text>
+
+  <rect x="36" y="92" width="888" height="400" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+
+  <text x="58" y="156" class="sans" font-size="11.5" fill="#4a4152">日本 狭义理工</text>
+  <rect x="214" y="140" width="211" height="24" rx="4" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.4"/>
+  <text x="435" y="157" class="serif" font-size="13" font-weight="700" fill="#8a5a2b">17%</text>
+
+  <text x="58" y="200" class="sans" font-size="11.5" fill="#4a4152">OECD 平均</text>
+  <rect x="214" y="184" width="335" height="24" rx="4" fill="#c9bcf2" stroke="#675473" stroke-width="1.2"/>
+  <text x="559" y="201" class="serif" font-size="13" font-weight="700" fill="#675473">27%</text>
+
+  <text x="58" y="244" class="sans" font-size="11.5" fill="#4a4152">日本 理工农医</text>
+  <rect x="214" y="228" width="434" height="24" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="658" y="245" class="serif" font-size="13" font-weight="700" fill="#675473">35%</text>
+
+  <text x="58" y="288" class="sans" font-size="11.5" fill="#4a4152">美国</text>
+  <rect x="214" y="272" width="471" height="24" rx="4" fill="#d9cfdd" stroke="#8a7a92" stroke-width="1.2"/>
+  <text x="695" y="289" class="serif" font-size="13" font-weight="700" fill="#4a4152">38%</text>
+
+  <text x="58" y="332" class="sans" font-size="11.5" fill="#4a4152">德国</text>
+  <rect x="214" y="316" width="521" height="24" rx="4" fill="#d9cfdd" stroke="#8a7a92" stroke-width="1.2"/>
+  <text x="745" y="333" class="serif" font-size="13" font-weight="700" fill="#4a4152">42%</text>
+
+  <text x="58" y="376" class="sans" font-size="11.5" fill="#4a4152">韩国</text>
+  <rect x="214" y="360" width="521" height="24" rx="4" fill="#d9cfdd" stroke="#8a7a92" stroke-width="1.2"/>
+  <text x="745" y="377" class="serif" font-size="13" font-weight="700" fill="#4a4152">42%</text>
+
+  <text x="58" y="420" class="sans" font-size="11.5" fill="#4a4152">英国</text>
+  <rect x="214" y="404" width="558" height="24" rx="4" fill="#d9cfdd" stroke="#8a7a92" stroke-width="1.2"/>
+  <text x="782" y="421" class="serif" font-size="13" font-weight="700" fill="#4a4152">45%</text>
+
+  <text x="58" y="470" class="sans" font-size="10.5" fill="#8a7a92">口径：狭义理工＝理学＋工学（2020 年度）；OECD 27% 为 2019 年；理工农医含农学、医疗保健（2021 年）</text>
+</svg>

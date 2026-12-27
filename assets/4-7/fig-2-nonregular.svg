@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="图 2 非正规教师：8.4 万 → 11.3 万">
+  <title>图 2 非正规教师：8.4 万 → 11.3 万</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">非正规教师：8.4 万 → 11.3 万</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">公立小学・初中的非常勤、任期付教师；2012 年度已占教师总数 16%（文部科学省调查，共同社引）</text>
+
+  <rect x="36" y="92" width="888" height="400" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="124" class="sans" font-size="12" font-weight="700" fill="#4a4152">公立小学・初中 非正规教师人数（万人）</text>
+
+  <line x1="120" y1="430" x2="700" y2="430" stroke="#c5b5cb" stroke-width="1.4"/>
+
+  <rect x="260" y="237" width="120" height="193" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="320" y="225" text-anchor="middle" class="serif" font-size="18" font-weight="700" fill="#675473">8.4 万</text>
+  <text x="320" y="456" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">2005 年度</text>
+
+  <rect x="500" y="170" width="120" height="260" rx="4" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.4"/>
+  <text x="560" y="158" text-anchor="middle" class="serif" font-size="18" font-weight="700" fill="#8a5a2b">11.3 万</text>
+  <text x="560" y="456" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">2012 年度</text>
+
+  <rect x="720" y="190" width="170" height="150" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="805" y="240" text-anchor="middle" class="serif" font-size="28" font-weight="700" fill="#675473">16%</text>
+  <text x="805" y="270" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">占教师总数</text>
+  <text x="805" y="292" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">（2012 年度）</text>
+  <text x="805" y="318" text-anchor="middle" class="sans" font-size="10" fill="#8a7a92">非正规＝非常勤・</text>
+  <text x="805" y="334" text-anchor="middle" class="sans" font-size="10" fill="#8a7a92">任期付・临时的合计</text>
+
+  <text x="58" y="478" class="sans" font-size="10.5" fill="#8a7a92">注：书里提到“临时教师增近 5 倍、峰值占教师总量 1/6”，与官方口径不同，文中已标为书里说法，不作论据。</text>
+</svg>

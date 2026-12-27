@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 2 国民医疗费与 GDP 比（1990—2023）">
+  <title>图 2 国民医疗费与 GDP 比（1990—2023）</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">国民医疗费：20.6 兆 → 48.1 兆日元</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">占 GDP 比从 4.6% 升到约 8.2%；同期诊疗报酬 2002 年度 −2.7%、2006 年度 −3.16%（厚生劳动省）</text>
+
+  <rect x="36" y="92" width="888" height="400" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="124" class="sans" font-size="12" font-weight="700" fill="#4a4152">国民医疗费（兆日元）</text>
+
+  <line x1="110" y1="440" x2="890" y2="440" stroke="#c5b5cb" stroke-width="1.4"/>
+
+  <rect x="130" y="325" width="80" height="115" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="170" y="315" text-anchor="middle" class="serif" font-size="16" font-weight="700" fill="#675473">20.6</text>
+  <text x="170" y="462" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">1990</text>
+
+  <rect x="260" y="289" width="80" height="151" rx="4" fill="#c9bcf2" stroke="#675473" stroke-width="1.2"/>
+  <text x="300" y="279" text-anchor="middle" class="serif" font-size="16" font-weight="700" fill="#675473">27.0</text>
+  <text x="300" y="462" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">1995</text>
+
+  <rect x="390" y="271" width="80" height="169" rx="4" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.2"/>
+  <text x="430" y="261" text-anchor="middle" class="serif" font-size="16" font-weight="700" fill="#8a5a2b">30.1</text>
+  <text x="430" y="462" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">2000</text>
+
+  <rect x="780" y="171" width="80" height="269" rx="4" fill="#f0a860" stroke="#8a5a2b" stroke-width="1.4"/>
+  <text x="820" y="161" text-anchor="middle" class="serif" font-size="16" font-weight="700" fill="#8a5a2b">48.1</text>
+  <text x="820" y="462" text-anchor="middle" class="sans" font-size="12" fill="#4a4152">2023</text>
+
+  <text x="560" y="300" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">1995—2000 年年均约 2%</text>
+  <text x="610" y="366" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">2000 年代以后，控费靠</text>
+  <text x="610" y="384" text-anchor="middle" class="sans" font-size="10.5" fill="#9a4b3c">诊疗报酬改定（压价）</text>
+  <text x="610" y="404" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92">与老龄化推着走</text>
+
+  <text x="58" y="486" class="sans" font-size="10.5" fill="#8a7a92">2002 年度诊疗报酬整体下调 2.7%，2006 年度下调 3.16%——每一次改定，医生的每一项诊疗价格就降一点。</text>
+</svg>
