@@ -451,7 +451,7 @@ redis.call(<span class="hljs-string">&#x27;publish&#x27;</span>, KEYS[<span clas
 </ul>
 <p>记一句：<strong>Redis 给的是一把会过期、也可能在切换时丢掉的锁；Redisson 用 Lua 和看门狗把加锁、重入、续期、等待补齐，但它补不了异步复制——最后兜底的还是业务幂等。</strong></p>
 </div>
-    <nav class="pager" aria-label="继续阅读"><a href="../posts/1(Redis)_4过期删除与内存淘汰.html"><small>← 上一篇</small>Redis 过期删除与内存淘汰：TTL 到了，key 为什么不消失？</a><a href="../articles.html">全部文章 →</a></nav>
+    <nav class="pager" aria-label="继续阅读"><a href="../posts/1(Redis)_4过期删除与内存淘汰.html"><small>← 上一篇</small>Redis 过期删除与内存淘汰：TTL 到了，key 为什么不消失？</a><a href="../posts/1(Redis)_6Redis集群.html"><small>下一篇 →</small>Redis 集群：主从复制、哨兵与 Cluster 分片</a></nav>
   </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">一、四个必须互斥的场景（只讲问题）</a><a href="#part-2">二、Redis 怎么让一把锁成立</a><a href="#part-3">三、把锁加进四个场景</a><a href="#part-4">四、主从架构下会丢锁</a><a href="#part-5">五、面试口述版</a><a href="#part-6">一页速查</a></details></main>
 <footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
 <dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">

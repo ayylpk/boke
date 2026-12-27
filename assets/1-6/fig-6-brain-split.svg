@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="624" viewBox="0 0 960 624" role="img" aria-label="图 6 脑裂：分区期间旧主还能写，恢复后全量同步清掉多出来的写">
+  <title>图 6 脑裂：分区期间旧主还能写，恢复后全量同步清掉多出来的写</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="624" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="44" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">脑裂：分区窗口里旧主还在接写，恢复后被全量同步清掉</text>
+  <text x="480" y="68" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">网络分区时两边各有一个「主」；Redis 的规则是 last failover wins——不合并，旧主多出来的写丢掉</text>
+
+  <!-- 分区横幅 -->
+  <rect x="36" y="86" width="888" height="40" rx="10" fill="#fdf0ee" stroke="#e5bfb9" stroke-width="1.4"/>
+  <text x="480" y="111" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#b5544b">① 网络分区：master 与哨兵 / 其他节点失联，但和部分客户端仍然连通</text>
+
+  <!-- 中间时间轴 -->
+  <line x1="480" y1="150" x2="480" y2="428" stroke="#c5b5cb" stroke-width="1.3" stroke-dasharray="4 5"/>
+  <text x="480" y="202" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92" letter-spacing="1" transform="rotate(-90 480 202)">分区期间</text>
+  <text x="480" y="360" text-anchor="middle" class="sans" font-size="10.5" fill="#8a7a92" letter-spacing="1" transform="rotate(-90 480 360)">分区恢复</text>
+
+  <!-- 左侧：旧主 -->
+  <rect x="36" y="142" width="410" height="304" rx="14" fill="#fffaf4" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="56" y="172" class="sans" font-size="13" font-weight="700" fill="#8a5a2b">旧主这一侧</text>
+
+  <text x="56" y="202" class="sans" font-size="11.2" fill="#4a4152">旧主还没收到降级通知</text>
+  <text x="56" y="224" class="sans" font-size="11.2" fill="#4a4152">仍认为自己是主 → 客户端写入成功</text>
+
+  <rect x="56" y="240" width="370" height="36" rx="8" fill="#fdf0ee" stroke="#e5bfb9" stroke-width="1.3"/>
+  <text x="70" y="263" class="sans" font-size="11.2" font-weight="700" fill="#b5544b">这些写只留在旧主，还没到新主</text>
+
+  <line x1="56" y1="300" x2="426" y2="300" stroke="#eadcc8" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <text x="56" y="326" class="sans" font-size="12" font-weight="700" fill="#302b38">分区恢复</text>
+  <text x="56" y="350" class="sans" font-size="11.2" fill="#4a4152">哨兵 / 集群向它发 REPLICAOF &lt;新主&gt;</text>
+  <text x="56" y="372" class="sans" font-size="11.2" fill="#4a4152">旧主降为从库，先向新主全量同步</text>
+  <text x="56" y="398" class="sans" font-size="11.5" font-weight="700" fill="#b5544b">分区期间多出来的写被清空 → 丢失</text>
+  <text x="56" y="422" class="sans" font-size="10.5" fill="#8a7a92">规则：last failover wins，以新主的数据为准</text>
+
+  <!-- 右侧：多数派 -->
+  <rect x="514" y="142" width="410" height="304" rx="14" fill="#f8f4fb" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="534" y="172" class="sans" font-size="13" font-weight="700" fill="#675473">多数派这一侧</text>
+
+  <text x="534" y="202" class="sans" font-size="11.2" fill="#4a4152">哨兵 30 秒 PING 无回复 → SDOWN</text>
+  <text x="534" y="224" class="sans" font-size="11.2" fill="#4a4152">问其他哨兵：达到 quorum → ODOWN</text>
+  <text x="534" y="246" class="sans" font-size="11.2" fill="#4a4152">选 leader → 选 replica1：REPLICAOF NO ONE</text>
+  <text x="534" y="268" class="sans" font-size="11.2" fill="#4a4152">replica1 成为新主，开始接受新的写入</text>
+  <text x="534" y="290" class="sans" font-size="11.2" fill="#4a4152">其他从库改指新主，+switch-master 通知客户端</text>
+
+  <line x1="534" y1="310" x2="904" y2="310" stroke="#e4d9ea" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <text x="534" y="336" class="sans" font-size="12" font-weight="700" fill="#302b38">分区恢复</text>
+  <text x="534" y="360" class="sans" font-size="11.2" fill="#4a4152">新主已经正常接了一段时间的写</text>
+  <text x="534" y="382" class="sans" font-size="11.2" fill="#4a4152">客户端路由表也都指向了新主</text>
+  <text x="534" y="404" class="sans" font-size="11.2" fill="#4a4152">旧主回来只能当从库，数据以新主为准</text>
+
+  <!-- 缓解 -->
+  <rect x="36" y="460" width="888" height="92" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="56" y="484" class="sans" font-size="12" font-weight="700" fill="#302b38">缓解（只能缩小窗口，不能完全消除）</text>
+  <text x="56" y="506" class="sans" font-size="11" fill="#4a4152"><tspan class="mono" font-size="10.5">min-replicas-to-write 1</tspan> + <tspan class="mono" font-size="10.5">min-replicas-max-lag 10</tspan>：旧主没有健康从库时拒绝写（-NOREPLICAS）</text>
+  <text x="56" y="528" class="sans" font-size="11" fill="#8a7a92">但分区里旧主身边若还跟着从库，照样能写；Cluster 则靠 cluster-node-timeout 后少数派拒写来封顶窗口</text>
+
+  <!-- 底栏 -->
+  <rect x="36" y="566" width="888" height="36" rx="10" fill="#fdf0ee" stroke="#e5bfb9" stroke-width="1.3"/>
+  <text x="480" y="589" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#b5544b">脑裂不是 bug：异步复制 + 自动切换 + last failover wins 的必然代价，应用层幂等 / 对账不能省</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-label="图 5 16384 个槽与客户端路由：MOVED 永久改道，ASK 临时跳转">
+  <title>图 5 16384 个槽与客户端路由：MOVED 永久改道，ASK 临时跳转</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="660" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="44" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">16384 个槽与客户端路由：MOVED 永久改道，ASK 临时跳转</text>
+  <text x="480" y="68" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">客户端自己算槽、缓存槽位表；节点不代理请求，走错只回一个重定向</text>
+
+  <!-- 公式 -->
+  <rect x="36" y="86" width="888" height="74" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.5"/>
+  <text x="58" y="117" class="mono" font-size="14" font-weight="700" fill="#302b38">slot = CRC16(key) % 16384</text>
+  <text x="58" y="140" class="sans" font-size="11.5" fill="#4a4152">16384 个槽，编号 0 ~ 16383；CRC16 用 XMODEM 变体，取低 14 位</text>
+  <text x="908" y="114" text-anchor="end" class="sans" font-size="11" fill="#675473">为什么是 16384：槽位 bitmap 随心跳广播</text>
+  <text x="908" y="137" text-anchor="end" class="sans" font-size="11" fill="#675473">16384 bit = 2KB，换 65536 就是 8KB</text>
+
+  <!-- 槽分布条 -->
+  <rect x="36" y="176" width="296" height="46" rx="8" fill="#e6dcf4" stroke="#ffffff" stroke-width="2"/>
+  <text x="184" y="197" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#4d3f66">master1 · 槽 0 ~ 5460</text>
+  <text x="184" y="213" text-anchor="middle" class="mono" font-size="9.5" fill="#7d6b99">+ slave1 复制</text>
+
+  <rect x="332" y="176" width="296" height="46" rx="8" fill="#d6efe9" stroke="#ffffff" stroke-width="2"/>
+  <text x="480" y="197" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#2f5a52">master2 · 槽 5461 ~ 10922</text>
+  <text x="480" y="213" text-anchor="middle" class="mono" font-size="9.5" fill="#4f7a71">+ slave2 复制</text>
+
+  <rect x="628" y="176" width="296" height="46" rx="8" fill="#ffe6c7" stroke="#ffffff" stroke-width="2"/>
+  <text x="776" y="197" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#7a5524">master3 · 槽 10923 ~ 16383</text>
+  <text x="776" y="213" text-anchor="middle" class="mono" font-size="9.5" fill="#a07a45">+ slave3 复制</text>
+
+  <text x="480" y="244" text-anchor="middle" class="sans" font-size="11.2" fill="#4a4152">hash tag：<tspan class="mono" font-size="10.5">{user1000}:name</tspan>、<tspan class="mono" font-size="10.5">{user1000}:age</tspan> 只按 user1000 算槽 → 同槽，可一起 MGET / 事务 / Lua</text>
+
+  <!-- 左：MOVED -->
+  <rect x="36" y="262" width="432" height="298" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="290" class="sans" font-size="13" font-weight="700" fill="#675473">MOVED：这个槽永久归别人</text>
+  <text x="56" y="310" class="sans" font-size="10.5" fill="#8a7a92">节点不是自己负责的槽 → 让客户端以后都去正确节点</text>
+
+  <text x="56" y="342" class="sans" font-size="11.2" fill="#4a4152">① 客户端 GET user:1000 → 连到节点 A</text>
+  <text x="56" y="366" class="sans" font-size="11.2" fill="#4a4152">② A 算槽 5474，不归我 → 回 <tspan class="mono" font-size="10.5" fill="#b5544b">-MOVED 5474 B</tspan></text>
+  <text x="56" y="390" class="sans" font-size="11.2" fill="#4a4152">③ 客户端更新本地槽位表，重发 GET 到 B</text>
+  <text x="56" y="414" class="sans" font-size="11.2" fill="#4a4152">④ 之后这个槽都直连 B（永久）</text>
+
+  <rect x="56" y="436" width="392" height="100" rx="10" fill="#f7f3fb" stroke="#e2d6ea" stroke-width="1.3"/>
+  <text x="72" y="460" class="mono" font-size="10" fill="#675473">客户端</text>
+  <text x="72" y="480" class="sans" font-size="10.8" fill="#4a4152">维护「槽 → 节点」路由表：</text>
+  <text x="72" y="499" class="sans" font-size="10.8" fill="#4a4152">启动时用 CLUSTER SLOTS / SHARDS 拉全量；</text>
+  <text x="72" y="518" class="sans" font-size="10.8" fill="#4a4152">收到 MOVED 就更新对应槽；表过期是常态</text>
+
+  <!-- 右：ASK -->
+  <rect x="492" y="262" width="432" height="298" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="512" y="290" class="sans" font-size="13" font-weight="700" fill="#8a5a2b">ASK：槽正在迁移，只这一次</text>
+  <text x="512" y="310" class="sans" font-size="10.5" fill="#8a7a92">源节点标 MIGRATING、目标节点标 IMPORTING 的期间</text>
+
+  <text x="512" y="342" class="sans" font-size="11.2" fill="#4a4152">① 源有 key → 自己处理；没有 → 回 <tspan class="mono" font-size="10.5" fill="#8a5a2b">-ASK 5474 B</tspan></text>
+  <text x="512" y="366" class="sans" font-size="11.2" fill="#4a4152">② 客户端发 <tspan class="mono" font-size="10.5">ASKING</tspan> + GET 给 B（仅这一次）</text>
+  <text x="512" y="390" class="sans" font-size="11.2" fill="#4a4152">③ 不更新槽位表；下一个 key 仍回源节点 A</text>
+  <text x="512" y="414" class="sans" font-size="11.2" fill="#4a4152">④ 迁完 CLUSTER SETSLOT 5474 NODE B → A 回 MOVED</text>
+
+  <rect x="512" y="436" width="392" height="100" rx="10" fill="#fff7ec" stroke="#efd8b8" stroke-width="1.3"/>
+  <text x="528" y="460" class="sans" font-size="10.8" font-weight="700" fill="#8a5a2b">为什么还要 ASKING</text>
+  <text x="528" y="480" class="sans" font-size="10.8" fill="#4a4152">B 标了 IMPORTING，不带 ASKING 的请求</text>
+  <text x="528" y="499" class="sans" font-size="10.8" fill="#4a4152">会被 MOVED 指回源节点 A；</text>
+  <text x="528" y="518" class="sans" font-size="10.8" fill="#4a4152">所以 ASK 是一次性跳转，不改路由表</text>
+
+  <!-- 底栏 -->
+  <rect x="36" y="576" width="888" height="56" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+  <text x="480" y="599" text-anchor="middle" class="sans" font-size="11.8" fill="#302b38"><tspan font-weight="700">记住：</tspan>MOVED 改表、永久改道；ASK 不改表、只这一次 + 先发 ASKING</text>
+  <text x="480" y="620" text-anchor="middle" class="sans" font-size="10.8" fill="#8a7a92">迁移不是原子的：key 一部分在源、一部分在目标，所以不能只靠 MOVED；redis-cli 要加 -c 才会自动跟随</text>
+</svg>

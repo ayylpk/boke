@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="614" viewBox="0 0 960 614" role="img" aria-label="图 4 一次故障转移的时间轴：SDOWN → ODOWN → 选 leader → 选主 → 切换">
+  <title>图 4 一次故障转移的时间轴：SDOWN → ODOWN → 选 leader → 选主 → 切换</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="614" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="44" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">一次故障转移：从主库失联到客户端拿到新地址</text>
+  <text x="480" y="68" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">以 3 个哨兵、quorum=2、1 主 2 从为例；时间从上到下，括号里是哨兵发出的事件</text>
+
+  <line x1="66" y1="100" x2="66" y2="522" stroke="#c5b5cb" stroke-width="1.3" stroke-dasharray="4 5"/>
+
+  <!-- 步骤 1 -->
+  <g>
+    <circle cx="66" cy="121" r="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+    <text x="66" y="125" text-anchor="middle" class="mono" font-size="10" fill="#675473">1</text>
+    <rect x="94" y="92" width="826" height="58" rx="11" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+    <text x="112" y="114" class="sans" font-size="13" font-weight="700" fill="#302b38">主库失联 → 主观下线 SDOWN</text>
+    <text x="112" y="136" class="sans" font-size="11" fill="#4a4152">每个哨兵每秒 PING；超过 down-after-milliseconds（默认 30 秒）没有效回复 → 标 SDOWN（+sdown）</text>
+  </g>
+
+  <!-- 步骤 2 -->
+  <g>
+    <circle cx="66" cy="195" r="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+    <text x="66" y="199" text-anchor="middle" class="mono" font-size="10" fill="#675473">2</text>
+    <rect x="94" y="166" width="826" height="58" rx="11" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+    <text x="112" y="188" class="sans" font-size="13" font-weight="700" fill="#302b38">问其他哨兵 → 客观下线 ODOWN</text>
+    <text x="112" y="210" class="sans" font-size="11" fill="#4a4152">SENTINEL is-master-down-by-addr：含自己在内 ≥ quorum 个同意 → 标 ODOWN（+odown）</text>
+  </g>
+
+  <!-- 步骤 3 -->
+  <g>
+    <circle cx="66" cy="269" r="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+    <text x="66" y="273" text-anchor="middle" class="mono" font-size="10" fill="#675473">3</text>
+    <rect x="94" y="240" width="826" height="58" rx="11" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+    <text x="112" y="262" class="sans" font-size="13" font-weight="700" fill="#302b38">epoch 投票 → 选出 leader 哨兵</text>
+    <text x="112" y="284" class="sans" font-size="11" fill="#4a4152">候选 epoch +1、先投自己；每个哨兵同一 epoch 只投一票；拿到过半数（3 个哨兵要 2 票）当选（+elected-leader）</text>
+  </g>
+
+  <!-- 步骤 4 -->
+  <g>
+    <circle cx="66" cy="343" r="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+    <text x="66" y="347" text-anchor="middle" class="mono" font-size="10" fill="#675473">4</text>
+    <rect x="94" y="314" width="826" height="58" rx="11" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+    <text x="112" y="336" class="sans" font-size="13" font-weight="700" fill="#302b38">挑新主：优先级 → offset → runid</text>
+    <text x="112" y="358" class="sans" font-size="11" fill="#4a4152">过滤 SDOWN 和断连太久的从库；按 replica-priority 最小 → 复制 offset 最大 → runid 字典序最小</text>
+  </g>
+
+  <!-- 步骤 5 -->
+  <g>
+    <circle cx="66" cy="417" r="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+    <text x="66" y="421" text-anchor="middle" class="mono" font-size="10" fill="#675473">5</text>
+    <rect x="94" y="388" width="826" height="58" rx="11" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+    <text x="112" y="410" class="sans" font-size="13" font-weight="700" fill="#302b38">切换：REPLICAOF NO ONE 把从库升为新主</text>
+    <text x="112" y="432" class="sans" font-size="11" fill="#4a4152">其他从库 REPLICAOF 新主（parallel-syncs=1 逐个来）；旧主恢复后也被降为从库，先全量同步</text>
+  </g>
+
+  <!-- 步骤 6 -->
+  <g>
+    <circle cx="66" cy="491" r="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+    <text x="66" y="495" text-anchor="middle" class="mono" font-size="10" fill="#675473">6</text>
+    <rect x="94" y="462" width="826" height="58" rx="11" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+    <text x="112" y="484" class="sans" font-size="13" font-weight="700" fill="#302b38">通知客户端：+switch-master</text>
+    <text x="112" y="506" class="sans" font-size="11" fill="#4a4152">客户端重查 SENTINEL get-master-addr-by-name mymaster → 重建连接池；这一条也是运维告警最常订阅的事件</text>
+  </g>
+
+  <!-- 参数栏 -->
+  <rect x="36" y="538" width="888" height="58" rx="12" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.4"/>
+  <text x="480" y="562" text-anchor="middle" class="sans" font-size="11.5" fill="#8a5a2b"><tspan font-weight="700">关键参数：</tspan>quorum=2（判定下线） · 过半数=2（授权 leader） · failover-timeout=180s（各阶段重试上限）</text>
+  <text x="480" y="582" text-anchor="middle" class="sans" font-size="10.8" fill="#8a7a92">down-after-milliseconds=30000（判定主观下线） · parallel-syncs=1（同时重配的从库数）</text>
+</svg>
