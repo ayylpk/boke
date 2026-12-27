@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 1 泡沫年代：公务员为什么是“人生失败组”">
+  <title>图 1 泡沫年代：公务员为什么是“人生失败组”</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">泡沫年代：成为公务员＝“人生失败组”</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">名校生择业顺位、国考报名人数与薪酬包——1989 年前后，考公是会被人取笑的</text>
+
+  <!-- 左：择业顺位 -->
+  <rect x="36" y="92" width="430" height="310" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="122" class="sans" font-size="12" font-weight="700" fill="#4a4152">名校生的择业顺位（书里提到）</text>
+
+  <rect x="58" y="138" width="386" height="34" rx="8" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="76" y="160" class="mono" font-size="12" font-weight="700" fill="#675473">1</text>
+  <text x="104" y="160" class="sans" font-size="12" fill="#302b38">银行</text>
+
+  <rect x="58" y="178" width="386" height="34" rx="8" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="76" y="200" class="mono" font-size="12" font-weight="700" fill="#675473">2</text>
+  <text x="104" y="200" class="sans" font-size="12" fill="#302b38">证券公司</text>
+
+  <rect x="58" y="218" width="386" height="34" rx="8" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="76" y="240" class="mono" font-size="12" font-weight="700" fill="#675473">3</text>
+  <text x="104" y="240" class="sans" font-size="12" fill="#302b38">大型商社</text>
+
+  <rect x="58" y="258" width="386" height="34" rx="8" fill="#ffffff" stroke="#c5b5cb" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="76" y="280" class="mono" font-size="12" font-weight="700" fill="#8a7a92">4</text>
+  <text x="104" y="280" class="sans" font-size="12" fill="#6b6078">中央机关公务员（霞关）——排不进前三</text>
+
+  <rect x="58" y="298" width="386" height="34" rx="8" fill="#ffffff" stroke="#c5b5cb" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="76" y="320" class="mono" font-size="12" font-weight="700" fill="#8a7a92">5</text>
+  <text x="104" y="320" class="sans" font-size="12" fill="#6b6078">地方公务员——更不入流</text>
+
+  <text x="58" y="356" class="sans" font-size="10.5" fill="#8a7a92">80 年代后期：三大都市圈报名约岗位的 5—6 倍；</text>
+  <text x="58" y="374" class="sans" font-size="10.5" fill="#8a7a92">中小城市多在 1:3 以下；偏远地区出现过零报名。</text>
+
+  <!-- 右上：报名人数 -->
+  <rect x="484" y="92" width="440" height="170" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="506" y="120" class="sans" font-size="12" font-weight="700" fill="#4a4152">国家公务员考试报名人数</text>
+
+  <line x1="556" y1="210" x2="900" y2="210" stroke="#c5b5cb" stroke-width="1.4"/>
+  <rect x="598" y="158" width="70" height="52" rx="4" fill="#bfaef0" stroke="#675473" stroke-width="1.4"/>
+  <text x="633" y="150" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#675473">5.2 万</text>
+  <text x="633" y="228" text-anchor="middle" class="sans" font-size="11.5" fill="#4a4152">1977</text>
+
+  <rect x="738" y="173" width="70" height="37" rx="4" fill="#ffb36b" stroke="#8a5a2b" stroke-width="1.4"/>
+  <text x="773" y="165" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#8a5a2b">2.7 万</text>
+  <text x="773" y="228" text-anchor="middle" class="sans" font-size="11.5" fill="#4a4152">1989</text>
+
+  <text x="506" y="250" class="sans" font-size="10.5" fill="#8a7a92">12 年间大学生多了一半，考国考的人反而少了一半</text>
+
+  <!-- 右下：薪酬包 -->
+  <rect x="484" y="274" width="440" height="128" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="506" y="302" class="sans" font-size="12" font-weight="700" fill="#4a4152">薪酬包对比</text>
+  <text x="506" y="328" class="sans" font-size="11.5" fill="#302b38">民间：双份年终奖（夏 / 冬）＋ 带薪度假 ＋ 公司包房</text>
+  <text x="506" y="350" class="sans" font-size="11.5" fill="#6b6078">公务员：固定薪水，没有奖金这一块</text>
+  <text x="506" y="378" class="sans" font-size="10.5" fill="#8a7a92">《蜡笔小新》里广志的公司福利，也是越写越少</text>
+
+  <!-- 底部三卡 -->
+  <rect x="36" y="414" width="286" height="120" rx="12" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="54" y="442" class="sans" font-size="11.5" font-weight="700" fill="#675473">离职潮</text>
+  <text x="54" y="466" class="sans" font-size="10.5" fill="#4a4152">1985—1989 年，国家公务员</text>
+  <text x="54" y="486" class="sans" font-size="10.5" fill="#4a4152">离职人数增长近 2 倍</text>
+  <text x="54" y="510" class="sans" font-size="10.5" fill="#8a7a92">（书里提到）</text>
+
+  <rect x="338" y="414" width="286" height="120" rx="12" fill="#eef7f2" stroke="#bfdccd" stroke-width="1.2"/>
+  <text x="356" y="442" class="sans" font-size="11.5" font-weight="700" fill="#2e6b4f">1988 年 NHK 调查</text>
+  <text x="356" y="466" class="sans" font-size="10.5" fill="#4a4152">80% 大学生想去民营企业</text>
+  <text x="356" y="486" class="sans" font-size="10.5" fill="#4a4152">只有 16% 想去政府</text>
+  <text x="356" y="510" class="sans" font-size="10.5" fill="#8a7a92">（书摘）</text>
+
+  <rect x="640" y="414" width="286" height="120" rx="12" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.2"/>
+  <text x="658" y="442" class="sans" font-size="11.5" font-weight="700" fill="#8a5a2b">填不满的岗位</text>
+  <text x="658" y="466" class="sans" font-size="10.5" fill="#4a4152">大城市 5—6 倍报录比</text>
+  <text x="658" y="486" class="sans" font-size="10.5" fill="#4a4152">中小城市 &lt;1:3，偏远地区零报名</text>
+  <text x="658" y="510" class="sans" font-size="10.5" fill="#8a7a92">部分乡村把门槛降到高中</text>
+</svg>

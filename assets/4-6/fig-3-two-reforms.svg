@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" role="img" aria-label="图 3 两次财政改革，刀分别落在哪里">
+  <title>图 3 两次财政改革，刀分别落在哪里</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="580" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="46" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">两次财政改革，刀分别落在哪里</text>
+  <text x="480" y="70" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">第一次只动临时工和外包，编制内未动，反而更热；第二次才动到编制与薪酬</text>
+
+  <!-- 左：第一次改革 -->
+  <rect x="36" y="92" width="430" height="420" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="58" y="124" class="sans" font-size="13" font-weight="700" fill="#675473">第一次（1996 年下半年起）</text>
+  <text x="58" y="146" class="sans" font-size="10.5" fill="#8a7a92">背景：1996 年末偿国债 244 万亿，占 GDP 近一半</text>
+
+  <rect x="58" y="160" width="386" height="128" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.2"/>
+  <text x="74" y="186" class="sans" font-size="11.5" font-weight="700" fill="#8a5a2b">开源节流：两条路</text>
+  <text x="74" y="212" class="sans" font-size="11" fill="#302b38">外包：城市基础设施维护交给私企</text>
+  <text x="74" y="236" class="sans" font-size="11" fill="#302b38">清理：解雇临时工、派遣员工</text>
+  <text x="74" y="262" class="sans" font-size="10.5" fill="#8a5a2b">日经 1997 抽样 90 单位：临时工平均解雇超 40%，</text>
+  <text x="74" y="280" class="sans" font-size="10.5" fill="#8a5a2b">67 家单位实施业务外包</text>
+
+  <rect x="58" y="302" width="386" height="100" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="74" y="328" class="sans" font-size="11.5" font-weight="700" fill="#675473">编制内：没有动</text>
+  <text x="74" y="354" class="sans" font-size="11" fill="#302b38">临时工少了，正式编制反而更稀缺</text>
+  <text x="74" y="376" class="sans" font-size="11" fill="#302b38">90 年代后期外号：“1000 万人生胜利组”</text>
+  <text x="74" y="394" class="sans" font-size="10.5" fill="#8a7a92">地方公务员年收入普遍超 1000 万日元</text>
+
+  <rect x="58" y="416" width="386" height="76" rx="10" fill="#fdf0ee" stroke="#e5bfb9" stroke-width="1.2"/>
+  <text x="74" y="442" class="sans" font-size="11.5" font-weight="700" fill="#9a4b3c">反作用：报考更热</text>
+  <text x="74" y="466" class="sans" font-size="10.5" fill="#4a4152">砍掉的临时工，后来又以“临时职员”形式回来</text>
+  <text x="74" y="484" class="sans" font-size="10.5" fill="#4a4152">（合同 2—6 个月或一年一签、可随时解约）</text>
+
+  <!-- 右：第二次改革 -->
+  <rect x="494" y="92" width="430" height="420" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="516" y="124" class="sans" font-size="13" font-weight="700" fill="#9a4b3c">第二次（1998 年起）</text>
+  <text x="516" y="146" class="sans" font-size="10.5" fill="#8a7a92">背景：亚洲金融危机；1998 年起基建投资连续 7 年负增长</text>
+
+  <rect x="516" y="160" width="386" height="44" rx="8" fill="#fdf0ee" stroke="#e5bfb9" stroke-width="1.2"/>
+  <text x="532" y="187" class="sans" font-size="11" font-weight="700" fill="#9a4b3c">1</text>
+  <text x="556" y="187" class="sans" font-size="11" fill="#302b38">大基建投入大幅萎缩（2004 年低于 1981 年）</text>
+
+  <rect x="516" y="212" width="386" height="44" rx="8" fill="#fdf0ee" stroke="#e5bfb9" stroke-width="1.2"/>
+  <text x="532" y="239" class="sans" font-size="11" font-weight="700" fill="#9a4b3c">2</text>
+  <text x="556" y="239" class="sans" font-size="11" fill="#302b38">考核加强：2007 年引入人事评价制度</text>
+
+  <rect x="516" y="264" width="386" height="44" rx="8" fill="#fdf0ee" stroke="#e5bfb9" stroke-width="1.2"/>
+  <text x="532" y="291" class="sans" font-size="11" font-weight="700" fill="#9a4b3c">3</text>
+  <text x="556" y="291" class="sans" font-size="11" fill="#302b38">岗位削减：十年内至少 −1/10（法律规定）</text>
+
+  <rect x="516" y="316" width="386" height="44" rx="8" fill="#fdf0ee" stroke="#e5bfb9" stroke-width="1.2"/>
+  <text x="532" y="343" class="sans" font-size="11" font-weight="700" fill="#9a4b3c">4</text>
+  <text x="556" y="343" class="sans" font-size="11" fill="#302b38">连续降薪：1999 年起，2003 年平均减 16.3 万</text>
+
+  <rect x="516" y="376" width="386" height="116" rx="10" fill="#eef7f2" stroke="#bfdccd" stroke-width="1.2"/>
+  <text x="532" y="402" class="sans" font-size="11.5" font-weight="700" fill="#2e6b4f">结果：报考退潮，但慢于改革</text>
+  <text x="532" y="428" class="sans" font-size="11" fill="#302b38">国家公务员前两级申请（万人）</text>
+  <text x="532" y="452" class="sans" font-size="11" fill="#302b38">1996：12.4 → 2000：11.0 → 2005：9.9</text>
+  <text x="532" y="474" class="sans" font-size="11" fill="#302b38">→ 2006：7.4 → 2008：5.5</text>
+
+  <text x="480" y="546" text-anchor="middle" class="sans" font-size="11.5" fill="#6b6078">同一套逻辑：先砍增量（临时工、外包），过几年才动存量（编制、薪酬）——中间隔了 5—7 年</text>
+</svg>
