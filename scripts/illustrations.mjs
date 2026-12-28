@@ -75,6 +75,7 @@ const paths = {
   stack:'M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
   redis:'M4 7c0-2 4-4 8-4s8 2 8 4-4 4-8 4-8 2-8 4 4 4 8 4 8-2 8-4M4 7v10c0 2 4 4 8 4s8-2 8-4V7M4 12c0 2 4 4 8 4s8-2 8-4',
   nginx:'M3 12h6M9 12 21 6M9 12h12M9 12l12 6',
+  mysql:'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14M15 5v14',
   ai:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8ZM18.5 15.5l.7 2 2 1-2 1-.7 2-.7-2-2-1 2-1Z',
   books:'M3 5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1ZM12 6v13',
   'yi-ri-wei-jian':'M6 3h12v18l-6-4-6 4Z',
@@ -150,6 +151,14 @@ const drawings = {
     <rect x="102" y="21" width="20" height="16" rx="4" fill="#ffcd7c"/>
     <rect x="102" y="46" width="20" height="16" rx="4" fill="#8ed4da"/>
     <rect x="102" y="71" width="20" height="16" rx="4" fill="#ffb3a7"/>`,
+  mysql:`<ellipse cx="60" cy="28" rx="38" ry="14" fill="#bfaef0"/>
+    <path d="M22 28v40q0 14 38 14t38-14V28" fill="#8ed4da"/>
+    <ellipse cx="60" cy="68" rx="38" ry="14" fill="#8ed4da"/>
+    <ellipse cx="60" cy="28" rx="38" ry="14" fill="#cdbdf5"/>
+    <ellipse cx="60" cy="28" rx="25" ry="8.5" fill="#fff8ec"/>
+    <path d="M50 27h16M50 31h10" stroke-width="2.6"/>
+    <path d="M32 48h56M32 58h34" stroke="#fff5e4" stroke-width="3.2"/>
+    <path d="M32 76q28 10 56 0" stroke="#fff5e4" stroke-width="3.2"/>`,
   ai:`<path d="M60 30V15" stroke-width="2.8"/><circle cx="60" cy="10" r="5" fill="#ffcd7c"/>
     <rect x="33" y="29" width="58" height="48" rx="15" fill="#bfaef0"/>
     <rect x="22" y="43" width="9" height="19" rx="4" fill="#ffb3a7"/><rect x="93" y="43" width="9" height="19" rx="4" fill="#ffb3a7"/>
