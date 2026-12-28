@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SQL 通用语法与分类：在宝可梦表上过一遍 DDL、DML、DQL、DCL · 栈边札记</title>
+  <meta name="description" content="SQL 的写法规则只有几条，按作用分四类：DDL 定结构、DML 动数据、DQL 查数据、DCL 管权限。这篇用一张 pokemon 宝可梦表串起常用数据类型、建库建表改表删表、增删改、带执行顺序的查询（WHERE、GROUP BY、HAVING、ORDER BY、LIMIT）和用户权限管理。">
+  <meta property="og:title" content="SQL 通用语法与分类：在宝可梦表上过一遍 DDL、DML、DQL、DCL">
+  <meta property="og:description" content="SQL 的写法规则只有几条，按作用分四类：DDL 定结构、DML 动数据、DQL 查数据、DCL 管权限。这篇用一张 pokemon 宝可梦表串起常用数据类型、建库建表改表删表、增删改、带执行顺序的查询（WHERE、GROUP BY、HAVING、ORDER BY、LIMIT）和用户权限管理。">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://www.sorasakihina.cn/posts/5(MySQL)_1SQL%E9%80%9A%E7%94%A8%E8%AF%AD%E6%B3%95%E4%B8%8E%E5%88%86%E7%B1%BB.html">
+    <link rel="alternate" type="application/rss+xml" title="栈边札记" href="https://www.sorasakihina.cn/rss.xml">
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=9">
+  <script src="../assets/reader.js?v=4" defer></script>
+</head>
+<body>
+<header class="bar frame">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="../assets/mark.svg" alt="">栈边札记</a>
+  <nav aria-label="主导航"><a href="../knowledge.html" aria-current="page">知识库</a><a href="../articles.html" >搜索</a><a href="../about.html" >关于</a></nav>
+  <div class="tools"><button type="button" class="hina-watch" aria-label="日奈的便笺" title="日奈的便笺" aria-haspopup="dialog"><img src="../assets/hina-sigil.svg" alt=""></button><select class="season" aria-label="季节主题"><option value="auto">自动</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select><button class="icon mode" aria-label="切换深色模式"></button></div>
+</header>
+<main class="inner frame reader"><article class="article-page" data-category="mysql">
+    <div class="crumb"><a href="../knowledge.html">知识库</a> / <a href="../category-stack.html">技术栈</a> / <a href="../category-mysql.html">MySQL</a>
+      <button class="article-seal" type="button" aria-haspopup="dialog" aria-label="日奈的便笺"><img src="../assets/hina.svg" alt=""></button>
+    </div>
+    <h1>SQL 通用语法与分类：在宝可梦表上过一遍 DDL、DML、DQL、DCL</h1>
+    <p class="lede">SQL 的写法规则只有几条，按作用分四类：DDL 定结构、DML 动数据、DQL 查数据、DCL 管权限。这篇用一张 pokemon 宝可梦表串起常用数据类型、建库建表改表删表、增删改、带执行顺序的查询（WHERE、GROUP BY、HAVING、ORDER BY、LIMIT）和用户权限管理。</p>
+    <div class="meta"><span class="article-category-chip">教程</span><span>入门</span><time>2026-12-28</time><span>约 24 分钟</span><a href="../articles.html?tag=MySQL">#MySQL</a><a href="../articles.html?tag=SQL">#SQL</a><a href="../articles.html?tag=DDL">#DDL</a><a href="../articles.html?tag=DML">#DML</a><a href="../articles.html?tag=DQL">#DQL</a><a href="../articles.html?tag=DCL">#DCL</a><a href="../articles.html?tag=%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B">#数据类型</a></div>
+    <div class="prose"><p>建一个库、建一张表、把数据塞进去、查出来、再给别人开一个只读账号，这五件事用到的 SQL 语句长得完全不一样。SQL 的写法规则只有短短几条，按作用却分成四类：定义结构的、操作数据的、查询数据的、控制权限的。这一篇拿一张宝可梦数据表 <code>pokemon</code> 当样本，从语法规则和数据类型讲起，把四类语句按顺序走一遍。</p>
+<h2 id="part-1">SQL 的通用语法</h2>
+<p>不管哪一类语句，写法上都守同样的规则：</p>
+<ol>
+<li>语句以<strong>分号结尾</strong>。可以写在一行里，也可以折成多行，只要最后有分号。</li>
+<li>空格和缩进随意用，只为读起来清楚，MySQL 不在意你换了多少行。</li>
+<li>关键字<strong>不区分大小写</strong>，<code>SELECT</code> 和 <code>select</code> 都行。习惯上关键字大写，库名、表名、字段名小写。</li>
+<li>注释有三种写法：<code>-- </code> 单行注释（<code>--</code> 后面必须有一个空格）、<code>#</code> 单行注释（MySQL 特有）、<code>/* ... */</code> 多行注释。</li>
+</ol>
+<p>举个例子：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-comment">-- 查看有哪些库；换行和缩进不影响执行</span>
+<span class="hljs-keyword">SHOW</span>
+    DATABASES;          # MySQL 特有的 # 注释
+
+<span class="hljs-comment">/* 建库前先记下注释
+   下面这行说法：建库语句的结尾同样不能缺少分号 */</span>
+<span class="hljs-keyword">CREATE</span> DATABASE pokemon_db;
+</code></pre></section><p>这里有个容易踩的细节：<code>--</code> 后面必须跟一个空格或者换行，<code>--注释</code> 不加空格在 MySQL 里不生效，会被当成两个减号。</p>
+<h2 id="part-2">SQL 按作用分四类</h2>
+<p>语句再多，按“它要对数据库做什么”来分，只有四类：</p>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>全称</th>
+<th>作用</th>
+<th>本篇涉及</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DDL</td>
+<td>Data Definition Language（数据定义语言）</td>
+<td>定义数据库对象：库、表、字段</td>
+<td>SHOW、CREATE、ALTER、DROP、TRUNCATE</td>
+</tr>
+<tr>
+<td>DML</td>
+<td>Data Manipulation Language（数据操作语言）</td>
+<td>对表中的数据进行增、删、改</td>
+<td>INSERT、UPDATE、DELETE</td>
+</tr>
+<tr>
+<td>DQL</td>
+<td>Data Query Language（数据查询语言）</td>
+<td>查询表中的记录</td>
+<td>SELECT</td>
+</tr>
+<tr>
+<td>DCL</td>
+<td>Data Control Language（数据控制语言）</td>
+<td>创建数据库用户、控制访问权限</td>
+<td>CREATE USER、ALTER USER、DROP USER、GRANT、REVOKE</td>
+</tr>
+</tbody>
+</table>
+<p>有的资料还会单分出 TCL（事务控制语言，COMMIT、ROLLBACK 这些），MySQL 的教程常把它并进 DCL。事务留到后面单独讲，这里先记住前四类。</p>
+<p>DDL 和 DML 最容易混：都带一个“删”字或“建”字，动的对象不一样。<code>CREATE TABLE</code>、<code>ALTER TABLE</code>、<code>DROP TABLE</code>、<code>TRUNCATE TABLE</code> 动的是<strong>表的结构</strong>（TRUNCATE 只是清空数据，但它归在 DDL），而 <code>INSERT</code>、<code>UPDATE</code>、<code>DELETE</code> 动的是<strong>表里的行</strong>。</p>
+<p><a href="../assets/5-1/fig-1-four-kinds.svg"><img src="../assets/5-1/fig-1-four-kinds.svg" alt="图 1 SQL 的四类：DDL 定结构、DML 动数据、DQL 查数据、DCL 管权限"></a></p>
+<p>四类不是四门语言，是同一种 SQL 的不同用途，语法规则完全一样。</p>
+<h2 id="part-3">数据类型：建表前先定每一列的类型</h2>
+<p>每一列都要选一个类型，类型决定三件事：能放什么值、占多少空间、比较时怎么算。常看的类型分三组：数值、字符串、日期时间。</p>
+<h3>数值类型</h3>
+<p>整数按占用的字节数分五档：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>字节</th>
+<th>有符号范围</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TINYINT</td>
+<td>1</td>
+<td>-128 ~ 127</td>
+<td>很小的整数</td>
+</tr>
+<tr>
+<td>SMALLINT</td>
+<td>2</td>
+<td>-32768 ~ 32767</td>
+<td>较小整数</td>
+</tr>
+<tr>
+<td>MEDIUMINT</td>
+<td>3</td>
+<td>-8388608 ~ 8388607</td>
+<td>中等整数</td>
+</tr>
+<tr>
+<td>INT</td>
+<td>4</td>
+<td>-2147483648 ~ 2147483647</td>
+<td>最常用的整数</td>
+</tr>
+<tr>
+<td>BIGINT</td>
+<td>8</td>
+<td>-2^63 ~ 2^63-1</td>
+<td>很大的整数（雪花 ID 之类）</td>
+</tr>
+</tbody>
+</table>
+<p>每个整数类型都可以加 <code>UNSIGNED</code>，表示只存非负数，上限换成原来正数那一半：<code>TINYINT UNSIGNED</code> 是 0 ~ 255，<code>SMALLINT UNSIGNED</code> 是 0 ~ 65535，<code>INT UNSIGNED</code> 是 0 ~ 4294967295。</p>
+<p>小数有三种：</p>
+<ul>
+<li><strong>FLOAT</strong>：4 字节，单精度，约 7 位有效数字。</li>
+<li><strong>DOUBLE</strong>：8 字节，双精度，约 15 位有效数字。</li>
+<li><strong>DECIMAL(M,D)</strong>：精确小数，M 是总共最多几位，D 是小数点后几位。</li>
+</ul>
+<p>FLOAT 和 DOUBLE 存的是近似值，0.1 + 0.2 会得到 0.30000000000000004 这类结果；存金额、身高体重这类需要精确到某一位的数，用 <code>DECIMAL(3,1)</code> 这样固定下来。</p>
+<h3>字符串类型</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>最大长度</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CHAR</td>
+<td>0 ~ 255 字节</td>
+<td>定长字符串，长度不够用空格补齐</td>
+</tr>
+<tr>
+<td>VARCHAR</td>
+<td>0 ~ 65535 字节</td>
+<td>变长字符串，最常用</td>
+</tr>
+<tr>
+<td>TINYTEXT</td>
+<td>0 ~ 255 字节</td>
+<td>短文本</td>
+</tr>
+<tr>
+<td>TEXT</td>
+<td>0 ~ 65535 字节</td>
+<td>文本</td>
+</tr>
+<tr>
+<td>MEDIUMTEXT</td>
+<td>0 ~ 16777215 字节</td>
+<td>中等长度文本</td>
+</tr>
+<tr>
+<td>LONGTEXT</td>
+<td>0 ~ 4294967295 字节</td>
+<td>超长文本</td>
+</tr>
+</tbody>
+</table>
+<p>和 TEXT 那一组一一对应，还有四个二进制版本：<code>TINYBLOB</code>、<code>BLOB</code>、<code>MEDIUMBLOB</code>、<code>LONGBLOB</code>，长度一样，用来存图片、文件这类字节流。实际项目里很少把图片存进 MySQL，知道有这组就够了。</p>
+<p>CHAR 和 VARCHAR 的区别是<strong>定长和变长</strong>：<code>CHAR(5)</code> 存一个“电”字，也要占 5 个字符的位置；<code>VARCHAR(5)</code> 只占 1 个。所以长度固定的（性别、状态码、手机号）用 CHAR，长短不一的（名字、标题）用 VARCHAR。<code>VARCHAR(20)</code> 里的 20 是字符数上限，不是字节数。</p>
+<h3>日期时间类型</h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>字节</th>
+<th>范围</th>
+<th>格式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>YEAR</td>
+<td>1</td>
+<td>1901 ~ 2155</td>
+<td>YYYY</td>
+</tr>
+<tr>
+<td>DATE</td>
+<td>3</td>
+<td>1000-01-01 ~ 9999-12-31</td>
+<td>YYYY-MM-DD</td>
+</tr>
+<tr>
+<td>TIME</td>
+<td>3</td>
+<td>-838:59:59 ~ 838:59:59</td>
+<td>HH:MM:SS</td>
+</tr>
+<tr>
+<td>DATETIME</td>
+<td>5</td>
+<td>1000-01-01 00:00:00 ~ 9999-12-31 23:59:59</td>
+<td>YYYY-MM-DD HH:MM:SS</td>
+</tr>
+<tr>
+<td>TIMESTAMP</td>
+<td>4</td>
+<td>1970-01-01 00:00:01 UTC ~ 2038-01-19 03:14:07 UTC</td>
+<td>YYYY-MM-DD HH:MM:SS</td>
+</tr>
+</tbody>
+</table>
+<p>TIME 的范围能到负数、能超过 24 小时，因为它除了时刻还能表示时间间隔（比如“加班 3 小时”）。DATETIME 和 TIMESTAMP 写的格式一样，区别在<strong>时区和范围</strong>：DATETIME 按写进去的样子原样存，TIMESTAMP 会把值按当前时区换算成 UTC 存，取出来再换回当前时区，换个时区看它会变；而且 TIMESTAMP 最多到 2038 年。记录“某一刻发生了什么事”（下单时间）可以用 TIMESTAMP，记录“某个日期时间”（生日、活动开始时间）用 DATETIME。</p>
+<p>旧资料里 DATETIME 常写 8 字节，那是 MySQL 5.6.4 之前的定长存法；现在的 DATETIME 是 5 字节，小数秒（如果有）再单独占 0 ~ 3 字节。</p>
+<h3>在这张宝可梦表上选型</h3>
+<p>要建的表叫 <code>pokemon</code>，字段是：图鉴编号 <code>id</code>、名字 <code>name</code>、主属性 <code>type1</code>、副属性 <code>type2</code>、血量 <code>hp</code>、攻击 <code>attack</code>、防御 <code>defense</code>、速度 <code>speed</code>、身高 <code>height_m</code>、体重 <code>weight_kg</code>、是否传说 <code>legendary</code>、捕获时间 <code>captured_at</code>，最后再加一段图鉴描述 <code>description</code>。</p>
+<p>逐列选类型的理由：</p>
+<ol>
+<li><code>id</code> 用 <code>INT UNSIGNED</code>，编号 1 到 150 不重复，做主键。</li>
+<li><code>name</code> 用 <code>VARCHAR(50)</code>，名字长短不一样，又不会太长。</li>
+<li><code>type1</code> 用 <code>VARCHAR(20)</code> 且不能为空；<code>type2</code> 允许为空，因为有的宝可梦只有一个属性，比如皮卡丘只有电属性。</li>
+<li><code>hp</code>、<code>attack</code>、<code>defense</code>、<code>speed</code> 用 <code>TINYINT UNSIGNED</code>：宝可梦的种族值最大是 255，正好落在 0 ~ 255 里。</li>
+<li><code>height_m</code> 用 <code>DECIMAL(3,1)</code>，总 3 位、小数 1 位，最高能放 99.9 米；<code>weight_kg</code> 用 <code>DECIMAL(4,1)</code>，最重能放 999.9 千克。</li>
+<li><code>legendary</code> 用 <code>TINYINT(1)</code>，只存 0 或 1。MySQL 里 <code>BOOLEAN</code> 就是 <code>TINYINT(1)</code> 的别名。</li>
+<li><code>captured_at</code> 用 <code>DATETIME</code>，精确到秒，不涉及时区换算。</li>
+<li><code>description</code> 用 <code>TEXT</code>，图鉴文案会长一些。</li>
+</ol>
+<p><a href="../assets/5-1/fig-2-types.svg"><img src="../assets/5-1/fig-2-types.svg" alt="图 2 常用数据类型速查，以及 pokemon 表的字段与类型"></a></p>
+<h2 id="part-4">DDL：建库、建表、改表、删表</h2>
+<h3>库的四个操作</h3>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SHOW</span> DATABASES;              <span class="hljs-comment">-- 所有数据库</span>
+<span class="hljs-keyword">SELECT</span> DATABASE();           <span class="hljs-comment">-- 当前所在的库，返回 NULL 说明还没选库</span>
+
+<span class="hljs-comment">-- 创建</span>
+<span class="hljs-keyword">CREATE</span> DATABASE [IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span>] 数据库名 [<span class="hljs-keyword">DEFAULT</span> <span class="hljs-keyword">CHARACTER SET</span> 字符集] [<span class="hljs-keyword">COLLATE</span> 排序规则];
+<span class="hljs-keyword">CREATE</span> DATABASE pokemon_db <span class="hljs-keyword">DEFAULT</span> <span class="hljs-keyword">CHARACTER SET</span> utf8mb4;
+
+USE pokemon_db;              <span class="hljs-comment">-- 进入这个库</span>
+<span class="hljs-keyword">DROP</span> DATABASE [IF <span class="hljs-keyword">EXISTS</span>] pokemon_db;   <span class="hljs-comment">-- 删库：库里的表和数据一起没</span>
+</code></pre></section><p><code>IF NOT EXISTS</code> 表示库已存在时不报错，只给一个警告；8.0 起默认字符集就是 <code>utf8mb4</code>，不写也行。<code>DROP DATABASE</code> 不可恢复。</p>
+<h3>表的查询</h3>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SHOW</span> TABLES;                 <span class="hljs-comment">-- 当前库有哪些表</span>
+<span class="hljs-keyword">DESC</span> pokemon;                <span class="hljs-comment">-- 看表的字段：名字、类型、是否允许 NULL、键、默认值、注释</span>
+<span class="hljs-keyword">SHOW</span> <span class="hljs-keyword">CREATE TABLE</span> pokemon;   <span class="hljs-comment">-- 看建表原句，字段约束写得更全</span>
+</code></pre></section><h3>建表</h3>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">CREATE TABLE</span> pokemon (
+    id          <span class="hljs-type">INT</span> UNSIGNED     <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+    name        <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">50</span>)      <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">UNIQUE</span>,
+    type1       <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">20</span>)      <span class="hljs-keyword">NOT NULL</span>,
+    type2       <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">20</span>),
+    hp          TINYINT UNSIGNED <span class="hljs-keyword">NOT NULL</span>,
+    attack      TINYINT UNSIGNED <span class="hljs-keyword">NOT NULL</span>,
+    defense     TINYINT UNSIGNED <span class="hljs-keyword">NOT NULL</span>,
+    speed       TINYINT UNSIGNED <span class="hljs-keyword">NOT NULL</span>,
+    height_m    <span class="hljs-type">DECIMAL</span>(<span class="hljs-number">3</span>,<span class="hljs-number">1</span>)     <span class="hljs-keyword">NOT NULL</span>,
+    weight_kg   <span class="hljs-type">DECIMAL</span>(<span class="hljs-number">4</span>,<span class="hljs-number">1</span>)     <span class="hljs-keyword">NOT NULL</span>,
+    legendary   TINYINT(<span class="hljs-number">1</span>)       <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-number">0</span>,
+    captured_at DATETIME         <span class="hljs-keyword">NOT NULL</span>,
+    description TEXT             COMMENT <span class="hljs-string">&#x27;图鉴描述&#x27;</span>
+) ENGINE <span class="hljs-operator">=</span> InnoDB COMMENT <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;宝可梦图鉴样本表&#x27;</span>;
+</code></pre></section><p>字段后面的 <code>NOT NULL</code>（不能为空）、<code>PRIMARY KEY</code>（主键，唯一标识一行）、<code>UNIQUE</code>（值不能重复）、<code>DEFAULT 0</code>（不填时用 0）都叫<strong>约束</strong>；<code>type2</code> 和 <code>description</code> 后面没有 NOT NULL，表示可以为空，NULL 就是“没填”。</p>
+<p><code>COMMENT</code> 是注释，<code>DESC</code> 和 <code>SHOW CREATE TABLE</code> 能看到它，是写给以后的人看的。<code>ENGINE = InnoDB</code> 指定存储引擎，不写也是它。</p>
+<h3>改表：ALTER TABLE</h3>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-comment">-- 改字段类型：MODIFY 只能改类型和约束，不能改字段名</span>
+<span class="hljs-keyword">ALTER TABLE</span> pokemon MODIFY weight_kg <span class="hljs-type">DECIMAL</span>(<span class="hljs-number">5</span>,<span class="hljs-number">1</span>) <span class="hljs-keyword">NOT NULL</span>;
+
+<span class="hljs-comment">-- 改字段名和类型：CHANGE 写两个名字（旧名 新名），后面必须把类型重写一遍</span>
+<span class="hljs-keyword">ALTER TABLE</span> pokemon CHANGE description flavor_text TEXT;
+
+<span class="hljs-comment">-- 删字段：改名后的 flavor_text 被删掉，表里剩 12 列</span>
+<span class="hljs-keyword">ALTER TABLE</span> pokemon <span class="hljs-keyword">DROP</span> flavor_text;
+
+<span class="hljs-comment">-- 改表名：表名变了，后面所有语句里的 pokemon 都要跟着改，演示完记得改回来</span>
+<span class="hljs-keyword">ALTER TABLE</span> pokemon RENAME <span class="hljs-keyword">TO</span> pokemon_old;
+</code></pre></section><h3>删表</h3>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TABLE</span> [IF <span class="hljs-keyword">EXISTS</span>] pokemon;   <span class="hljs-comment">-- 表连结构带数据一起没了</span>
+<span class="hljs-keyword">TRUNCATE</span> <span class="hljs-keyword">TABLE</span> pokemon;           <span class="hljs-comment">-- 清空表里所有数据，表结构还在</span>
+</code></pre></section><p>DROP 和 TRUNCATE 放一起看：DROP 之后表不存在了；TRUNCATE 之后表还在，只是空了。TRUNCATE 属于 DDL，速度快、不能带 WHERE、不能回滚，和 DELETE 不一样（DELETE 属于 DML，能按条件删）。</p>
+<h3>一句提醒</h3>
+<p><code>DROP DATABASE</code>（删库）、<code>DROP TABLE</code>（删表）、<code>TRUNCATE TABLE</code>（清空表）、<code>DELETE FROM</code>（删行），四条都能把数据弄没。写之前先看清楚自己在删什么。</p>
+<h2 id="part-5">DML：往表里增、改、删</h2>
+<h3>插入 INSERT</h3>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-comment">-- 给指定字段插入：没写到的字段走默认值或 NULL</span>
+<span class="hljs-keyword">INSERT INTO</span> pokemon (id, name, type1) <span class="hljs-keyword">VALUES</span> (<span class="hljs-number">1</span>, <span class="hljs-string">&#x27;妙蛙种子&#x27;</span>, <span class="hljs-string">&#x27;草&#x27;</span>);
+
+<span class="hljs-comment">-- 给全部字段插入：不写字段列表，值的顺序必须和建表时的列顺序完全一致</span>
+<span class="hljs-keyword">INSERT INTO</span> pokemon <span class="hljs-keyword">VALUES</span> (值<span class="hljs-number">1</span>, 值<span class="hljs-number">2</span>, 值<span class="hljs-number">3</span>, ...);
+</code></pre></section><p>第二条不列字段名，表结构一改就会错位，实际写代码不推荐这么写。批量插入才是日常写法：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">INSERT INTO</span> pokemon (id, name, type1, type2, hp, attack, defense,
+                     speed, height_m, weight_kg, legendary, captured_at)
+<span class="hljs-keyword">VALUES</span>
+(<span class="hljs-number">1</span>,   <span class="hljs-string">&#x27;妙蛙种子&#x27;</span>, <span class="hljs-string">&#x27;草&#x27;</span>,     <span class="hljs-keyword">NULL</span>,   <span class="hljs-number">45</span>,  <span class="hljs-number">49</span>,  <span class="hljs-number">49</span>, <span class="hljs-number">45</span>,  <span class="hljs-number">0.7</span>, <span class="hljs-number">6.9</span>,   <span class="hljs-number">0</span>, <span class="hljs-string">&#x27;2024-03-02 10:00:00&#x27;</span>),
+(<span class="hljs-number">6</span>,   <span class="hljs-string">&#x27;喷火龙&#x27;</span>,   <span class="hljs-string">&#x27;火&#x27;</span>,     <span class="hljs-string">&#x27;飞行&#x27;</span>, <span class="hljs-number">78</span>,  <span class="hljs-number">84</span>,  <span class="hljs-number">78</span>, <span class="hljs-number">100</span>, <span class="hljs-number">1.7</span>, <span class="hljs-number">90.5</span>,  <span class="hljs-number">0</span>, <span class="hljs-string">&#x27;2024-03-05 11:20:00&#x27;</span>),
+(<span class="hljs-number">25</span>,  <span class="hljs-string">&#x27;皮卡丘&#x27;</span>,   <span class="hljs-string">&#x27;电&#x27;</span>,     <span class="hljs-keyword">NULL</span>,   <span class="hljs-number">35</span>,  <span class="hljs-number">55</span>,  <span class="hljs-number">40</span>, <span class="hljs-number">90</span>,  <span class="hljs-number">0.4</span>, <span class="hljs-number">6.0</span>,   <span class="hljs-number">0</span>, <span class="hljs-string">&#x27;2024-04-01 09:30:00&#x27;</span>),
+(<span class="hljs-number">26</span>,  <span class="hljs-string">&#x27;雷丘&#x27;</span>,     <span class="hljs-string">&#x27;电&#x27;</span>,     <span class="hljs-keyword">NULL</span>,   <span class="hljs-number">60</span>,  <span class="hljs-number">90</span>,  <span class="hljs-number">55</span>, <span class="hljs-number">110</span>, <span class="hljs-number">0.8</span>, <span class="hljs-number">30.0</span>,  <span class="hljs-number">0</span>, <span class="hljs-string">&#x27;2024-04-03 08:15:00&#x27;</span>),
+(<span class="hljs-number">59</span>,  <span class="hljs-string">&#x27;风速狗&#x27;</span>,   <span class="hljs-string">&#x27;火&#x27;</span>,     <span class="hljs-keyword">NULL</span>,   <span class="hljs-number">90</span>,  <span class="hljs-number">110</span>, <span class="hljs-number">80</span>, <span class="hljs-number">95</span>,  <span class="hljs-number">1.9</span>, <span class="hljs-number">155.0</span>, <span class="hljs-number">0</span>, <span class="hljs-string">&#x27;2024-04-10 19:40:00&#x27;</span>),
+(<span class="hljs-number">129</span>, <span class="hljs-string">&#x27;鲤鱼王&#x27;</span>,   <span class="hljs-string">&#x27;水&#x27;</span>,     <span class="hljs-keyword">NULL</span>,   <span class="hljs-number">20</span>,  <span class="hljs-number">10</span>,  <span class="hljs-number">55</span>, <span class="hljs-number">80</span>,  <span class="hljs-number">0.9</span>, <span class="hljs-number">10.0</span>,  <span class="hljs-number">0</span>, <span class="hljs-string">&#x27;2024-03-20 07:50:00&#x27;</span>),
+(<span class="hljs-number">130</span>, <span class="hljs-string">&#x27;暴鲤龙&#x27;</span>,   <span class="hljs-string">&#x27;水&#x27;</span>,     <span class="hljs-string">&#x27;飞行&#x27;</span>, <span class="hljs-number">95</span>,  <span class="hljs-number">125</span>, <span class="hljs-number">79</span>, <span class="hljs-number">81</span>,  <span class="hljs-number">6.5</span>, <span class="hljs-number">235.0</span>, <span class="hljs-number">0</span>, <span class="hljs-string">&#x27;2024-03-22 21:10:00&#x27;</span>),
+(<span class="hljs-number">143</span>, <span class="hljs-string">&#x27;卡比兽&#x27;</span>,   <span class="hljs-string">&#x27;一般&#x27;</span>,   <span class="hljs-keyword">NULL</span>,   <span class="hljs-number">160</span>, <span class="hljs-number">110</span>, <span class="hljs-number">65</span>, <span class="hljs-number">30</span>,  <span class="hljs-number">2.1</span>, <span class="hljs-number">460.0</span>, <span class="hljs-number">0</span>, <span class="hljs-string">&#x27;2024-05-01 14:00:00&#x27;</span>),
+(<span class="hljs-number">149</span>, <span class="hljs-string">&#x27;快龙&#x27;</span>,     <span class="hljs-string">&#x27;龙&#x27;</span>,     <span class="hljs-string">&#x27;飞行&#x27;</span>, <span class="hljs-number">91</span>,  <span class="hljs-number">134</span>, <span class="hljs-number">95</span>, <span class="hljs-number">80</span>,  <span class="hljs-number">2.2</span>, <span class="hljs-number">210.0</span>, <span class="hljs-number">0</span>, <span class="hljs-string">&#x27;2024-05-06 18:30:00&#x27;</span>),
+(<span class="hljs-number">150</span>, <span class="hljs-string">&#x27;超梦&#x27;</span>,     <span class="hljs-string">&#x27;超能力&#x27;</span>, <span class="hljs-keyword">NULL</span>,   <span class="hljs-number">106</span>, <span class="hljs-number">110</span>, <span class="hljs-number">90</span>, <span class="hljs-number">130</span>, <span class="hljs-number">2.0</span>, <span class="hljs-number">122.0</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;2024-06-11 03:30:00&#x27;</span>);
+</code></pre></section><p>这一条插了 10 行。一条 INSERT 带多组 VALUES 比发十条 INSERT 快，是正常的批量写法。</p>
+<h3>修改 UPDATE</h3>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">UPDATE</span> pokemon <span class="hljs-keyword">SET</span> type2 <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;毒&#x27;</span> <span class="hljs-keyword">WHERE</span> name <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;妙蛙种子&#x27;</span>;
+</code></pre></section><p>妙蛙种子的草属性后面补上了毒。SET 后面可以同时改多个字段，用逗号隔开：<code>SET 字段1 = 值1, 字段2 = 值2</code>。</p>
+<p>条件可以写，也可以不写，但如果没写：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">UPDATE</span> pokemon <span class="hljs-keyword">SET</span> type2 <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;毒&#x27;</span>;     <span class="hljs-comment">-- 十条数据的 type2 全被改成 毒</span>
+</code></pre></section><p><strong>WHERE 是给更新划范围的那道线。</strong> 除了“我就是要改全表”，否则 UPDATE 后面一定跟上 WHERE；写完先 SELECT 一遍同样的 WHERE 条件，确认选中的就是你要改的那些行。</p>
+<h3>删除 DELETE</h3>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">129</span>;    <span class="hljs-comment">-- 把鲤鱼王从表里删掉</span>
+</code></pre></section><p>注意两点：DELETE 的条件可以写也可以不写，不写就删整张表的所有数据（表还在）；DELETE 不能删掉“某一行的某个字段值”，要把某个字段置空，用 <code>UPDATE</code> 的 <code>SET 字段 = NULL</code>。另外，执行 DELETE 后表里剩 9 行，下面 DQL 的示例都基于这 9 行。</p>
+<h2 id="part-6">DQL：查询</h2>
+<h3>书写顺序与执行顺序</h3>
+<p>SELECT 语句的完整写法按这个顺序排：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span>   字段列表
+<span class="hljs-keyword">FROM</span>     表名
+<span class="hljs-keyword">WHERE</span>    条件
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> 分组字段
+<span class="hljs-keyword">HAVING</span>   分组后的条件
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> 排序字段
+LIMIT    分页参数
+</code></pre></section><p>这是写给人看的顺序，数据库不是从上往下执行的。真正的顺序是：</p>
+<section class="snippet"><header>text<button type="button">复制代码</button></header><pre tabindex="0"><code>FROM（找到表，取出数据）→ WHERE（筛原始行）→ GROUP BY（分组）→ 聚合函数（按组算）
+  → HAVING（筛分组结果）→ SELECT（挑要显示的列）→ ORDER BY（排序）→ LIMIT（截取）
+</code></pre></section><p><a href="../assets/5-1/fig-3-execution-order.svg"><img src="../assets/5-1/fig-3-execution-order.svg" alt="图 3 DQL 的书写顺序与执行顺序"></a></p>
+<p>为什么要先讲执行顺序：它解释了后面几个“为什么”。WHERE 里不能写聚合函数，因为那时还没分组；HAVING 里可以，因为聚合已经算完了；ORDER BY 能用 SELECT 里刚起的别名，因为 SELECT 在它前面执行；SELECT 写在最前面，却是最后几步才跑。</p>
+<h3>条件查询与聚合函数</h3>
+<p>先看条件查询，WHERE 后面怎么写都行，这里用一个简单的：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> name, speed <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">WHERE</span> speed <span class="hljs-operator">&gt;=</span> <span class="hljs-number">100</span>;
+</code></pre></section><section class="snippet"><header>text<button type="button">复制代码</button></header><pre tabindex="0"><code>name    speed
+超梦     130
+雷丘     110
+喷火龙   100
+</code></pre></section><p><strong>聚合函数</strong>把一列数据当成一个整体做纵向计算，而不是一行一行地算。五个常用的：</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>COUNT()</td>
+<td>统计数量</td>
+</tr>
+<tr>
+<td>MAX()</td>
+<td>最大值</td>
+</tr>
+<tr>
+<td>MIN()</td>
+<td>最小值</td>
+</tr>
+<tr>
+<td>AVG()</td>
+<td>平均值</td>
+</tr>
+<tr>
+<td>SUM()</td>
+<td>求和</td>
+</tr>
+</tbody>
+</table>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> total <span class="hljs-keyword">FROM</span> pokemon;                        <span class="hljs-comment">-- 9</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">MAX</span>(hp) <span class="hljs-keyword">AS</span> max_hp, <span class="hljs-built_in">MIN</span>(hp) <span class="hljs-keyword">AS</span> min_hp <span class="hljs-keyword">FROM</span> pokemon;     <span class="hljs-comment">-- 160（卡比兽）、35（皮卡丘）</span>
+</code></pre></section><p><code>COUNT(*)</code> 数的是行数；<code>COUNT(字段)</code> 会跳过该字段为 NULL 的行。这条差别在统计 <code>type2</code> 这种有空值的列时很明显。</p>
+<h3>GROUP BY 分组与 HAVING</h3>
+<p>按主属性分组，每组算数量和平均速度：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> type1, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> cnt, <span class="hljs-built_in">AVG</span>(speed) <span class="hljs-keyword">AS</span> avg_speed
+<span class="hljs-keyword">FROM</span> pokemon
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> type1;
+</code></pre></section><section class="snippet"><header>text<button type="button">复制代码</button></header><pre tabindex="0"><code>type1    cnt  avg_speed
+火        2    97.5
+电        2    100.0
+水        1    81.0
+龙        1    80.0
+超能力    1    130.0
+草        1    45.0
+一般      1    30.0
+</code></pre></section><p>没有 ORDER BY 时，分组结果出来的顺序不保证，别依赖上面这个排列。</p>
+<p>分组之后能查什么，有个硬规则：<strong>查询的字段只能是分组字段或聚合函数，查其他字段没有意义。</strong> 因为一组里有多行，比如“电”这一组有皮卡丘和雷丘两只，SELECT 里写个 <code>speed</code>，MySQL 该显示哪一只的？MySQL 8.0 默认开启 <code>ONLY_FULL_GROUP_BY</code> 模式，这么查会直接报错 1055；老版本或关掉这个模式后虽然不报错，但取到哪一行的值是随机的，更不能依赖。</p>
+<p>分组后的过滤用 HAVING：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> type1, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> cnt <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> type1 <span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-operator">&gt;=</span> <span class="hljs-number">2</span>;   <span class="hljs-comment">-- 电 2；火 2</span>
+
+<span class="hljs-keyword">SELECT</span> type1, <span class="hljs-built_in">AVG</span>(speed) <span class="hljs-keyword">AS</span> avg_speed <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> type1 <span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">AVG</span>(speed) <span class="hljs-operator">&gt;</span> <span class="hljs-number">90</span>;
+<span class="hljs-comment">-- 超能力 130.0；电 100.0；火 97.5</span>
+</code></pre></section><p>WHERE 和 HAVING 都像筛子，区别两条：</p>
+<ol>
+<li><strong>筛选时机不同</strong>：WHERE 在分组之前，不满足条件的行直接不参与分组；HAVING 在分组和聚合之后，筛的是组。</li>
+<li><strong>能不能用聚合函数不同</strong>：WHERE 里不能对聚合函数做判断，HAVING 里可以。把上面的条件写进 WHERE：</li>
+</ol>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> type1, <span class="hljs-built_in">AVG</span>(speed) <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">WHERE</span> <span class="hljs-built_in">AVG</span>(speed) <span class="hljs-operator">&gt;</span> <span class="hljs-number">90</span> <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> type1;
+<span class="hljs-comment">-- ERROR 1111: Invalid use of group function</span>
+</code></pre></section><p>一句话选：筛“某一行”用 WHERE，筛“某一组”用 HAVING。</p>
+<h3>把整句连起来</h3>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> type1, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> cnt, <span class="hljs-built_in">AVG</span>(speed) <span class="hljs-keyword">AS</span> avg_speed
+<span class="hljs-keyword">FROM</span> pokemon
+<span class="hljs-keyword">WHERE</span> speed <span class="hljs-operator">&gt;=</span> <span class="hljs-number">60</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> type1
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">AVG</span>(speed) <span class="hljs-operator">&gt;=</span> <span class="hljs-number">90</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> avg_speed <span class="hljs-keyword">DESC</span>
+LIMIT <span class="hljs-number">3</span>;
+</code></pre></section><p>按执行顺序拆开：</p>
+<ol>
+<li>FROM 取出 9 行；</li>
+<li>WHERE 去掉 <code>speed &lt; 60</code> 的妙蛙种子（45）和卡比兽（30），剩 7 行；</li>
+<li>GROUP BY 按 <code>type1</code> 分成 5 组：火 2 只、电 2 只、水 1 只（暴鲤龙 81）、龙 1 只（快龙 80）、超能力 1 只（超梦 130）；</li>
+<li>AVG 算出每组平均速度：火 97.5、电 100.0、水 81.0、龙 80.0、超能力 130.0；</li>
+<li>HAVING 去掉平均不到 90 的水和龙，剩 3 组；</li>
+<li>SELECT 取出三列；</li>
+<li>ORDER BY 按 <code>avg_speed</code> 降序：超能力、电、火；</li>
+<li>LIMIT 3 取前 3 行。</li>
+</ol>
+<section class="snippet"><header>text<button type="button">复制代码</button></header><pre tabindex="0"><code>type1    cnt  avg_speed
+超能力    1    130.0
+电        2    100.0
+火        2    97.5
+</code></pre></section><p><a href="../assets/5-1/fig-4-group-filter.svg"><img src="../assets/5-1/fig-4-group-filter.svg" alt="图 4 同一条查询的数据流：9 行 → WHERE 剩 7 行 → 分组 5 组 → HAVING 剩 3 组"></a></p>
+<h3>排序 ORDER BY</h3>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> 字段列表 <span class="hljs-keyword">FROM</span> 表名 <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> 字段<span class="hljs-number">1</span> [<span class="hljs-keyword">ASC</span> <span class="hljs-operator">|</span> <span class="hljs-keyword">DESC</span>], 字段<span class="hljs-number">2</span> [<span class="hljs-keyword">ASC</span> <span class="hljs-operator">|</span> <span class="hljs-keyword">DESC</span>];
+</code></pre></section><p><code>ASC</code> 是升序（默认，可以省略），<code>DESC</code> 是降序。</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> name, speed <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> speed <span class="hljs-keyword">DESC</span>;
+<span class="hljs-comment">-- 超梦 130、雷丘 110、喷火龙 100、风速狗 95、皮卡丘 90、暴鲤龙 81、快龙 80、妙蛙种子 45、卡比兽 30</span>
+</code></pre></section><p>多字段排序：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> name, legendary, speed <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> legendary <span class="hljs-keyword">DESC</span>, speed <span class="hljs-keyword">DESC</span>;
+</code></pre></section><p>规则是：先按第一个字段排；<strong>只有当第一个字段的值相同时，才接着按第二个字段排</strong>。这里 <code>legendary</code> 是 1 或 0：超梦（1）排第一，其余 8 只的 legendary 都是 0，在这 8 只内部再按 speed 降序：雷丘、喷火龙、风速狗、皮卡丘……legendary 不同就不用比 speed。</p>
+<p>顺带一句：ASC、DESC 直接跟在字段后面，不写括号。</p>
+<h3>分页 LIMIT</h3>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> 字段列表 <span class="hljs-keyword">FROM</span> 表名 LIMIT 起始索引, 查询记录数;
+</code></pre></section><p>起始索引从 0 开始，<strong>起始索引 = (页码 - 1) × 每页显示条数</strong>。每页 4 条，9 行数据分 3 页：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> id, name <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> id LIMIT <span class="hljs-number">0</span>, <span class="hljs-number">4</span>;   <span class="hljs-comment">-- 第 1 页：妙蛙种子、喷火龙、皮卡丘、雷丘</span>
+<span class="hljs-keyword">SELECT</span> id, name <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> id LIMIT <span class="hljs-number">4</span>, <span class="hljs-number">4</span>;   <span class="hljs-comment">-- 第 2 页：风速狗、暴鲤龙、卡比兽、快龙</span>
+<span class="hljs-keyword">SELECT</span> id, name <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> id LIMIT <span class="hljs-number">8</span>, <span class="hljs-number">4</span>;   <span class="hljs-comment">-- 第 3 页：超梦（只剩 1 条）</span>
+</code></pre></section><p>第 1 页的起始索引 0 可以省略，<code>LIMIT 4</code> 等同于 <code>LIMIT 0, 4</code>。分页一定要跟 ORDER BY 一起用，不然每一页的顺序可能不一样，翻页会漏数据或重复。</p>
+<p>另外 LIMIT 是 MySQL 的写法（方言），别的数据库不一样：PostgreSQL、SQLite 也有 LIMIT，SQL Server 用 <code>OFFSET ... FETCH</code>，Oracle 12c 之前用 ROWNUM。写可移植的代码要留意。</p>
+<h2 id="part-7">DCL：用户与权限</h2>
+<p>DCL 管的是“谁能连这个库、能干什么”，和表里存什么数据无关。</p>
+<h3>用户管理</h3>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code>USE mysql;
+<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">user</span>, host <span class="hljs-keyword">FROM</span> <span class="hljs-keyword">user</span>;
+</code></pre></section><p><code>mysql</code> 是系统库，<code>user</code> 表里每一行是一个账号，<code>user</code> 列是用户名，<code>host</code> 列是允许从哪台主机登录。</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-comment">-- 创建用户：localhost 只允许本机登录；主机名写 % 表示任意主机都能连</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">USER</span> <span class="hljs-string">&#x27;pokedex_reader&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span> IDENTIFIED <span class="hljs-keyword">BY</span> <span class="hljs-string">&#x27;ReadOnly@2026&#x27;</span>;
+
+<span class="hljs-comment">-- 修改密码</span>
+<span class="hljs-keyword">ALTER</span> <span class="hljs-keyword">USER</span> <span class="hljs-string">&#x27;pokedex_reader&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span> IDENTIFIED <span class="hljs-keyword">BY</span> <span class="hljs-string">&#x27;NewPass@2026&#x27;</span>;
+
+<span class="hljs-comment">-- 删除用户</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">USER</span> <span class="hljs-string">&#x27;pokedex_reader&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+</code></pre></section><p>有些教程改密码写的是 <code>IDENTIFIED WITH mysql_native_password BY '新密码'</code>，那是点名用 <code>mysql_native_password</code> 这个认证插件。8.0 默认插件是 <code>caching_sha2_password</code>，直接 <code>IDENTIFIED BY</code> 就够了；<code>mysql_native_password</code> 从 8.4 起默认关闭，只有很老的客户端不支持新插件时才考虑启用它。</p>
+<h3>权限控制</h3>
+<table>
+<thead>
+<tr>
+<th>权限</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALL</td>
+<td>所有权限（也可写 ALL PRIVILEGES）</td>
+</tr>
+<tr>
+<td>SELECT</td>
+<td>查询数据</td>
+</tr>
+<tr>
+<td>INSERT</td>
+<td>插入数据</td>
+</tr>
+<tr>
+<td>UPDATE</td>
+<td>修改数据</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>删除数据</td>
+</tr>
+<tr>
+<td>ALTER</td>
+<td>修改表</td>
+</tr>
+<tr>
+<td>DROP</td>
+<td>删除数据库 / 表 / 视图</td>
+</tr>
+<tr>
+<td>CREATE</td>
+<td>创建数据库 / 表</td>
+</tr>
+</tbody>
+</table>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-comment">-- 查询某个用户有什么权限</span>
+<span class="hljs-keyword">SHOW</span> GRANTS <span class="hljs-keyword">FOR</span> <span class="hljs-string">&#x27;pokedex_reader&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+
+<span class="hljs-comment">-- 授予权限：整个库就写 pokemon_db.*，多个权限用逗号隔开</span>
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">ON</span> pokemon_db.pokemon <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;pokedex_reader&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+
+<span class="hljs-comment">-- 撤销权限</span>
+<span class="hljs-keyword">REVOKE</span> <span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">ON</span> pokemon_db.pokemon <span class="hljs-keyword">FROM</span> <span class="hljs-string">&#x27;pokedex_reader&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+</code></pre></section><p>授权和撤销都是立即生效的。有些老资料会在 GRANT 后面写一句 <code>FLUSH PRIVILEGES</code>，其实只有直接去改 mysql 库里的权限表时才需要，用 GRANT / REVOKE 不需要。</p>
+<h3>一个只读账号的完整流程</h3>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">USER</span> <span class="hljs-string">&#x27;pokedex_reader&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span> IDENTIFIED <span class="hljs-keyword">BY</span> <span class="hljs-string">&#x27;ReadOnly@2026&#x27;</span>;
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">ON</span> pokemon_db.pokemon <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;pokedex_reader&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+<span class="hljs-keyword">SHOW</span> GRANTS <span class="hljs-keyword">FOR</span> <span class="hljs-string">&#x27;pokedex_reader&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+<span class="hljs-keyword">REVOKE</span> <span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">ON</span> pokemon_db.pokemon <span class="hljs-keyword">FROM</span> <span class="hljs-string">&#x27;pokedex_reader&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">USER</span> <span class="hljs-string">&#x27;pokedex_reader&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+</code></pre></section><p>创建、只给这一张表的查权限、看一眼、收回、删掉。主机名、库名、表名任意一处写错，授权都不会落到你想的那个对象上。</p>
+<h2 id="part-8">收住</h2>
+<p>这一篇的四类语句，正好是一张表从无到有：DDL 把库和表的形状定下来，DML 往里面放数据，DQL 把数据按条件和聚合取出来，DCL 决定哪个账号能碰它。语句骨架都在这里了，下一篇再往下钻一层，看查询为什么慢、索引是怎么把查找变快的。</p>
+</div>
+    <nav class="pager" aria-label="继续阅读"><a href="../posts/5(MySQL)_0MySQL是什么，由哪些部分组成.html"><small>← 上一篇</small>MySQL 是什么，由哪些部分组成？</a><a href="../articles.html">全部文章 →</a></nav>
+  </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">SQL 的通用语法</a><a href="#part-2">SQL 按作用分四类</a><a href="#part-3">数据类型：建表前先定每一列的类型</a><a href="#part-4">DDL：建库、建表、改表、删表</a><a href="#part-5">DML：往表里增、改、删</a><a href="#part-6">DQL：查询</a><a href="#part-7">DCL：用户与权限</a><a href="#part-8">收住</a></details></main>
+<footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
+<dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">
+  <form method="dialog"><button class="hina-close" aria-label="关闭">×</button></form>
+  <img width="130" src="../assets/hina.svg" alt="空崎日奈">
+  <h2 id="greeting">辛苦了，老师。</h2><p>忙里也要记得喝口茶。剩下的代码，明天再一起慢慢看吧。</p><small>—— 空崎日奈</small>
+</dialog>
+
+</body>
+</html>

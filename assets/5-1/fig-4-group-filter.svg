@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="图 4 同一条查询的数据流：9 行到 7 行到 5 组到 3 行">
+  <title>图 4 同一条查询的数据流：WHERE、GROUP BY、HAVING、ORDER BY、LIMIT</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a48bb0"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">同一条查询走一遍：9 行 → 7 行 → 5 组 → 3 行</text>
+  <text x="480" y="64" text-anchor="middle" class="mono" font-size="10" fill="#675473">SELECT type1, COUNT(*) AS cnt, AVG(speed) AS avg_speed</text>
+  <text x="480" y="82" text-anchor="middle" class="mono" font-size="9.5" fill="#8a7a92">FROM pokemon WHERE speed &gt;= 60 GROUP BY type1 HAVING AVG(speed) &gt;= 90 ORDER BY avg_speed DESC LIMIT 3</text>
+
+  <!-- 第 1 列：FROM -->
+  <rect x="24" y="100" width="210" height="380" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="38" y="126" class="mono" font-size="11" font-weight="700" fill="#675473">FROM pokemon</text>
+  <text x="38" y="146" class="sans" font-size="10.5" fill="#8a7a92">把表里的行全取出来：9 行</text>
+  <line x1="38" y1="158" x2="220" y2="158" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="38" y="184" class="sans" font-size="11" fill="#4a4152">妙蛙种子</text>
+  <text x="220" y="184" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">45</text>
+  <text x="38" y="208" class="sans" font-size="11" fill="#4a4152">喷火龙</text>
+  <text x="220" y="208" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">100</text>
+  <text x="38" y="232" class="sans" font-size="11" fill="#4a4152">皮卡丘</text>
+  <text x="220" y="232" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">90</text>
+  <text x="38" y="256" class="sans" font-size="11" fill="#4a4152">雷丘</text>
+  <text x="220" y="256" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">110</text>
+  <text x="38" y="280" class="sans" font-size="11" fill="#4a4152">风速狗</text>
+  <text x="220" y="280" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">95</text>
+  <text x="38" y="304" class="sans" font-size="11" fill="#4a4152">暴鲤龙</text>
+  <text x="220" y="304" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">81</text>
+  <text x="38" y="328" class="sans" font-size="11" fill="#4a4152">卡比兽</text>
+  <text x="220" y="328" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">30</text>
+  <text x="38" y="352" class="sans" font-size="11" fill="#4a4152">快龙</text>
+  <text x="220" y="352" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">80</text>
+  <text x="38" y="376" class="sans" font-size="11" fill="#4a4152">超梦</text>
+  <text x="220" y="376" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">130</text>
+
+  <line x1="38" y1="396" x2="220" y2="396" stroke="#eee5f0" stroke-width="1"/>
+  <text x="38" y="420" class="sans" font-size="9.5" fill="#8a7a92">右边是 speed（鲤鱼王已在</text>
+  <text x="38" y="438" class="sans" font-size="9.5" fill="#8a7a92">DELETE 时删掉，表里剩 9 行）</text>
+
+  <line x1="238" y1="290" x2="254" y2="290" stroke="#a48bb0" stroke-width="2" marker-end="url(#arw)"/>
+
+  <!-- 第 2 列：WHERE -->
+  <rect x="258" y="100" width="210" height="380" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="272" y="126" class="mono" font-size="11" font-weight="700" fill="#675473">WHERE speed &gt;= 60</text>
+  <text x="272" y="146" class="sans" font-size="10.5" fill="#8a7a92">逐行判断：剩 7 行</text>
+  <line x1="272" y1="158" x2="454" y2="158" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="272" y="184" class="sans" font-size="11" fill="#4a4152">喷火龙</text>
+  <text x="454" y="184" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">100</text>
+  <text x="272" y="208" class="sans" font-size="11" fill="#4a4152">皮卡丘</text>
+  <text x="454" y="208" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">90</text>
+  <text x="272" y="232" class="sans" font-size="11" fill="#4a4152">雷丘</text>
+  <text x="454" y="232" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">110</text>
+  <text x="272" y="256" class="sans" font-size="11" fill="#4a4152">风速狗</text>
+  <text x="454" y="256" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">95</text>
+  <text x="272" y="280" class="sans" font-size="11" fill="#4a4152">暴鲤龙</text>
+  <text x="454" y="280" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">81</text>
+  <text x="272" y="304" class="sans" font-size="11" fill="#4a4152">快龙</text>
+  <text x="454" y="304" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">80</text>
+  <text x="272" y="328" class="sans" font-size="11" fill="#4a4152">超梦</text>
+  <text x="454" y="328" text-anchor="end" class="mono" font-size="10" fill="#8a7a92">130</text>
+
+  <line x1="272" y1="348" x2="454" y2="348" stroke="#eee5f0" stroke-width="1"/>
+  <text x="272" y="372" class="sans" font-size="9.5" fill="#b48c82">去掉 2 行（speed &lt; 60）：</text>
+  <text x="272" y="392" class="sans" font-size="9.5" fill="#b48c82">妙蛙种子 45、卡比兽 30</text>
+  <text x="272" y="420" class="sans" font-size="9.5" fill="#8a7a92">被筛掉的行不再参与分组</text>
+
+  <line x1="472" y1="290" x2="488" y2="290" stroke="#a48bb0" stroke-width="2" marker-end="url(#arw)"/>
+
+  <!-- 第 3 列：GROUP BY + 聚合 -->
+  <rect x="492" y="100" width="210" height="380" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="506" y="126" class="mono" font-size="11" font-weight="700" fill="#675473">GROUP BY type1</text>
+  <text x="506" y="146" class="sans" font-size="10.5" fill="#8a7a92">按主属性归组，同时算 AVG</text>
+  <line x1="506" y1="158" x2="688" y2="158" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="506" y="190" class="sans" font-size="11" fill="#4a4152">火</text>
+  <text x="566" y="190" class="sans" font-size="9.5" fill="#8a7a92">2 只</text>
+  <text x="688" y="190" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#302b38">97.5</text>
+  <text x="506" y="222" class="sans" font-size="11" fill="#4a4152">电</text>
+  <text x="566" y="222" class="sans" font-size="9.5" fill="#8a7a92">2 只</text>
+  <text x="688" y="222" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#302b38">100.0</text>
+  <text x="506" y="254" class="sans" font-size="11" fill="#4a4152">水</text>
+  <text x="566" y="254" class="sans" font-size="9.5" fill="#8a7a92">1 只</text>
+  <text x="688" y="254" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#302b38">81.0</text>
+  <text x="506" y="286" class="sans" font-size="11" fill="#4a4152">龙</text>
+  <text x="566" y="286" class="sans" font-size="9.5" fill="#8a7a92">1 只</text>
+  <text x="688" y="286" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#302b38">80.0</text>
+  <text x="506" y="318" class="sans" font-size="11" fill="#4a4152">超能力</text>
+  <text x="566" y="318" class="sans" font-size="9.5" fill="#8a7a92">1 只</text>
+  <text x="688" y="318" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#302b38">130.0</text>
+
+  <line x1="506" y1="340" x2="688" y2="340" stroke="#eee5f0" stroke-width="1"/>
+  <text x="506" y="364" class="sans" font-size="9.5" fill="#8a7a92">AVG(speed) 按组算：</text>
+  <text x="506" y="386" class="mono" font-size="9" fill="#675473">火 = (100+95)÷2 = 97.5</text>
+  <text x="506" y="406" class="mono" font-size="9" fill="#675473">电 = (90+110)÷2 = 100.0</text>
+  <text x="506" y="432" class="sans" font-size="9.5" fill="#8a7a92">5 组就是 5 行结果</text>
+
+  <line x1="706" y1="290" x2="722" y2="290" stroke="#a48bb0" stroke-width="2" marker-end="url(#arw)"/>
+
+  <!-- 第 4 列：HAVING + ORDER BY + LIMIT -->
+  <rect x="726" y="100" width="210" height="380" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="740" y="126" class="mono" font-size="10.5" font-weight="700" fill="#675473">HAVING → ORDER → LIMIT</text>
+  <text x="740" y="146" class="sans" font-size="10.5" fill="#8a7a92">组均速 ≥ 90，降序取前 3</text>
+  <line x1="740" y1="158" x2="922" y2="158" stroke="#eee5f0" stroke-width="1"/>
+
+  <rect x="736" y="172" width="190" height="96" rx="8" fill="#fff8ec"/>
+  <text x="750" y="196" class="mono" font-size="10" fill="#b48c82">1</text>
+  <text x="770" y="196" class="sans" font-size="11.5" font-weight="700" fill="#302b38">超能力</text>
+  <text x="914" y="196" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#675473">130.0</text>
+  <text x="750" y="226" class="mono" font-size="10" fill="#b48c82">2</text>
+  <text x="770" y="226" class="sans" font-size="11.5" font-weight="700" fill="#302b38">电</text>
+  <text x="914" y="226" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#675473">100.0</text>
+  <text x="750" y="256" class="mono" font-size="10" fill="#b48c82">3</text>
+  <text x="770" y="256" class="sans" font-size="11.5" font-weight="700" fill="#302b38">火</text>
+  <text x="914" y="256" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#675473">97.5</text>
+
+  <line x1="740" y1="288" x2="922" y2="288" stroke="#eee5f0" stroke-width="1"/>
+  <text x="740" y="312" class="sans" font-size="9.5" fill="#b48c82">HAVING 筛掉 2 组：</text>
+  <text x="740" y="332" class="sans" font-size="9.5" fill="#b48c82">水 81.0、龙 80.0</text>
+  <text x="740" y="356" class="sans" font-size="9.5" fill="#8a7a92">这两组均速不足 90，不进排序</text>
+  <text x="740" y="390" class="sans" font-size="9.5" fill="#8a7a92">ORDER BY avg_speed DESC 后</text>
+  <text x="740" y="408" class="sans" font-size="9.5" fill="#8a7a92">超能力 130.0 排最前</text>
+  <text x="740" y="436" class="sans" font-size="9.5" fill="#8a7a92">LIMIT 3 正好取满 3 行</text>
+
+  <text x="480" y="514" text-anchor="middle" class="sans" font-size="11" fill="#675473">每一步的输出就是下一步的输入：WHERE 去掉两行，GROUP BY 收成 5 组，HAVING 去掉水、龙，最后输出 3 行</text>
+</svg>

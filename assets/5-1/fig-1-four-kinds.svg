@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="520" viewBox="0 0 960 520" role="img" aria-label="图 1 SQL 的四类：DDL 定结构、DML 动数据、DQL 查数据、DCL 管权限">
+  <title>图 1 SQL 的四类</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="520" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="42" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">SQL 按作用分四类：一张 pokemon 表周围的四件事</text>
+  <text x="480" y="66" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">定义列的结构、往表里写行、把行查出来、决定谁能碰它，各成一类</text>
+
+  <!-- 卡片 1：DDL -->
+  <rect x="36" y="96" width="216" height="300" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="52" y="128" class="mono" font-size="20" font-weight="700" fill="#675473">DDL</text>
+  <text x="236" y="128" text-anchor="end" class="mono" font-size="10" fill="#b48c82">01</text>
+  <text x="52" y="158" class="serif" font-size="15" font-weight="700" fill="#302b38">定义结构</text>
+  <text x="52" y="176" class="sans" font-size="9.5" fill="#8a7a92">Data Definition Language</text>
+  <line x1="52" y1="190" x2="236" y2="190" stroke="#eee5f0" stroke-width="1"/>
+  <text x="52" y="214" class="mono" font-size="10.5" fill="#4a4152">CREATE DATABASE</text>
+  <text x="52" y="236" class="mono" font-size="10.5" fill="#4a4152">CREATE TABLE</text>
+  <text x="52" y="258" class="mono" font-size="10.5" fill="#4a4152">ALTER TABLE</text>
+  <text x="52" y="280" class="mono" font-size="10.5" fill="#4a4152">DROP TABLE</text>
+  <text x="52" y="302" class="mono" font-size="10.5" fill="#4a4152">TRUNCATE TABLE</text>
+  <rect x="52" y="322" width="184" height="30" rx="8" fill="#f5f0fa"/>
+  <text x="144" y="341" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">动的是：库、表、列</text>
+
+  <!-- 卡片 2：DML -->
+  <rect x="270" y="96" width="216" height="300" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="286" y="128" class="mono" font-size="20" font-weight="700" fill="#675473">DML</text>
+  <text x="470" y="128" text-anchor="end" class="mono" font-size="10" fill="#b48c82">02</text>
+  <text x="286" y="158" class="serif" font-size="15" font-weight="700" fill="#302b38">操作数据</text>
+  <text x="286" y="176" class="sans" font-size="9.5" fill="#8a7a92">Data Manipulation Language</text>
+  <line x1="286" y1="190" x2="470" y2="190" stroke="#eee5f0" stroke-width="1"/>
+  <text x="286" y="214" class="mono" font-size="10.5" fill="#4a4152">INSERT INTO</text>
+  <text x="286" y="236" class="mono" font-size="10.5" fill="#4a4152">UPDATE ... SET</text>
+  <text x="286" y="258" class="mono" font-size="10.5" fill="#4a4152">DELETE FROM</text>
+  <rect x="286" y="322" width="184" height="30" rx="8" fill="#f5f0fa"/>
+  <text x="378" y="341" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">动的是：表里的行</text>
+
+  <!-- 卡片 3：DQL -->
+  <rect x="504" y="96" width="216" height="300" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="520" y="128" class="mono" font-size="20" font-weight="700" fill="#675473">DQL</text>
+  <text x="704" y="128" text-anchor="end" class="mono" font-size="10" fill="#b48c82">03</text>
+  <text x="520" y="158" class="serif" font-size="15" font-weight="700" fill="#302b38">查询数据</text>
+  <text x="520" y="176" class="sans" font-size="9.5" fill="#8a7a92">Data Query Language</text>
+  <line x1="520" y1="190" x2="704" y2="190" stroke="#eee5f0" stroke-width="1"/>
+  <text x="520" y="214" class="mono" font-size="10.5" fill="#4a4152">SELECT ... FROM</text>
+  <text x="520" y="236" class="mono" font-size="10.5" fill="#4a4152">WHERE / GROUP BY</text>
+  <text x="520" y="258" class="mono" font-size="10.5" fill="#4a4152">HAVING / ORDER BY</text>
+  <text x="520" y="280" class="mono" font-size="10.5" fill="#4a4152">LIMIT</text>
+  <rect x="520" y="322" width="184" height="30" rx="8" fill="#f5f0fa"/>
+  <text x="612" y="341" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">只读，不改数据</text>
+
+  <!-- 卡片 4：DCL -->
+  <rect x="738" y="96" width="216" height="300" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="754" y="128" class="mono" font-size="20" font-weight="700" fill="#675473">DCL</text>
+  <text x="938" y="128" text-anchor="end" class="mono" font-size="10" fill="#b48c82">04</text>
+  <text x="754" y="158" class="serif" font-size="15" font-weight="700" fill="#302b38">控制权限</text>
+  <text x="754" y="176" class="sans" font-size="9.5" fill="#8a7a92">Data Control Language</text>
+  <line x1="754" y1="190" x2="938" y2="190" stroke="#eee5f0" stroke-width="1"/>
+  <text x="754" y="214" class="mono" font-size="10" fill="#4a4152">CREATE / ALTER USER</text>
+  <text x="754" y="236" class="mono" font-size="10" fill="#4a4152">DROP USER</text>
+  <text x="754" y="258" class="mono" font-size="10" fill="#4a4152">GRANT ... ON ... TO</text>
+  <text x="754" y="280" class="mono" font-size="10" fill="#4a4152">REVOKE ... FROM</text>
+  <text x="754" y="302" class="mono" font-size="10" fill="#4a4152">SHOW GRANTS FOR</text>
+  <rect x="754" y="322" width="184" height="30" rx="8" fill="#f5f0fa"/>
+  <text x="846" y="341" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">动的是：账号与权限</text>
+
+  <!-- 底部条 -->
+  <rect x="36" y="416" width="918" height="76" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="444" class="sans" font-size="12" fill="#4a4152">四类共享同一套语法：分号结尾 · 关键字不区分大小写 · 空格缩进随便用 · 注释用 -- 或 /* */</text>
+  <text x="56" y="468" class="sans" font-size="11" fill="#8a7a92">在 pokemon 表上的顺序：定好列的类型（DDL）→ 往表里写 10 行（DML）→ 查出来（DQL）→ 给只读账号授权（DCL）</text>
+</svg>

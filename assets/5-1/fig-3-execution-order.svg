@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-label="图 3 DQL 书写顺序与执行顺序对照">
+  <title>图 3 DQL 的书写顺序与执行顺序</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="620" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="42" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">书写顺序与执行顺序：SELECT 写第一行，第六个才跑</text>
+  <text x="480" y="66" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">同一条查询，写的时候从上往下，执行时按右边这条链走</text>
+
+  <!-- 左：书写顺序 -->
+  <rect x="32" y="90" width="392" height="470" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="52" y="120" class="serif" font-size="15" font-weight="700" fill="#302b38">写给人看：书写顺序</text>
+  <text x="406" y="120" text-anchor="end" class="mono" font-size="9" fill="#b48c82">AS WRITTEN</text>
+  <line x1="52" y1="132" x2="404" y2="132" stroke="#eee5f0" stroke-width="1"/>
+
+  <rect x="44" y="146" width="368" height="36" rx="8" fill="#fff8ec"/>
+  <text x="52" y="168" class="mono" font-size="12.5" font-weight="700" fill="#675473">SELECT</text>
+  <text x="148" y="168" class="sans" font-size="11" fill="#4a4152">挑要显示的列</text>
+  <circle cx="392" cy="164" r="11.5" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="392" y="168" text-anchor="middle" class="mono" font-size="10" fill="#675473">6</text>
+
+  <text x="52" y="214" class="mono" font-size="12.5" font-weight="700" fill="#675473">FROM</text>
+  <text x="148" y="214" class="sans" font-size="11" fill="#4a4152">从哪张表取</text>
+  <circle cx="392" cy="210" r="11.5" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="392" y="214" text-anchor="middle" class="mono" font-size="10" fill="#675473">1</text>
+
+  <text x="52" y="260" class="mono" font-size="12.5" font-weight="700" fill="#675473">WHERE</text>
+  <text x="148" y="260" class="sans" font-size="11" fill="#4a4152">筛行：分组前的条件</text>
+  <circle cx="392" cy="256" r="11.5" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="392" y="260" text-anchor="middle" class="mono" font-size="10" fill="#675473">2</text>
+
+  <text x="52" y="306" class="mono" font-size="12.5" font-weight="700" fill="#675473">GROUP BY</text>
+  <text x="148" y="306" class="sans" font-size="11" fill="#4a4152">按哪个字段分组</text>
+  <circle cx="392" cy="302" r="11.5" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="392" y="306" text-anchor="middle" class="mono" font-size="10" fill="#675473">3</text>
+
+  <text x="52" y="352" class="mono" font-size="12.5" font-weight="700" fill="#675473">HAVING</text>
+  <text x="148" y="352" class="sans" font-size="11" fill="#4a4152">筛组：分组后的条件</text>
+  <circle cx="392" cy="348" r="11.5" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="392" y="352" text-anchor="middle" class="mono" font-size="10" fill="#675473">5</text>
+
+  <text x="52" y="398" class="mono" font-size="12.5" font-weight="700" fill="#675473">ORDER BY</text>
+  <text x="148" y="398" class="sans" font-size="11" fill="#4a4152">按哪个字段排序</text>
+  <circle cx="392" cy="394" r="11.5" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="392" y="398" text-anchor="middle" class="mono" font-size="10" fill="#675473">7</text>
+
+  <text x="52" y="444" class="mono" font-size="12.5" font-weight="700" fill="#675473">LIMIT</text>
+  <text x="148" y="444" class="sans" font-size="11" fill="#4a4152">取前几条 / 分页</text>
+  <circle cx="392" cy="440" r="11.5" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="392" y="444" text-anchor="middle" class="mono" font-size="10" fill="#675473">8</text>
+
+  <line x1="52" y1="476" x2="404" y2="476" stroke="#eee5f0" stroke-width="1"/>
+  <text x="52" y="504" class="sans" font-size="10.5" fill="#8a7a92">右边圆点里的数字，是这行实际执行的次序。</text>
+  <text x="52" y="526" class="sans" font-size="10.5" fill="#8a7a92">GROUP BY 和 HAVING 中间还夹着第 4 步：</text>
+  <text x="52" y="546" class="sans" font-size="10.5" fill="#8a7a92">聚合函数按组算出 COUNT、AVG 的值。</text>
+
+  <!-- 右：执行顺序 -->
+  <rect x="444" y="90" width="484" height="470" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="464" y="120" class="serif" font-size="15" font-weight="700" fill="#302b38">数据库执行：按这条链走</text>
+  <text x="908" y="120" text-anchor="end" class="mono" font-size="9" fill="#b48c82">EXECUTION ORDER</text>
+  <line x1="464" y1="132" x2="908" y2="132" stroke="#eee5f0" stroke-width="1"/>
+
+  <line x1="480" y1="168" x2="480" y2="504" stroke="#e3d8e6" stroke-width="2"/>
+
+  <rect x="456" y="388" width="456" height="40" rx="8" fill="#fff8ec"/>
+
+  <circle cx="480" cy="168" r="12" fill="#ffffff" stroke="#a48bb0" stroke-width="1.5"/>
+  <text x="480" y="172" text-anchor="middle" class="mono" font-size="10" fill="#675473">1</text>
+  <text x="504" y="172" class="mono" font-size="12.5" font-weight="700" fill="#675473">FROM</text>
+  <text x="604" y="172" class="sans" font-size="11" fill="#4a4152">确定表，取出全部行</text>
+
+  <circle cx="480" cy="216" r="12" fill="#ffffff" stroke="#a48bb0" stroke-width="1.5"/>
+  <text x="480" y="220" text-anchor="middle" class="mono" font-size="10" fill="#675473">2</text>
+  <text x="504" y="220" class="mono" font-size="12.5" font-weight="700" fill="#675473">WHERE</text>
+  <text x="604" y="220" class="sans" font-size="11" fill="#4a4152">筛掉不满足条件的行</text>
+
+  <circle cx="480" cy="264" r="12" fill="#ffffff" stroke="#a48bb0" stroke-width="1.5"/>
+  <text x="480" y="268" text-anchor="middle" class="mono" font-size="10" fill="#675473">3</text>
+  <text x="504" y="268" class="mono" font-size="12.5" font-weight="700" fill="#675473">GROUP BY</text>
+  <text x="604" y="268" class="sans" font-size="11" fill="#4a4152">把行按分组字段归组</text>
+
+  <circle cx="480" cy="312" r="12" fill="#ffffff" stroke="#a48bb0" stroke-width="1.5"/>
+  <text x="480" y="316" text-anchor="middle" class="mono" font-size="10" fill="#675473">4</text>
+  <text x="504" y="316" class="sans" font-size="12" font-weight="700" fill="#675473">聚合函数</text>
+  <text x="604" y="316" class="sans" font-size="11" fill="#4a4152">COUNT、AVG 按组计算</text>
+
+  <circle cx="480" cy="360" r="12" fill="#ffffff" stroke="#a48bb0" stroke-width="1.5"/>
+  <text x="480" y="364" text-anchor="middle" class="mono" font-size="10" fill="#675473">5</text>
+  <text x="504" y="364" class="mono" font-size="12.5" font-weight="700" fill="#675473">HAVING</text>
+  <text x="604" y="364" class="sans" font-size="11" fill="#4a4152">筛掉不满足条件的组</text>
+
+  <circle cx="480" cy="408" r="12" fill="#ffffff" stroke="#a48bb0" stroke-width="1.5"/>
+  <text x="480" y="412" text-anchor="middle" class="mono" font-size="10" fill="#675473">6</text>
+  <text x="504" y="412" class="mono" font-size="12.5" font-weight="700" fill="#675473">SELECT</text>
+  <text x="604" y="412" class="sans" font-size="11" fill="#4a4152">挑出要显示的列，算好别名</text>
+
+  <circle cx="480" cy="456" r="12" fill="#ffffff" stroke="#a48bb0" stroke-width="1.5"/>
+  <text x="480" y="460" text-anchor="middle" class="mono" font-size="10" fill="#675473">7</text>
+  <text x="504" y="460" class="mono" font-size="12.5" font-weight="700" fill="#675473">ORDER BY</text>
+  <text x="604" y="460" class="sans" font-size="11" fill="#4a4152">按列排成最终顺序</text>
+
+  <circle cx="480" cy="504" r="12" fill="#ffffff" stroke="#a48bb0" stroke-width="1.5"/>
+  <text x="480" y="508" text-anchor="middle" class="mono" font-size="10" fill="#675473">8</text>
+  <text x="504" y="508" class="mono" font-size="12.5" font-weight="700" fill="#675473">LIMIT</text>
+  <text x="604" y="508" class="sans" font-size="11" fill="#4a4152">截取指定条数</text>
+
+  <text x="480" y="592" text-anchor="middle" class="sans" font-size="11" fill="#675473">WHERE 不能写聚合（还没分组）· HAVING 可以（聚合已算完）· ORDER BY 能用 SELECT 的别名（SELECT 先跑）</text>
+</svg>
