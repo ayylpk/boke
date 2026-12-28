@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-label="图 2 Data 目录里有什么：库目录、.ibd 文件、日志文件与内存里的 Buffer Pool">
+  <title>图 2 Data 目录里有什么：磁盘上的文件与内存里的 Buffer Pool</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#a48bb0"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="620" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="42" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">Data 目录里有什么：磁盘上的文件与内存里的 Buffer Pool</text>
+  <text x="480" y="66" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">库是目录，表是 .ibd 文件；InnoDB 把这些文件里的页缓存在内存里再读写</text>
+
+  <!-- 左框：datadir 目录树 -->
+  <rect x="36" y="90" width="498" height="440" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="122" class="serif" font-size="16" font-weight="700" fill="#302b38">磁盘 · datadir 目录</text>
+  <text x="56" y="141" class="mono" font-size="10" fill="#8a7a92">C:\ProgramData\MySQL\MySQL Server 8.0\Data</text>
+
+  <text x="56" y="172" class="mono" font-size="12.5" font-weight="700" fill="#302b38">Data/</text>
+  <text x="236" y="172" class="sans" font-size="11" fill="#8a7a92">数据目录（datadir）</text>
+
+  <text x="56" y="202" class="mono" font-size="12" fill="#4a4152">├─ mysql/</text>
+  <text x="236" y="202" class="sans" font-size="11" fill="#8a7a92">系统库（目录）</text>
+
+  <text x="56" y="232" class="mono" font-size="12" fill="#4a4152">├─ sys/</text>
+  <text x="236" y="232" class="sans" font-size="11" fill="#8a7a92">系统库（目录）</text>
+
+  <text x="56" y="262" class="mono" font-size="12" fill="#302b38">├─ myblog/</text>
+  <text x="236" y="262" class="sans" font-size="11" fill="#8a7a92">你自己建的库（目录）</text>
+
+  <text x="56" y="292" class="mono" font-size="12" fill="#302b38">│  ├─ articles.ibd</text>
+  <text x="236" y="292" class="sans" font-size="11" fill="#4a4152">表数据 + 索引（独立表空间）</text>
+
+  <text x="56" y="322" class="mono" font-size="12" fill="#302b38">│  ├─ tags.ibd</text>
+  <text x="236" y="322" class="sans" font-size="11" fill="#8a7a92">一张表一个 .ibd 文件</text>
+
+  <text x="56" y="352" class="mono" font-size="12" fill="#302b38">│  └─ article_tags.ibd</text>
+  <text x="236" y="352" class="sans" font-size="11" fill="#8a7a92">关联表也一样</text>
+
+  <text x="56" y="384" class="mono" font-size="12" fill="#4a4152">├─ ibdata1</text>
+  <text x="236" y="384" class="sans" font-size="11" fill="#8a7a92">系统表空间：数据字典等</text>
+
+  <text x="56" y="414" class="mono" font-size="12" fill="#4a4152">├─ undo_001 / undo_002</text>
+  <text x="236" y="414" class="sans" font-size="11" fill="#8a7a92">旧版本、回滚用</text>
+
+  <text x="56" y="444" class="mono" font-size="12" fill="#4a4152">├─ #innodb_redo/</text>
+  <text x="236" y="444" class="sans" font-size="11" fill="#8a7a92">redo 日志：32 个文件，默认共 100MB</text>
+
+  <text x="56" y="474" class="mono" font-size="12" fill="#4a4152">└─ binlog.000001</text>
+  <text x="236" y="474" class="sans" font-size="11" fill="#8a7a92">binlog：Server 层写，主从复制用</text>
+
+  <line x1="56" y1="490" x2="514" y2="490" stroke="#eee5f0" stroke-width="1"/>
+  <text x="56" y="508" class="sans" font-size="11" fill="#4a4152">读写按页来：默认 16KB 一页（innodb_page_size = 16384）</text>
+  <text x="56" y="524" class="sans" font-size="10.5" fill="#8a7a92">表按主键排成 B+ 树，一页是树上的一个节点；读一行，整页进内存</text>
+
+  <!-- 右框：Buffer Pool -->
+  <rect x="600" y="90" width="324" height="340" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="620" y="122" class="serif" font-size="16" font-weight="700" fill="#302b38">内存 · Buffer Pool</text>
+  <text x="620" y="141" class="sans" font-size="11" fill="#8a7a92">InnoDB 在内存里的数据页缓存</text>
+  <text x="620" y="160" class="mono" font-size="10" fill="#8a7a92">innodb_buffer_pool_size = 128MB</text>
+
+  <!-- 6 个页格子：2 行 3 列 -->
+  <rect x="620" y="178" width="86" height="56" rx="8" fill="#675473"/>
+  <text x="663" y="200" text-anchor="middle" class="sans" font-size="10.5" fill="#fff8ec">id=1001</text>
+  <text x="663" y="216" text-anchor="middle" class="sans" font-size="10" fill="#e9dff0">所在页</text>
+
+  <rect x="716" y="178" width="86" height="56" rx="8" fill="#f5f0fa" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="759" y="210" text-anchor="middle" class="mono" font-size="10.5" fill="#675473">16KB 页</text>
+
+  <rect x="812" y="178" width="86" height="56" rx="8" fill="#f5f0fa" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="855" y="210" text-anchor="middle" class="mono" font-size="10.5" fill="#675473">16KB 页</text>
+
+  <rect x="620" y="244" width="86" height="56" rx="8" fill="#f5f0fa" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="663" y="276" text-anchor="middle" class="mono" font-size="10.5" fill="#675473">16KB 页</text>
+
+  <rect x="716" y="244" width="86" height="56" rx="8" fill="#f5f0fa" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="759" y="276" text-anchor="middle" class="mono" font-size="10.5" fill="#675473">16KB 页</text>
+
+  <rect x="812" y="244" width="86" height="56" rx="8" fill="#f5f0fa" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="855" y="276" text-anchor="middle" class="mono" font-size="10.5" fill="#675473">16KB 页</text>
+
+  <text x="620" y="328" class="sans" font-size="11" fill="#4a4152">读一行：整页读进内存，命中直接取</text>
+  <text x="620" y="346" class="sans" font-size="11" fill="#4a4152">改一行：先改这里，标记成脏页</text>
+  <text x="620" y="364" class="sans" font-size="11" fill="#4a4152">后台线程再把脏页刷回 .ibd</text>
+  <text x="620" y="396" class="sans" font-size="10.5" fill="#8a7a92">独占服务器建议设为物理内存的 50%~75%</text>
+  <text x="620" y="412" class="sans" font-size="10.5" fill="#8a7a92">默认 128MB 偏保守</text>
+
+  <!-- 中间箭头：读入 / 刷回 -->
+  <line x1="534" y1="292" x2="594" y2="292" stroke="#a48bb0" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="565" y="278" text-anchor="middle" class="sans" font-size="10" fill="#675473">缺页时读入</text>
+  <text x="565" y="310" text-anchor="middle" class="sans" font-size="10" fill="#675473">整页 16KB</text>
+
+  <line x1="600" y1="352" x2="538" y2="352" stroke="#a48bb0" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="569" y="370" text-anchor="middle" class="sans" font-size="10" fill="#675473">脏页刷回</text>
+
+  <!-- 底部横条 -->
+  <rect x="36" y="548" width="888" height="56" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="572" class="sans" font-size="12" fill="#4a4152">即使只查 id = 1001 这一行，取数据的粒度也是 16KB 的整页：这一页里和它相邻的行，也一起进了内存。</text>
+  <text x="56" y="592" class="sans" font-size="10.5" fill="#8a7a92">所以 Buffer Pool 越大，越多的页能留在内存里，读磁盘的次数就越少；这也是同一条 SQL 第二次跑通常更快的原因。</text>
+</svg>

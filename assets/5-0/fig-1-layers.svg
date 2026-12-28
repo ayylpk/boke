@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-label="图 1 MySQL 的分层结构：客户端、连接层、Server 层、存储引擎层与磁盘">
+  <title>图 1 MySQL 的分层结构：五段各管一段</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#a48bb0"/>
+    </marker>
+    <marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#675473"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="660" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="42" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">MySQL 的分层结构：五段各管一段</text>
+  <text x="480" y="66" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">客户端发的 SQL 自上而下穿过连接层与 Server 层，最终落到磁盘上的文件</text>
+
+  <!-- 客户端 -->
+  <rect x="60" y="92" width="160" height="44" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="140" y="119" text-anchor="middle" class="mono" font-size="12.5" fill="#302b38">mysql 命令行</text>
+  <rect x="232" y="92" width="160" height="44" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="312" y="119" text-anchor="middle" class="mono" font-size="12.5" fill="#302b38">Navicat / Workbench</text>
+  <rect x="404" y="92" width="160" height="44" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="484" y="119" text-anchor="middle" class="mono" font-size="12.5" fill="#302b38">JDBC 驱动</text>
+  <rect x="576" y="92" width="160" height="44" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="656" y="119" text-anchor="middle" class="mono" font-size="12.5" fill="#302b38">pymysql</text>
+
+  <!-- 箭头：客户端 → 连接层 -->
+  <line x1="400" y1="136" x2="400" y2="158" stroke="#a48bb0" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="412" y="153" class="sans" font-size="10.5" fill="#8a7a92">MySQL 协议 · 3306</text>
+
+  <!-- 连接层 -->
+  <rect x="60" y="164" width="680" height="78" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="80" y="196" class="serif" font-size="17" font-weight="700" fill="#302b38">连接层</text>
+  <text x="80" y="216" class="mono" font-size="9" fill="#8a7a92" letter-spacing="1">CONNECTION</text>
+  <text x="236" y="192" class="sans" font-size="12" fill="#4a4152">连接管理 · 账号认证（默认 caching_sha2_password）· 权限读取</text>
+  <text x="236" y="216" class="sans" font-size="11.5" fill="#8a7a92">每条连接一个线程（用完进线程缓存）· max_connections 默认 151 · wait_timeout 28800 秒</text>
+
+  <!-- 箭头：连接层 → Server 层 -->
+  <line x1="400" y1="242" x2="400" y2="250" stroke="#a48bb0" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- Server 层 -->
+  <rect x="60" y="254" width="680" height="158" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="80" y="286" class="serif" font-size="17" font-weight="700" fill="#302b38">Server 层</text>
+  <text x="80" y="304" class="mono" font-size="9" fill="#8a7a92" letter-spacing="1">SQL 处理</text>
+  <text x="80" y="322" class="sans" font-size="10.5" fill="#8a7a92">听懂 SQL、</text>
+  <text x="80" y="337" class="sans" font-size="10.5" fill="#8a7a92">决定怎么执行</text>
+
+  <rect x="216" y="272" width="114" height="74" rx="10" fill="#f5f0fa" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="273" y="297" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#302b38">SQL 接口</text>
+  <text x="273" y="318" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">接收语句</text>
+  <text x="273" y="333" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">判断类型</text>
+
+  <line x1="330" y1="309" x2="343" y2="309" stroke="#a48bb0" stroke-width="1.8" marker-end="url(#ar)"/>
+
+  <rect x="348" y="272" width="114" height="74" rx="10" fill="#f5f0fa" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="405" y="297" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#302b38">解析器</text>
+  <text x="405" y="318" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">词法 + 语法</text>
+  <text x="405" y="333" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">生成语法树</text>
+
+  <line x1="462" y1="309" x2="475" y2="309" stroke="#a48bb0" stroke-width="1.8" marker-end="url(#ar)"/>
+
+  <rect x="480" y="272" width="114" height="74" rx="10" fill="#f5f0fa" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="537" y="297" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#302b38">优化器</text>
+  <text x="537" y="318" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">选索引、定顺序</text>
+  <text x="537" y="333" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">输出执行计划</text>
+
+  <line x1="594" y1="309" x2="607" y2="309" stroke="#a48bb0" stroke-width="1.8" marker-end="url(#ar)"/>
+
+  <rect x="612" y="272" width="114" height="74" rx="10" fill="#f5f0fa" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="669" y="297" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#302b38">执行器</text>
+  <text x="669" y="318" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">调引擎接口</text>
+  <text x="669" y="333" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">过滤行</text>
+
+  <text x="216" y="378" class="sans" font-size="11" fill="#8a7a92">查询缓存：8.0 已移除，现在的流程里没有先查缓存这一步</text>
+  <text x="216" y="396" class="sans" font-size="11" fill="#8a7a92">binlog 二进制日志也在这一层写，所有引擎共用</text>
+
+  <!-- 箭头：Server 层 → 存储引擎层 -->
+  <line x1="400" y1="412" x2="400" y2="420" stroke="#a48bb0" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 存储引擎层 -->
+  <rect x="60" y="426" width="680" height="100" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="80" y="458" class="serif" font-size="17" font-weight="700" fill="#302b38">存储引擎层</text>
+  <text x="80" y="476" class="mono" font-size="9" fill="#8a7a92" letter-spacing="1">PLUGGABLE</text>
+  <text x="80" y="497" class="sans" font-size="10.5" fill="#8a7a92">统一接口，可插拔</text>
+  <text x="80" y="512" class="sans" font-size="10.5" fill="#8a7a92">建表用 ENGINE 指定</text>
+
+  <rect x="216" y="442" width="156" height="70" rx="10" fill="#eef7f5" stroke="#bfdcd5" stroke-width="1.4"/>
+  <text x="294" y="467" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#2e4f49">InnoDB（默认）</text>
+  <text x="294" y="487" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">事务 · 行级锁</text>
+  <text x="294" y="502" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">崩溃恢复 · B+ 树</text>
+
+  <rect x="388" y="442" width="156" height="70" rx="10" fill="#fbf6ec" stroke="#e4d5bd" stroke-width="1.4"/>
+  <text x="466" y="467" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#5c4a2c">MyISAM</text>
+  <text x="466" y="487" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">表级锁</text>
+  <text x="466" y="502" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">不支持事务 · 旧默认</text>
+
+  <rect x="560" y="442" width="156" height="70" rx="10" fill="#f6f1fa" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="638" y="467" text-anchor="middle" class="serif" font-size="13.5" font-weight="700" fill="#302b38">MEMORY</text>
+  <text x="638" y="487" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">数据放内存</text>
+  <text x="638" y="502" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">重启就丢 · 临时表</text>
+
+  <!-- 箭头：存储引擎层 → 磁盘 -->
+  <line x1="400" y1="526" x2="400" y2="540" stroke="#a48bb0" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 磁盘 -->
+  <rect x="60" y="546" width="680" height="84" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="80" y="577" class="serif" font-size="17" font-weight="700" fill="#302b38">磁盘 datadir</text>
+  <text x="80" y="596" class="mono" font-size="9" fill="#8a7a92" letter-spacing="1">DATA DIRECTORY</text>
+
+  <rect x="216" y="566" width="94" height="32" rx="8" fill="#f5f0fa" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="263" y="587" text-anchor="middle" class="mono" font-size="11" fill="#302b38">库目录/</text>
+  <rect x="318" y="566" width="94" height="32" rx="8" fill="#eef7f5" stroke="#bfdcd5" stroke-width="1.2"/>
+  <text x="365" y="587" text-anchor="middle" class="mono" font-size="11" fill="#302b38">表 .ibd</text>
+  <rect x="420" y="566" width="94" height="32" rx="8" fill="#fbf6ec" stroke="#e4d5bd" stroke-width="1.2"/>
+  <text x="467" y="587" text-anchor="middle" class="mono" font-size="11" fill="#302b38">ibdata1</text>
+  <rect x="522" y="566" width="94" height="32" rx="8" fill="#fbf6ec" stroke="#e4d5bd" stroke-width="1.2"/>
+  <text x="569" y="587" text-anchor="middle" class="mono" font-size="11" fill="#302b38">undo / redo</text>
+  <rect x="624" y="566" width="94" height="32" rx="8" fill="#fbf6ec" stroke="#e4d5bd" stroke-width="1.2"/>
+  <text x="671" y="587" text-anchor="middle" class="mono" font-size="11" fill="#302b38">binlog</text>
+
+  <!-- 右侧标注：mysqld 进程覆盖范围 -->
+  <path d="M748 164h10v362h-10" fill="none" stroke="#a48bb0" stroke-width="1.6"/>
+  <text x="768" y="316" class="mono" font-size="13" font-weight="700" fill="#675473">mysqld</text>
+  <text x="768" y="336" class="sans" font-size="11" fill="#4a4152">服务端进程</text>
+  <text x="768" y="353" class="sans" font-size="10.5" fill="#8a7a92">以上三层</text>
+  <text x="768" y="369" class="sans" font-size="10.5" fill="#8a7a92">都在这个进程里</text>
+
+  <!-- 右侧标注：客户端 -->
+  <text x="768" y="110" class="sans" font-size="11" fill="#4a4152">客户端</text>
+  <text x="768" y="127" class="sans" font-size="10.5" fill="#8a7a92">不碰数据文件</text>
+  <text x="768" y="143" class="sans" font-size="10.5" fill="#8a7a92">只收发 SQL 文本</text>
+
+  <!-- 右侧标注：磁盘 -->
+  <text x="768" y="576" class="sans" font-size="11" fill="#4a4152">数据最终的归宿</text>
+  <text x="768" y="593" class="sans" font-size="10.5" fill="#8a7a92">页 16KB，二进制文件</text>
+  <text x="768" y="609" class="sans" font-size="10.5" fill="#8a7a92">.sql 只是脚本</text>
+</svg>

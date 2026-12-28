@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-label="图 3 一条 SELECT 的执行路径：8 个步骤">
+  <title>图 3 一条 SELECT 的执行路径</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#a48bb0"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="560" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="42" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">一条 SELECT 的执行路径</text>
+  <text x="480" y="66" text-anchor="middle" class="mono" font-size="12" fill="#675473">SELECT id, title FROM articles WHERE id = 1001;</text>
+
+  <!-- 行 1：步骤 1-4 -->
+  <rect x="40" y="96" width="196" height="136" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="122" class="mono" font-size="11" fill="#b48c82">01</text>
+  <text x="220" y="122" text-anchor="end" class="sans" font-size="10" fill="#8a7a92">客户端</text>
+  <text x="56" y="148" class="serif" font-size="15" font-weight="700" fill="#302b38">发出 SQL</text>
+  <text x="56" y="174" class="sans" font-size="10.5" fill="#4a4152">把 SQL 文本经 MySQL 协议</text>
+  <text x="56" y="190" class="sans" font-size="10.5" fill="#4a4152">发到 3306 端口</text>
+  <text x="56" y="212" class="mono" font-size="9.5" fill="#8a7a92">mysql / JDBC / pymysql</text>
+
+  <line x1="240" y1="164" x2="262" y2="164" stroke="#a48bb0" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="268" y="96" width="196" height="136" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="284" y="122" class="mono" font-size="11" fill="#b48c82">02</text>
+  <text x="448" y="122" text-anchor="end" class="sans" font-size="10" fill="#8a7a92">连接层</text>
+  <text x="284" y="148" class="serif" font-size="15" font-weight="700" fill="#302b38">连接线程收到</text>
+  <text x="284" y="174" class="sans" font-size="10.5" fill="#4a4152">连接已建立、账号已认证</text>
+  <text x="284" y="190" class="sans" font-size="10.5" fill="#4a4152">一条连接对应一个线程</text>
+  <text x="284" y="212" class="sans" font-size="10.5" fill="#8a7a92">语句交给 Server 层</text>
+
+  <line x1="468" y1="164" x2="490" y2="164" stroke="#a48bb0" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="496" y="96" width="196" height="136" rx="12" fill="#f7f3fb" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="512" y="122" class="mono" font-size="11" fill="#b48c82">03</text>
+  <text x="676" y="122" text-anchor="end" class="sans" font-size="10" fill="#8a7a92">Server 层</text>
+  <text x="512" y="148" class="serif" font-size="15" font-weight="700" fill="#302b38">解析器</text>
+  <text x="512" y="174" class="sans" font-size="10.5" fill="#4a4152">词法 + 语法分析</text>
+  <text x="512" y="190" class="sans" font-size="10.5" fill="#4a4152">拆成关键字、表名、字段</text>
+  <text x="512" y="212" class="sans" font-size="10.5" fill="#8a7a92">生成语法树</text>
+
+  <line x1="696" y1="164" x2="718" y2="164" stroke="#a48bb0" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="724" y="96" width="196" height="136" rx="12" fill="#f7f3fb" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="740" y="122" class="mono" font-size="11" fill="#b48c82">04</text>
+  <text x="904" y="122" text-anchor="end" class="sans" font-size="10" fill="#8a7a92">Server 层</text>
+  <text x="740" y="148" class="serif" font-size="15" font-weight="700" fill="#302b38">优化器</text>
+  <text x="740" y="174" class="sans" font-size="10.5" fill="#4a4152">id 是主键 → 走 PRIMARY 索引</text>
+  <text x="740" y="190" class="sans" font-size="10.5" fill="#4a4152">EXPLAIN：type = const</text>
+  <text x="740" y="212" class="sans" font-size="10.5" fill="#8a7a92">只出计划，不取数据</text>
+
+  <!-- 蛇形连接：卡片 4 → 卡片 5 -->
+  <path d="M822 232 V264 H138 V290" fill="none" stroke="#a48bb0" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- 行 2：步骤 5-8 -->
+  <rect x="40" y="296" width="196" height="136" rx="12" fill="#f7f3fb" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="322" class="mono" font-size="11" fill="#b48c82">05</text>
+  <text x="220" y="322" text-anchor="end" class="sans" font-size="10" fill="#8a7a92">Server 层</text>
+  <text x="56" y="348" class="serif" font-size="15" font-weight="700" fill="#302b38">执行器</text>
+  <text x="56" y="374" class="sans" font-size="10.5" fill="#4a4152">核对这张表的权限</text>
+  <text x="56" y="390" class="sans" font-size="10.5" fill="#4a4152">调 InnoDB：取 id = 1001</text>
+
+  <line x1="240" y1="364" x2="262" y2="364" stroke="#a48bb0" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="268" y="296" width="196" height="136" rx="12" fill="#eef7f5" stroke="#bfdcd5" stroke-width="1.5"/>
+  <text x="284" y="322" class="mono" font-size="11" fill="#b48c82">06</text>
+  <text x="448" y="322" text-anchor="end" class="sans" font-size="10" fill="#8a7a92">InnoDB</text>
+  <text x="284" y="348" class="serif" font-size="15" font-weight="700" fill="#302b38">查 Buffer Pool</text>
+  <text x="284" y="374" class="sans" font-size="10.5" fill="#4a4152">这一页在内存里吗？</text>
+  <text x="284" y="390" class="sans" font-size="10.5" fill="#4a4152">在 → 直接取，不读磁盘</text>
+  <text x="284" y="411" class="sans" font-size="10.5" fill="#8a7a92">不在 → 走下一步</text>
+
+  <line x1="468" y1="364" x2="490" y2="364" stroke="#a48bb0" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="496" y="296" width="196" height="136" rx="12" fill="#eef7f5" stroke="#bfdcd5" stroke-width="1.5"/>
+  <text x="512" y="322" class="mono" font-size="11" fill="#b48c82">07</text>
+  <text x="676" y="322" text-anchor="end" class="sans" font-size="10" fill="#8a7a92">InnoDB</text>
+  <text x="512" y="348" class="serif" font-size="15" font-weight="700" fill="#302b38">读页、定位记录</text>
+  <text x="512" y="374" class="sans" font-size="10.5" fill="#4a4152">从 articles.ibd 读 16KB 一页</text>
+  <text x="512" y="390" class="sans" font-size="10.5" fill="#4a4152">页内沿 B+ 树找到 id=1001</text>
+  <text x="512" y="411" class="sans" font-size="10.5" fill="#8a7a92">取出整行返回</text>
+
+  <line x1="696" y1="364" x2="718" y2="364" stroke="#a48bb0" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="724" y="296" width="196" height="136" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="740" y="322" class="mono" font-size="11" fill="#b48c82">08</text>
+  <text x="904" y="322" text-anchor="end" class="sans" font-size="10" fill="#8a7a92">返回</text>
+  <text x="740" y="348" class="serif" font-size="15" font-weight="700" fill="#302b38">结果集回到客户端</text>
+  <text x="740" y="374" class="sans" font-size="10.5" fill="#4a4152">执行器 → 连接线程 → 客户端</text>
+  <text x="740" y="390" class="sans" font-size="10.5" fill="#4a4152">一行两列，打印成表格</text>
+
+  <!-- 底部三张注记 -->
+  <rect x="40" y="460" width="280" height="68" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="56" y="484" class="serif" font-size="12.5" font-weight="700" fill="#302b38">没有查询缓存</text>
+  <text x="56" y="504" class="sans" font-size="10.5" fill="#4a4152">8.0 已移除，流程里没有先查</text>
+  <text x="56" y="519" class="sans" font-size="10.5" fill="#4a4152">缓存这一步</text>
+
+  <rect x="340" y="460" width="280" height="68" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="356" y="484" class="serif" font-size="12.5" font-weight="700" fill="#302b38">优化器 ≠ 取数据</text>
+  <text x="356" y="504" class="sans" font-size="10.5" fill="#4a4152">它只出执行计划（EXPLAIN</text>
+  <text x="356" y="519" class="sans" font-size="10.5" fill="#4a4152">可见），取数的是执行器</text>
+
+  <rect x="640" y="460" width="280" height="68" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="656" y="484" class="serif" font-size="12.5" font-weight="700" fill="#302b38">权限查两次</text>
+  <text x="656" y="504" class="sans" font-size="10.5" fill="#4a4152">连接时校验一次，语句执行</text>
+  <text x="656" y="519" class="sans" font-size="10.5" fill="#4a4152">前还会按表再查一次</text>
+</svg>
