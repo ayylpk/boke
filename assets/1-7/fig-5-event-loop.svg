@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="585" viewBox="0 0 960 585" role="img" aria-label="图 5 同样是一万个连接：每连接一线程的阻塞模型 vs epoll 加单线程事件循环">
+  <title>图 5 同样是一万个连接：每连接一线程的阻塞模型 vs epoll 加单线程事件循环</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#a48bb0"/>
+    </marker>
+    <marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#302b38"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="585" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="44" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">同样是一万个连接：一连接一线程 vs epoll + 事件循环</text>
+  <text x="480" y="68" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">左边线程数跟着连接数涨、大部分在阻塞里睡；右边一个线程等 epoll_wait，谁就绪处理谁</text>
+
+  <!-- 左面板 -->
+  <rect x="36" y="88" width="432" height="398" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="56" y="118" class="serif" font-size="15" font-weight="700" fill="#302b38">阻塞 IO：一连接一线程</text>
+  <text x="56" y="138" class="sans" font-size="10.3" fill="#8a7a92">read() 没数据就阻塞，线程只能等</text>
+
+  <!-- 行 1 -->
+  <rect x="56" y="156" width="96" height="34" rx="7" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="104" y="177" text-anchor="middle" class="mono" font-size="10.5" fill="#675473">连接 1</text>
+  <line x1="154" y1="173" x2="172" y2="173" stroke="#a48bb0" stroke-width="1.4" marker-end="url(#ar)"/>
+  <rect x="176" y="156" width="272" height="34" rx="7" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="192" y="177" class="sans" font-size="10.8" fill="#4a4152">线程 1 · read() 阻塞，睡着</text>
+
+  <!-- 行 2 -->
+  <rect x="56" y="200" width="96" height="34" rx="7" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="104" y="221" text-anchor="middle" class="mono" font-size="10.5" fill="#675473">连接 2</text>
+  <line x1="154" y1="217" x2="172" y2="217" stroke="#a48bb0" stroke-width="1.4" marker-end="url(#ar)"/>
+  <rect x="176" y="200" width="272" height="34" rx="7" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="192" y="221" class="sans" font-size="10.8" fill="#4a4152">线程 2 · read() 阻塞，睡着</text>
+
+  <!-- 行 3：正在处理 -->
+  <rect x="56" y="244" width="96" height="34" rx="7" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="104" y="265" text-anchor="middle" class="mono" font-size="10.5" fill="#675473">连接 3</text>
+  <line x1="154" y1="261" x2="172" y2="261" stroke="#a48bb0" stroke-width="1.4" marker-end="url(#ar)"/>
+  <rect x="176" y="244" width="272" height="34" rx="7" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.3"/>
+  <text x="192" y="265" class="sans" font-size="10.8" font-weight="700" fill="#8a5a2b">线程 3 · 正在处理命令</text>
+
+  <!-- 行 4 -->
+  <rect x="56" y="288" width="96" height="34" rx="7" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="104" y="309" text-anchor="middle" class="mono" font-size="10.5" fill="#675473">连接 N</text>
+  <line x1="154" y1="305" x2="172" y2="305" stroke="#a48bb0" stroke-width="1.4" marker-end="url(#ar)"/>
+  <rect x="176" y="288" width="272" height="34" rx="7" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="192" y="309" class="sans" font-size="10.8" fill="#4a4152">线程 N · read() 阻塞，睡着</text>
+
+  <text x="56" y="358" class="sans" font-size="10.8" fill="#4a4152">N 个连接 = N 个线程：每个线程有栈、要调度、</text>
+  <text x="56" y="378" class="sans" font-size="10.8" fill="#4a4152">要切换；连接大多数时间无事可做，线程都耗在等上。</text>
+  <text x="56" y="406" class="sans" font-size="10.8" fill="#4a4152">线程越多，内存和切换的开销越贵。</text>
+  <text x="56" y="440" class="sans" font-size="10.3" fill="#8a7a92">想服务 1 万个空闲连接，也要养 1 万个线程。</text>
+
+  <!-- 右面板 -->
+  <rect x="492" y="88" width="432" height="398" rx="14" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="512" y="118" class="serif" font-size="15" font-weight="700" fill="#302b38">epoll + 事件循环：一个线程</text>
+  <text x="512" y="138" class="sans" font-size="10.3" fill="#8a7a92">epoll_wait 只返回就绪的 fd，主线程逐个处理</text>
+
+  <!-- A 行 -->
+  <rect x="512" y="156" width="150" height="52" rx="9" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.3"/>
+  <text x="526" y="178" class="sans" font-size="11" font-weight="700" fill="#675473">几万个 socket</text>
+  <text x="526" y="196" class="sans" font-size="10" fill="#4a4152">fd 都注册进 epoll</text>
+  <line x1="666" y1="182" x2="684" y2="182" stroke="#302b38" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <rect x="690" y="156" width="214" height="52" rx="9" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="704" y="178" class="mono" font-size="10.5" fill="#302b38">epoll_ctl 注册（一次）</text>
+  <text x="704" y="196" class="mono" font-size="10.5" fill="#302b38">epoll_wait 等就绪</text>
+
+  <line x1="797" y1="210" x2="797" y2="218" stroke="#302b38" stroke-width="1.4" marker-end="url(#ar2)"/>
+
+  <!-- B 行 -->
+  <rect x="512" y="222" width="392" height="40" rx="9" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.3"/>
+  <text x="708" y="247" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#8a5a2b">只返回就绪的那几个：[连接 2, 连接 5]</text>
+
+  <line x1="708" y1="264" x2="708" y2="272" stroke="#302b38" stroke-width="1.4" marker-end="url(#ar2)"/>
+
+  <!-- C 行：主线程 -->
+  <rect x="512" y="276" width="392" height="88" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+  <text x="528" y="300" class="sans" font-size="12" font-weight="700" fill="#675473">主线程（只有这一条）</text>
+  <text x="528" y="322" class="mono" font-size="10.5" fill="#302b38">读 socket → 解析 RESP → 执行 → 写回</text>
+  <text x="528" y="344" class="sans" font-size="10" fill="#8a7a92">没事件就睡在 epoll_wait 上，不占 CPU</text>
+
+  <text x="512" y="392" class="sans" font-size="10.8" fill="#4a4152">一个线程就够：不为任何一个连接空等；</text>
+  <text x="512" y="413" class="sans" font-size="10.8" fill="#4a4152">有事件才处理，一次处理一个就绪连接。</text>
+  <text x="512" y="441" class="sans" font-size="10.8" fill="#b5544b">代价：前面一条慢命令，会堵住后面所有就绪连接。</text>
+
+  <!-- 底部条 -->
+  <rect x="36" y="500" width="888" height="62" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="480" y="525" text-anchor="middle" class="sans" font-size="10.8" fill="#4a4152">ae 事件库按平台选实现：Linux epoll · macOS kqueue · Solaris evport · 兜底 select</text>
+  <text x="480" y="546" text-anchor="middle" class="sans" font-size="10.3" fill="#8a7a92">官方压测：60,000+ 连接下仍维持 50,000 请求/秒；但连接不是越多越快，30,000 连接约为 100 连接时的一半</text>
+</svg>

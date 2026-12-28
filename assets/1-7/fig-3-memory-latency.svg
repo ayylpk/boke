@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="515" viewBox="0 0 960 515" role="img" aria-label="图 3 存储层次的延迟差：Redis 的读写停在内存这一层">
+  <title>图 3 存储层次的延迟差：Redis 的读写停在内存这一层</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="515" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="44" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">存储层次的延迟差：Redis 的读写停在内存这一层</text>
+  <text x="480" y="68" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">数量级参考：L1 缓存约 1 ns、内存约 100 ns、SSD 随机读约 100 µs、HDD 寻道约 10 ms</text>
+
+  <!-- 行 1：L1 -->
+  <text x="48" y="126" class="sans" font-size="13.5" font-weight="700" fill="#302b38">CPU L1 缓存</text>
+  <text x="48" y="145" class="sans" font-size="10" fill="#8a7a92">参考起点：离核心最近</text>
+  <rect x="330" y="108" width="46" height="42" rx="8" fill="#e8ddea" stroke="#d8c6da" stroke-width="1.3"/>
+  <text x="388" y="135" class="mono" font-size="13" font-weight="700" fill="#302b38">~1 ns</text>
+
+  <!-- 行 2：内存 -->
+  <text x="48" y="202" class="sans" font-size="13.5" font-weight="700" fill="#675473">内存 RAM</text>
+  <text x="48" y="221" class="sans" font-size="10" fill="#8a7a92">Redis 的 GET / SET 停在这一层</text>
+  <rect x="330" y="184" width="169" height="42" rx="8" fill="#a48bb0"/>
+  <text x="511" y="211" class="mono" font-size="13" font-weight="700" fill="#302b38">~100 ns</text>
+  <rect x="596" y="192" width="170" height="26" rx="6" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.2"/>
+  <text x="681" y="209" text-anchor="middle" class="sans" font-size="10.5" fill="#675473">Redis 的读写在这一层</text>
+
+  <!-- 行 3：SSD -->
+  <text x="48" y="278" class="sans" font-size="13.5" font-weight="700" fill="#302b38">SSD 随机读</text>
+  <text x="48" y="297" class="sans" font-size="10" fill="#8a7a92">持久化 / 重启加载 / AOF 重写才碰</text>
+  <rect x="330" y="260" width="353" height="42" rx="8" fill="#d8c6da"/>
+  <text x="695" y="287" class="mono" font-size="13" font-weight="700" fill="#302b38">~100 µs</text>
+
+  <!-- 行 4：HDD -->
+  <text x="48" y="354" class="sans" font-size="13.5" font-weight="700" fill="#302b38">机械硬盘寻道</text>
+  <text x="48" y="373" class="sans" font-size="10" fill="#8a7a92">不在 GET / SET 的路径上</text>
+  <rect x="330" y="336" width="476" height="42" rx="8" fill="#e5bfb9"/>
+  <text x="818" y="363" class="mono" font-size="13" font-weight="700" fill="#302b38">~10 ms</text>
+
+  <!-- 结论 -->
+  <rect x="36" y="404" width="888" height="86" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="54" y="432" class="sans" font-size="12.5" font-weight="700" fill="#302b38">一次 GET / SET 在内存这一层就结束，不产生磁盘 IO。</text>
+  <text x="54" y="458" class="sans" font-size="10.8" fill="#4a4152">磁盘只走旁路：RDB / AOF 落盘、AOF fsync、重启恢复、AOF 重写；fork 的写时复制会带来尾延迟，但那是持久化的账。</text>
+  <text x="54" y="478" class="sans" font-size="10" fill="#8a7a92">横条按对数刻度画，只表示量级差，不是精确比例。</text>
+</svg>

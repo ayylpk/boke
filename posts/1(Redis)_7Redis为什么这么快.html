@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Redis 为什么这么快：内存、数据结构、事件循环与单线程 · 栈边札记</title>
+  <meta name="description" content="Redis 的快常被概括成四条：内存、IO 多路复用、数据结构、单线程。这一篇按一次请求的路径重新归类：内存是地基，数据结构决定单条命令算多少，epoll 事件循环决定几万个连接怎么等，单线程决定谁来算、以及为什么不改成多线程；最后把 6.0 的 IO 线程、4.0 的后台线程、慢命令、RESP 和 pipeline 放回它们该在的位置——扩展与边界。">
+  <meta property="og:title" content="Redis 为什么这么快：内存、数据结构、事件循环与单线程">
+  <meta property="og:description" content="Redis 的快常被概括成四条：内存、IO 多路复用、数据结构、单线程。这一篇按一次请求的路径重新归类：内存是地基，数据结构决定单条命令算多少，epoll 事件循环决定几万个连接怎么等，单线程决定谁来算、以及为什么不改成多线程；最后把 6.0 的 IO 线程、4.0 的后台线程、慢命令、RESP 和 pipeline 放回它们该在的位置——扩展与边界。">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://www.sorasakihina.cn/posts/1(Redis)_7Redis%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E5%BF%AB.html">
+    <link rel="alternate" type="application/rss+xml" title="栈边札记" href="https://www.sorasakihina.cn/rss.xml">
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=9">
+  <script src="../assets/reader.js?v=4" defer></script>
+</head>
+<body>
+<header class="bar frame">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="../assets/mark.svg" alt="">栈边札记</a>
+  <nav aria-label="主导航"><a href="../knowledge.html" aria-current="page">知识库</a><a href="../articles.html" >搜索</a><a href="../about.html" >关于</a></nav>
+  <div class="tools"><button type="button" class="hina-watch" aria-label="日奈的便笺" title="日奈的便笺" aria-haspopup="dialog"><img src="../assets/hina-sigil.svg" alt=""></button><select class="season" aria-label="季节主题"><option value="auto">自动</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select><button class="icon mode" aria-label="切换深色模式"></button></div>
+</header>
+<main class="inner frame reader"><article class="article-page" data-category="redis">
+    <div class="crumb"><a href="../knowledge.html">知识库</a> / <a href="../category-stack.html">技术栈</a> / <a href="../category-redis.html">Redis</a>
+      <button class="article-seal" type="button" aria-haspopup="dialog" aria-label="日奈的便笺"><img src="../assets/hina.svg" alt=""></button>
+    </div>
+    <h1>Redis 为什么这么快：内存、数据结构、事件循环与单线程</h1>
+    <p class="lede">Redis 的快常被概括成四条：内存、IO 多路复用、数据结构、单线程。这一篇按一次请求的路径重新归类：内存是地基，数据结构决定单条命令算多少，epoll 事件循环决定几万个连接怎么等，单线程决定谁来算、以及为什么不改成多线程；最后把 6.0 的 IO 线程、4.0 的后台线程、慢命令、RESP 和 pipeline 放回它们该在的位置——扩展与边界。</p>
+    <div class="meta"><span class="article-category-chip">概念</span><span>进阶</span><time>2026-12-28</time><span>约 26 分钟</span><a href="../articles.html?tag=Redis">#Redis</a><a href="../articles.html?tag=%E5%8D%95%E7%BA%BF%E7%A8%8B">#单线程</a><a href="../articles.html?tag=IO%20%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8">#IO 多路复用</a><a href="../articles.html?tag=epoll">#epoll</a><a href="../articles.html?tag=%E5%86%85%E5%AD%98">#内存</a><a href="../articles.html?tag=%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84">#数据结构</a></div>
+    <div class="prose"><p>Redis 为什么快？最常见的答案有四个：<strong>基于内存</strong>、<strong>IO 多路复用</strong>、<strong>优秀的数据结构</strong>、<strong>单线程</strong>。</p>
+<p>这四句话听起来顺口，但经不起追问：单线程怎么能同时接住几万个连接？既然单线程够快，6.0 为什么又加了多线程？数据放内存里，MySQL 的 Buffer Pool 不也在内存里？单线程不用锁，那双线程各自改不同的 key 也不行吗？</p>
+<p>先把数据摆出来，再把这四个词放到各自该在的位置。</p>
+<p><a href="../assets/1-7/fig-1-benchmark.svg"><img src="../assets/1-7/fig-1-benchmark.svg" alt="图 1 官方 redis-benchmark 示例：单实例十万级 QPS，pipeline 到百万级，延迟亚毫秒"></a></p>
+<p>官方基准测试页给了几个量级的参照：<code>redis-benchmark -t set,lpush -n 100000 -q</code> 跑出 SET <strong>180,180 请求/秒</strong>（p50 0.143 ms）、LPUSH 188,323 请求/秒（p50 0.135 ms）；50 个并发连接、100 万次随机键 SET 的测试里，<strong>99.76% 的请求在 1 毫秒内返回</strong>，吞吐 72,145 请求/秒；一次打包 16 条命令的 pipeline 示例（文档注明是在一台 11 英寸 MacBook Air 上跑的）是 SET 153.6 万、GET 181.2 万请求/秒。还有一个常被忽略的数字：官方在 60,000 个连接下压过，实例仍能维持 50,000 请求/秒。</p>
+<section class="snippet"><header>bash<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-comment"># 100 万次 SET，50 个并发连接，10 万个随机键：72144.87 requests per second，99.76% &lt;= 1 ms</span>
+redis-benchmark <span class="hljs-attr">-t</span> <span class="hljs-built_in">set</span> <span class="hljs-attr">-r</span> 100000 <span class="hljs-attr">-n</span> 1000000
+
+<span class="hljs-comment"># 16 条命令打一次 pipeline：SET 153.6 万、GET 181.2 万 requests per second</span>
+redis-benchmark <span class="hljs-attr">-n</span> 1000000 <span class="hljs-attr">-t</span> <span class="hljs-built_in">set</span>,get <span class="hljs-attr">-P</span> 16 <span class="hljs-attr">-q</span>
+</code></pre></section><p>这些数字来自不同年代、不同硬件、不同参数的示例，只能看量级，不能当同一台机器的横评。它们说明两件事：单条命令的延迟在亚毫秒级，单实例的吞吐在十万级、加上 pipeline 到百万级。</p>
+<p>所以快也要拆成两个问题：一条命令为什么几微秒就算完（延迟），一台只有单核在干活的实例为什么能扛住这么多命令（吞吐）。下面按这两个问题把原因排开。</p>
+<p>排之前先交代归类，因为四个常见答案并不在同一层：</p>
+<table>
+<thead>
+<tr>
+<th>常见说法</th>
+<th>回答的问题</th>
+<th>放在哪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>内存</td>
+<td>数据放在哪、要不要读盘</td>
+<td>第一节，地基</td>
+</tr>
+<tr>
+<td>数据结构</td>
+<td>一条命令要算多少</td>
+<td>第二节，和内存分开</td>
+</tr>
+<tr>
+<td>IO 多路复用</td>
+<td>几万个连接怎么等</td>
+<td>第三节，和单线程分开</td>
+</tr>
+<tr>
+<td>单线程</td>
+<td>谁来算、为什么不多线程</td>
+<td>第四节，拆成红利和代价两问</td>
+</tr>
+<tr>
+<td>IO 线程等</td>
+<td>对单线程说法的修正</td>
+<td>第五节，扩展与边界</td>
+</tr>
+</tbody>
+</table>
+<p>内存是地基：它回答要不要等磁盘，单独一节。数据结构回答一条命令拿到 CPU 之后要算多少，和内存分开：内存决定等不等，结构决定算得快不快。IO 多路复用回答几万个连接怎么等，和单线程分开：多路复用管<strong>等</strong>，单线程管<strong>算</strong>，两者是配套，但不是同一件事。单线程回答谁来算、为什么不多开几条线程来算，拆成两个问题：单线程的红利，和为什么不改多线程。6.0 的多线程 IO、后台线程、慢命令、RESP 协议、pipeline 这些，不是并列的第五条原因，是对单线程这个说法的修正、对边界的界定和几个配角，放在第五节作扩展。</p>
+<p>再看一次请求的完整路径：客户端发来 GET，连接就绪，主线程被 epoll 唤醒，读 socket、解析 RESP、在内存里查数据结构、把结果写回 socket。后面四节沿着这条路径走，从下往上讲。</p>
+<p><a href="../assets/1-7/fig-2-request-path.svg"><img src="../assets/1-7/fig-2-request-path.svg" alt="图 2 一次 GET 请求的路径：四个原因各管哪一段"></a></p>
+<h2 id="part-1">一、内存：数据在内存里，不在磁盘上</h2>
+<h3>1、差了几个数量级</h3>
+<p>内存随机访问大约在 <strong>100 纳秒</strong>这个量级；SSD 的一次随机读要几十到上百微秒；机械硬盘寻道是毫秒到十毫秒级。三者之间差着 1000 倍、10 万倍。</p>
+<p>MySQL 执行一条 SELECT，即使索引命中，数据页不在 Buffer Pool 时也要读磁盘；Redis 的 GET / SET 就是内存里找到或改一个节点，命令路径上没有磁盘 IO。</p>
+<p>持久化不在读写路径上：RDB 是 fork 子进程定时拍快照，AOF 是把写命令追加进内存缓冲、按 <code>appendfsync</code> 策略刷盘，重启恢复、AOF 重写时才大量碰盘。所以这里说的数据在内存，指的就是正常读写。</p>
+<p><a href="../assets/1-7/fig-3-memory-latency.svg"><img src="../assets/1-7/fig-3-memory-latency.svg" alt="图 3 存储层次的延迟差：Redis 的读写停在内存这一层"></a></p>
+<h3>2、在内存里只是入场券</h3>
+<p>Memcached 也在内存里。同样是内存数据库，如果一次操作要遍历整个链表，或者所有线程抢一把全局锁，也快不起来。内存只解释了不用等磁盘，解释不了内存之上还能有多快——后面两节回答的就是这个：一条命令算多少（数据结构），多个连接怎么等、谁来算（事件循环与单线程）。</p>
+<h3>3、这条的边界</h3>
+<ul>
+<li><strong>容量上限</strong>：数据必须装得进内存；内存贵，所以有 <code>maxmemory</code> 和淘汰策略（第 4 篇讲过）。一台装不下就分片（第 6 篇）。</li>
+<li><strong>不能换页</strong>：内存被 swap 到磁盘，访问延迟从纳秒级掉到磁盘级，Redis 的延迟跟着掉。生产要关 swap，或把 <code>vm.swappiness</code> 调得很低。</li>
+<li><strong>持久化有代价</strong>：fork 时有写时复制、页表拷贝的开销，写入多时内存和带宽也会被吃；AOF fsync 抖动会带来尾延迟。但那是持久化路径的账，和读写命令走内存不矛盾。</li>
+</ul>
+<h2 id="part-2">二、数据结构：每条命令只做很少的事</h2>
+<p>内存把等磁盘的时间省掉了；一条命令拿到 CPU 之后还要花多久，取决于数据怎么存。</p>
+<h3>1、不是一个哈希表装下所有东西</h3>
+<p>Redis 有五种基本类型，每种值都有专门的底层编码，而且会按数据规模自动切换编码。几个关键设计：</p>
+<ul>
+<li><strong>字符串用 SDS</strong>（simple dynamic string）。头里存了 <code>len</code>，取长度 <strong>O(1)</strong>（C 字符串要一直扫到 <code>'\0'</code>，O(n)）；二进制安全，中间可以有 <code>'\0'</code>；扩容时预分配、缩短时懒释放，减少频繁 realloc。</li>
+<li><strong>键空间和大的 Hash 用字典</strong>（哈希表），平均 O(1) 查找。扩容/缩容走<strong>渐进式 rehash</strong>：同时保留 <code>ht[0]</code> 和 <code>ht[1]</code>，字典的增删查顺手搬迁一小批桶，serverCron 空闲时也帮着搬，把一次大搬家摊进后面的操作里，不在一瞬间卡住服务；rehash 期间查找要查两张表。</li>
+<li><strong>小集合用紧凑编码</strong>：7.0 起 Hash、ZSet 用 listpack，List 用 quicklist（双向链表，节点从 ziplist 换成了 listpack），纯整数的 Set 用 intset，7.2 起 Set 也加了 listpack 编码。元素少、单个值小时，用一块连续内存存，省掉每个元素的指针和哈希表开销；官方文档说这类特殊编码<strong>最多省 10 倍内存、平均省 5 倍</strong>，而且线性排布对 CPU 缓存更友好。</li>
+<li><strong>ZSet 是双结构</strong>：一个哈希表存 member → score（查分值 O(1)），一个跳表按 score 有序（范围查询、排名 O(log N)）。ZADD 要同时写两个结构，但 ZSCORE、ZRANGE、ZRANK 都快。</li>
+</ul>
+<p><a href="../assets/1-7/fig-4-encodings.svg"><img src="../assets/1-7/fig-4-encodings.svg" alt="图 4 小集合紧凑编码、超过阈值转哈希表或跳表，以及 ZSet 的双结构"></a></p>
+<p>阈值都写在 <code>redis.conf</code> 里，可查可调（7.x 默认值）：</p>
+<section class="snippet"><header>ini<button type="button">复制代码</button></header><pre tabindex="0"><code>hash-max-listpack-entries 512      <span class="hljs-comment"># Hash 元素超过 512 个，转哈希表</span>
+hash-max-listpack-value 64         <span class="hljs-comment"># 或单个值超过 64 字节</span>
+zset-max-listpack-entries 128      <span class="hljs-comment"># ZSet 元素超过 128 个，转跳表 + 哈希表</span>
+zset-max-listpack-value 64
+set-max-intset-entries 512         <span class="hljs-comment"># 纯整数 Set 超过 512 个，转哈希表</span>
+set-max-listpack-entries 128       <span class="hljs-comment"># 7.2 起：非整数小 Set 的 listpack 阈值</span>
+set-max-listpack-value 64
+</code></pre></section><p>超过阈值自动转到空间换时间的大编码，用一点内存换更稳定的 O(1) / O(log N)。</p>
+<p>要记住两个反面：</p>
+<ul>
+<li><strong>编码切换本身有成本</strong>：阈值配得过大，大集合的 listpack 查找会退化成线性扫描（O(N)）；转哈希表/跳表的那一下也会花时间。改默认值要压测。</li>
+<li><strong>不是所有命令都 O(1)</strong>：时间复杂度写在每条命令的文档里。<code>KEYS *</code>、<code>HGETALL</code>、<code>SMEMBERS</code>、<code>LRANGE 0 -1</code>、<code>SORT</code> 这类 O(N) 命令围着一个大 key 转，就是慢命令。</li>
+</ul>
+<h3>2、和 MySQL 的一次查找对比</h3>
+<p>MySQL 一条 SELECT：解析 SQL、优化器选计划、走 B+ 树（节点不在 Buffer Pool 就发磁盘 IO）、取行、拼结果。Redis 一条 GET：解析一条 RESP 命令、在字典里查一次键、取 SDS 值、按 RESP 写回。中间要做的步骤少了一个数量级。官方延迟文档的原话：Redis 的处理时间极短，在微秒范围内。</p>
+<h3>3、小结</h3>
+<p>数据结构决定单条命令的时间复杂度，也决定了它的上限。它让内存数据库在不用等磁盘的基础上再快一截；代价是这条线程只有一条，任何一条 O(N) 慢命令都会把后面所有人堵住。</p>
+<h2 id="part-3">三、IO 多路复用与事件循环：一个线程怎么接住几万个连接</h2>
+<p>前两节说的是算。请求先要经过网络到达进程，这一节说<strong>等</strong>，下一节说<strong>谁来算</strong>。</p>
+<h3>1、一连接一线程，贵在哪</h3>
+<p>阻塞 IO 的模型：线程调 <code>read()</code>，没数据就睡，直到客户端发来。想同时服务 1 万个连接，就要 1 万个线程来等。线程不是免费的：每个都有栈、要被内核调度、切换有成本。而连接在绝大多数时间里是无事可做的——花在等上的资源比花在算上的还多。</p>
+<h3>2、epoll 换了种等法</h3>
+<p>Linux 的 epoll 三件套：<code>epoll_create</code> 建实例；<code>epoll_ctl</code> 把要监听的 fd 注册进去，一次注册长期有效；<code>epoll_wait</code> 睡到有 fd 就绪，只返回就绪的那几个。</p>
+<p>对比 select / poll：每次调用都要把整个 fd 集合从用户态拷进内核，内核再挨个检查有没有事件，复杂度 O(连接数)；select 还受 <code>FD_SETSIZE</code>（常见 1024）限制。连接一多，光是每次把所有 fd 问一遍就不便宜。epoll 的开销只跟<strong>就绪的连接数</strong>有关，跟注册总数基本无关。</p>
+<h3>3、Redis 的事件循环</h3>
+<p>Redis 没有到处裸调 epoll，而是包了一层自己的事件库 <strong>ae</strong>。它按平台挑性能最好的多路复用实现：Solaris 用 evport，Linux 用 epoll，macOS 用 kqueue，都没有才退到 select——<code>ae.c</code> 里 include 的顺序就是按这个优先级写的。上层代码只跟 ae 打交道，换平台不用改逻辑。</p>
+<p>主循环的骨架（简化）：</p>
+<section class="snippet"><header>c<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">while</span> (!eventLoop-&gt;stop) {
+    n = aeApiPoll(timeout);              <span class="hljs-comment">// Linux 下就是 epoll_wait：睡到有事件或定时器到点</span>
+    <span class="hljs-keyword">for</span> (每个就绪的 fd) {
+        <span class="hljs-keyword">if</span> 可读: readQueryFromClient();  <span class="hljs-comment">// 读 socket → 解析 RESP → 把命令放进缓冲</span>
+        <span class="hljs-keyword">if</span> 可写: sendReplyToClient();    <span class="hljs-comment">// 把响应写回 socket</span>
+    }
+    processTimeEvents();                 <span class="hljs-comment">// serverCron、过期键辅助清理等定时任务</span>
+}
+</code></pre></section><p>真正执行命令的 <code>processCommand()</code> 就在可读事件的处理里：命令解析出来了就执行，生成响应，挂到写缓冲。</p>
+<p><a href="../assets/1-7/fig-5-event-loop.svg"><img src="../assets/1-7/fig-5-event-loop.svg" alt="图 5 同样是一万个连接：每连接一线程的阻塞模型 vs epoll + 单线程事件循环"></a></p>
+<h3>4、为什么这样能扛住</h3>
+<ul>
+<li><strong>没人能让主线程专门为自己阻塞</strong>：没有连接可读时，主线程在 <code>epoll_wait</code> 上睡；哪个就绪处理哪个。</li>
+<li><strong>每次处理很短</strong>：读、解析、查表、写回，都在微秒量级，一批处理完再回去等下一批。</li>
+<li><strong>官方数据</strong>：Redis 在超过 60,000 个连接下测过，仍维持 50,000 请求/秒；epoll/kqueue 事件循环有相当好的可扩展性。但也不是连接越多越快——同一个页面说，30,000 连接的实例吞吐大约只有 100 连接时的一半。</li>
+</ul>
+<p>代价也在这里：事件循环一次处理一个就绪连接。前面某个连接上的命令如果算了很久（大 key、KEYS、长 Lua），后面排队的就绪连接全部跟着等。单线程模型的优点和缺点，是同一个结构的两面。</p>
+<h2 id="part-4">四、单线程：为什么反而快，为什么不让它多线程</h2>
+<p>这一节最容易被讲反。先定死含义：Redis 的<strong>单线程</strong>指执行命令的主线程只有一条。6.0 起 socket 读写和协议解析可以交给 IO 线程，但命令执行还是这一条（第五节展开）；整个进程从来就不止一条线程。</p>
+<p>接下来是两个不同的问题：单线程为什么快？为什么不让多条线程并行执行命令？</p>
+<h3>1、单线程的红利</h3>
+<p><strong>（1）没有锁。</strong> 命令在同一条线程里一条接一条执行，共享的哈希表、跳表、quicklist 不需要为并发加锁，也没有 A 改到一半被 B 改了的问题。一条命令天然是原子的；Lua 脚本、MULTI/EXEC 的原子性也建立在这个前提上。</p>
+<p><strong>（2）没有线程上下文切换。</strong> 切换要保存和恢复寄存器、栈、程序计数器，还会打断 CPU 缓存和分支预测。一次切换是微秒级，一条内存命令也是微秒级，切一次的开销可能比干活本身还贵。单线程直接省掉这笔。</p>
+<p><strong>（3）CPU 缓存局部性好。</strong> 所有写都在一个核上，数据结构在 cache 里的排布不被别的线程刷掉，也没有多核同时写同一条缓存行的乒乓。</p>
+<p><strong>（4）实现简单。</strong> 没有锁和竞态，路径短、出错面小，作者也反复强调简单性。</p>
+<p><a href="../assets/1-7/fig-6-single-vs-multi.svg"><img src="../assets/1-7/fig-6-single-vs-multi.svg" alt="图 6 单线程时间轴 vs 多线程执行命令的时间轴：锁等待、上下文切换、缓存失效"></a></p>
+<h3>2、为什么不让多线程执行命令</h3>
+<p><strong>（1）瓶颈通常不在 CPU。</strong> 官方 FAQ 的原话：CPU 成为 Redis 瓶颈的情况并不常见，因为 Redis 通常受限于内存或网络；pipeline 下普通 Linux 机器每秒能传 100 万个请求，只要应用以 O(N) / O(log N) 命令为主，就不太可能把 CPU 吃满。antirez 在 2019 年那篇《An update about Redis developments in 2019》里说得更直白：很多 Redis 部署的瓶颈其实是网络或内存。</p>
+<p><strong>（2）切换的账算不过来。</strong> 每条命令只有几微秒，为它开线程、切线程也要几微秒，多线程赚到的那点并行时间，可能还不够付调度成本。</p>
+<p><strong>（3）锁的账更算不过来。</strong> 多线程并行改同一个哈希表、跳表、集合，就要加锁：全局锁让并行变回串行；细粒度锁意味着一堆加锁解锁、死锁风险，以及把每个命令的实现都改成并发安全。锁本身也要原子指令和内存屏障，一条命令的计算只有微秒级，经不起这个。antirez 的原话：Redis 的客户端不是隔离的，数据结构复杂，一个线程在做 LPUSH，就得服务另一个线程做 LPOP；收益很小，复杂度却增加很多。</p>
+<p><strong>（4）有些语义会变。</strong> 命令的原子性、Lua 执行期间不被打断、事务的隔离、阻塞命令的行为，都依赖同时只有一条线程在改数据这个前提。多线程要保留这些语义，代价极高。</p>
+<p><strong>（5）作者选的路是 share-nothing。</strong> antirez 说他想的是同一台机器上跑多个 Redis 实例、用 Cluster 分片来吃多核；官方 FAQ 给的方案一样：要最大化 CPU，就在同一台机器上多起几个实例当独立服务器用。多实例加分片让每个实例保持简单，这是取舍上的选择，不是做不出来。</p>
+<p>Memcached 能多线程，是因为它的数据模型极简单（内存哈希表加过期时间），锁的粒度小、冲突少；Redis 有五种类型、阻塞命令、Lua、事务、发布订阅，把同样的做法搬过来，锁和语义的成本完全不是一个量级。</p>
+<h3>3、那 6.0 为什么又加多线程</h3>
+<p>因为单线程保住了命令执行，但 <code>read()</code> / <code>write()</code> 这些系统调用和协议解析也是主线程在做。吞吐打到一定量级后，读写 socket 的时间会占满主线程，命令执行反倒不是大头。6.0 把读 socket、解析、写 socket 交给 IO 线程，命令执行仍然只在主线程串行做。这是下一节的第一个扩展点。</p>
+<h2 id="part-5">五、扩展与边界：Redis 并不只有一条线程</h2>
+<h3>1、IO 线程（6.0 起，默认关）</h3>
+<ul>
+<li><strong><code>io-threads</code></strong> 默认 <code>1</code>，只用主线程；设成大于 1 才启用 IO 线程，官方建议不超过 8 个，且小于核数。</li>
+<li><strong><code>io-threads-do-reads</code></strong> 默认 <code>no</code>：IO 线程默认只负责把响应写回 socket；设成 <code>yes</code> 才把读 socket 和协议解析也交给它们。</li>
+<li><strong>命令执行还是在主线程串行做</strong>：IO 线程不碰数据，慢命令也不会被并行掉。</li>
+<li><strong>收益</strong>：官方说读/写 socket 很贵，开启后某些负载的吞吐能提升到 2 倍；Redis 8.0 的里程碑版本 M03 重写了 IO 线程实现，官方文档说把 <code>io-threads</code> 设为 8、在多核 Intel 上吞吐提升 37%～112%（取决于命令）。</li>
+<li><strong>要不要开</strong>：核数少、瓶颈不在网络就别开，开了可能更慢；要开就用真实请求大小和连接分布压测，看 P99 和 CPU，别只看 QPS。</li>
+</ul>
+<h3>2、后台线程与子进程</h3>
+<ul>
+<li><strong>4.0 起有后台线程</strong>：UNLINK / lazy free 释放大 key 内存、AOF fsync、关闭文件这些慢活从主线程拿走。</li>
+<li><strong>RDB 保存、AOF 重写</strong>：fork 出子进程做；父进程继续服务，靠写时复制共享内存页。fork 本身、写时复制导致的页拷贝都会造成延迟毛刺。</li>
+<li><strong>所以单线程的准确范围是</strong>：执行命令这条路径。</li>
+</ul>
+<p><a href="../assets/1-7/fig-7-threads.svg"><img src="../assets/1-7/fig-7-threads.svg" alt="图 7 主线程、IO 线程、后台线程、fork 子进程各做什么"></a></p>
+<h3>3、单线程省下的复杂度，要用边界还回去</h3>
+<ul>
+<li><strong>慢命令堵所有人</strong>：<code>KEYS *</code>、对大 Hash 做 <code>HGETALL</code>、大 Set 的 <code>SMEMBERS</code>、长 Lua，都会让整个事件循环停下来；一条 100ms 的命令，期间所有连接都在等。工具：<code>SLOWLOG GET</code> 查慢日志、<code>LATENCY</code> 看延迟事件、<code>INFO commandstats</code> 看命令耗时；规范：禁用 <code>KEYS</code>，拆大 key，HGETALL 改 HSCAN 分批。</li>
+<li><strong>一个实例只用得上一个核左右</strong>：吞吐不够就多实例 / Cluster（第 6 篇），不是调大线程数。</li>
+<li><strong>持久化会引入尾延迟</strong>：fork 的写时复制、AOF fsync 抖动、透明大页（THP）都会。官方的延迟文档把关掉 THP 列在排查清单里。</li>
+<li><strong>瓶颈也会在网络</strong>：官方文档说 4 KB 的 value 打到 10 万 QPS 要约 3.2 Gbit/s 带宽，千兆网卡先撑不住。到这一步，讨论单线程快不快已经没有意义。</li>
+</ul>
+<h3>4、几个常被列进来的配角</h3>
+<ul>
+<li><strong>RESP 协议简单</strong>：请求是长度前缀的数组，bulk 数据按 <code>$&lt;长度&gt;</code> 一次读走，不用像 JSON 那样扫引号、处理转义。协议规范里写的三条设计标准就是：实现简单、解析快、人类可读。省的是解析 CPU。</li>
+<li><strong>pipeline</strong>：客户端一次发 16 条命令，省 15 次网络往返（RTT）；这是吞吐从 18 万到 153 万的主因，不是服务端算得更快。连接池同理。它不是服务端的多线程。</li>
+<li><strong>jemalloc</strong>：内存分配器，减少碎片、分配小对象快；对吞吐有贡献，但属于常数项。</li>
+<li><strong>C 语言实现</strong>：同样只是常数项，语言层面的优化解释不了数量级。</li>
+<li><strong>客户端缓存</strong>：如果数据就在应用进程里，连网络都省了——那不叫 Redis 快，叫不用 Redis。</li>
+</ul>
+<h2 id="part-6">六、串起来说一遍</h2>
+<p>把前五节收成一段话：Redis 快，分四层看，最后补一句边界。</p>
+<ul>
+<li><strong>内存</strong>：读写命令全程在内存里完成，内存随机访问 100 纳秒量级，SSD 和磁盘要慢几个数量级；RDB、AOF 只在持久化和重启时碰盘，不在 GET/SET 的路径上。</li>
+<li><strong>数据结构</strong>：每种类型按规模自动选编码，常用命令都是 O(1) 或 O(log N)：字符串是 SDS，取长度 O(1)；整个 key 空间一张哈希表，扩容用渐进式 rehash，不一次卡死；小集合用 listpack / intset，省内存、对 CPU 缓存友好；ZSet 是哈希表加跳表，查分值 O(1)，范围查询 O(log N) 加 M。反过来，O(N) 的慢命令会堵住所有请求，所以线上禁 KEYS、拆大 key。</li>
+<li><strong>IO 多路复用</strong>：Linux 上用 epoll，Redis 用 ae 事件库封装；epoll 只把就绪的连接返回，主线程不为任何一个连接阻塞，一个线程就能盯着几万个连接，官方在 6 万连接下仍测到 5 万 QPS。事件循环里每个就绪事件就是读 socket、解析、执行、写回，都是微秒级。</li>
+<li><strong>单线程</strong>：命令执行只有一条主线程，所以没有锁、没有上下文切换、缓存局部性好，一条命令天然原子。为什么不改成多线程执行命令：瓶颈通常不在 CPU，在内存和网络；命令太短，切换和加锁的成本可能比计算还贵；Redis 的数据结构复杂，LPUSH 的线程还得服务 LPOP 的线程，多线程要么全局锁、要么细锁，复杂度和 bug 风险都高。作者的选择是多实例加 Cluster 来用多核。</li>
+<li><strong>边界</strong>：6.0 起 socket 读、协议解析、写回可以交给 IO 线程（默认关），命令执行还是单线程；4.0 起有后台线程做 lazy free、AOF fsync，RDB 和 AOF 重写是 fork 子进程。所以单线程指的是命令执行。代价是慢命令会堵住所有人，这也是大 key 和 KEYS 在线上被当大忌的原因。</li>
+</ul>
+<p>说到底：<strong>单线程不是 Redis 快的原因</strong>，是它在命令足够短、瓶颈不在 CPU 这个前提下，为了少加锁、少切换、好维护做的一个取舍；这个取舍也决定了它的边界——一条慢命令能堵死整个实例。</p>
+<p>记一句：<strong>内存</strong>省掉等磁盘，<strong>数据结构</strong>省掉算的步骤，<strong>epoll</strong> 省掉等连接的线程，<strong>单线程</strong>省掉锁和切换；单线程的代价，是运维要替它盯住慢命令。</p>
+</div>
+    <nav class="pager" aria-label="继续阅读"><a href="../posts/1(Redis)_6Redis集群.html"><small>← 上一篇</small>Redis 集群：主从复制、哨兵与 Cluster 分片</a><a href="../articles.html">全部文章 →</a></nav>
+  </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">一、内存：数据在内存里，不在磁盘上</a><a href="#part-2">二、数据结构：每条命令只做很少的事</a><a href="#part-3">三、IO 多路复用与事件循环：一个线程怎么接住几万个连接</a><a href="#part-4">四、单线程：为什么反而快，为什么不让它多线程</a><a href="#part-5">五、扩展与边界：Redis 并不只有一条线程</a><a href="#part-6">六、串起来说一遍</a></details></main>
+<footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
+<dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">
+  <form method="dialog"><button class="hina-close" aria-label="关闭">×</button></form>
+  <img width="130" src="../assets/hina.svg" alt="空崎日奈">
+  <h2 id="greeting">辛苦了，老师。</h2><p>忙里也要记得喝口茶。剩下的代码，明天再一起慢慢看吧。</p><small>—— 空崎日奈</small>
+</dialog>
+
+</body>
+</html>

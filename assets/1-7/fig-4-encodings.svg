@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="570" viewBox="0 0 960 570" role="img" aria-label="图 4 小集合紧凑编码、超过阈值转哈希表或跳表，以及 ZSet 的双结构">
+  <title>图 4 小集合紧凑编码、超过阈值转哈希表或跳表，以及 ZSet 的双结构</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 z" fill="#a48bb0"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="570" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="44" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">按规模自动换编码：小集合用连续内存，超过阈值转哈希表 / 跳表</text>
+  <text x="480" y="68" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">阈值是 7.x 的默认值；String 始终是 SDS（len 字段，取长度 O(1)，二进制安全）</text>
+
+  <text x="48" y="104" class="sans" font-size="10.5" fill="#8a7a92">类型</text>
+  <text x="210" y="104" class="sans" font-size="10.5" fill="#8a7a92">阈值内：一块连续内存</text>
+  <text x="566" y="104" class="sans" font-size="10.5" fill="#8a7a92">超过阈值后：换大编码</text>
+
+  <!-- Hash -->
+  <text x="48" y="146" class="serif" font-size="16" font-weight="700" fill="#302b38">Hash</text>
+  <text x="48" y="166" class="sans" font-size="10" fill="#8a7a92">≤ 512 项且每个值 ≤ 64 B</text>
+  <rect x="210" y="118" width="250" height="70" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+  <text x="226" y="146" class="sans" font-size="12" font-weight="700" fill="#675473">listpack（7.0 起）</text>
+  <text x="226" y="168" class="sans" font-size="10.3" fill="#4a4152">键和值挨着放，省掉每个元素的指针</text>
+  <line x1="466" y1="153" x2="554" y2="153" stroke="#a48bb0" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="510" y="144" text-anchor="middle" class="sans" font-size="10" fill="#8a7a92">超过阈值</text>
+  <rect x="566" y="118" width="346" height="70" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="582" y="146" class="sans" font-size="12" font-weight="700" fill="#302b38">哈希表（dict）</text>
+  <text x="582" y="168" class="sans" font-size="10.3" fill="#4a4152">平均 O(1) 查找；扩容走渐进式 rehash</text>
+
+  <!-- Set -->
+  <text x="48" y="236" class="serif" font-size="16" font-weight="700" fill="#302b38">Set</text>
+  <text x="48" y="256" class="sans" font-size="10" fill="#8a7a92">纯整数 ≤ 512 个；7.2 起小数集 ≤ 128 项</text>
+  <rect x="210" y="208" width="250" height="70" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+  <text x="226" y="236" class="sans" font-size="12" font-weight="700" fill="#675473">intset / listpack</text>
+  <text x="226" y="258" class="sans" font-size="10.3" fill="#4a4152">整数用 intset；7.2 起小集合用 listpack</text>
+  <line x1="466" y1="243" x2="554" y2="243" stroke="#a48bb0" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="510" y="234" text-anchor="middle" class="sans" font-size="10" fill="#8a7a92">超过阈值</text>
+  <rect x="566" y="208" width="346" height="70" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="582" y="236" class="sans" font-size="12" font-weight="700" fill="#302b38">哈希表（dict）</text>
+  <text x="582" y="258" class="sans" font-size="10.3" fill="#4a4152">平均 O(1) 查找</text>
+
+  <!-- ZSet -->
+  <text x="48" y="326" class="serif" font-size="16" font-weight="700" fill="#302b38">ZSet</text>
+  <text x="48" y="346" class="sans" font-size="10" fill="#8a7a92">≤ 128 项且每个值 ≤ 64 B</text>
+  <rect x="210" y="298" width="250" height="70" rx="10" fill="#f4ecf5" stroke="#d8c6da" stroke-width="1.4"/>
+  <text x="226" y="326" class="sans" font-size="12" font-weight="700" fill="#675473">listpack</text>
+  <text x="226" y="348" class="sans" font-size="10.3" fill="#4a4152">member 和 score 连续存放</text>
+  <line x1="466" y1="333" x2="554" y2="333" stroke="#a48bb0" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="510" y="324" text-anchor="middle" class="sans" font-size="10" fill="#8a7a92">超过阈值</text>
+  <rect x="566" y="298" width="346" height="70" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="582" y="326" class="sans" font-size="12" font-weight="700" fill="#302b38">哈希表 + 跳表</text>
+  <text x="582" y="348" class="sans" font-size="10.3" fill="#4a4152">O(1) 查分值，O(log N) 范围查询与排名</text>
+
+  <!-- 底部两张说明 -->
+  <rect x="36" y="398" width="432" height="150" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="54" y="426" class="serif" font-size="14" font-weight="700" fill="#302b38">ZSet 为什么两个结构都留</text>
+  <text x="54" y="454" class="sans" font-size="10.8" fill="#4a4152">· 哈希表：member → score，ZSCORE O(1)</text>
+  <text x="54" y="476" class="sans" font-size="10.8" fill="#4a4152">· 跳表：按 score 有序，ZRANGE / ZRANK O(log N)</text>
+  <text x="54" y="498" class="sans" font-size="10.8" fill="#4a4152">· ZADD 同时写两边；元素少时只用 listpack</text>
+  <text x="54" y="528" class="sans" font-size="10" fill="#8a7a92">跳表实现比平衡树简单，范围查询天然好做</text>
+
+  <rect x="492" y="398" width="432" height="150" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="510" y="426" class="serif" font-size="14" font-weight="700" fill="#302b38">字典的渐进式 rehash</text>
+  <text x="510" y="454" class="sans" font-size="10.8" fill="#4a4152">· 扩容时 ht[0] 和 ht[1] 并存，查找两张表都看</text>
+  <text x="510" y="476" class="sans" font-size="10.8" fill="#4a4152">· 每次增删查顺手搬一小批桶，serverCron 空闲时也搬</text>
+  <text x="510" y="498" class="sans" font-size="10.8" fill="#4a4152">· 把一次大搬家摊平，不会因扩容卡住整条主线程</text>
+  <text x="510" y="528" class="sans" font-size="10" fill="#8a7a92">整个键空间的字典共用这套机制</text>
+</svg>
