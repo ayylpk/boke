@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="590" viewBox="0 0 960 590" role="img" aria-label="图 3 聚集索引与二级索引：叶子分别存整行和主键，查非索引列要回表，覆盖索引不回表">
+  <title>图 3 聚集索引、二级索引、回表与覆盖索引</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="590" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">聚集索引存整行，二级索引存主键：回表就是查两棵树</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">以 pokemon 表为例：id 是聚集索引，idx_type1_speed 是二级索引，9 行数据</text>
+
+  <!-- 左：聚集索引 -->
+  <rect x="32" y="88" width="430" height="240" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="52" y="114" class="serif" font-size="14" font-weight="700" fill="#302b38">聚集索引 PRIMARY（id）</text>
+  <text x="442" y="114" text-anchor="end" class="sans" font-size="9" fill="#b48c82">叶子 = 整行数据</text>
+  <line x1="52" y1="126" x2="442" y2="126" stroke="#eee5f0" stroke-width="1"/>
+
+  <rect x="52" y="138" width="390" height="102" rx="8" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="66" y="156" class="mono" font-size="8.5" fill="#b48c82">叶子页</text>
+  <text x="132" y="156" class="sans" font-size="8.5" fill="#b48c82">叶子 = 索引，也是数据页</text>
+  <text x="66" y="180" class="mono" font-size="8.5" fill="#b48c82">id</text>
+  <text x="112" y="180" class="mono" font-size="8.5" fill="#b48c82">name</text>
+  <text x="196" y="180" class="mono" font-size="8.5" fill="#b48c82">type1</text>
+  <text x="262" y="180" class="mono" font-size="8.5" fill="#b48c82">speed</text>
+  <text x="322" y="180" class="mono" font-size="8.5" fill="#b48c82">hp</text>
+  <text x="360" y="180" class="mono" font-size="8.5" fill="#b48c82">…</text>
+  <text x="66" y="204" class="mono" font-size="10" font-weight="700" fill="#302b38">25</text>
+  <text x="112" y="204" class="sans" font-size="10" font-weight="700" fill="#302b38">皮卡丘</text>
+  <text x="196" y="204" class="sans" font-size="10" fill="#302b38">电</text>
+  <text x="262" y="204" class="mono" font-size="10" font-weight="700" fill="#302b38">90</text>
+  <text x="322" y="204" class="mono" font-size="10" font-weight="700" fill="#302b38">35</text>
+  <text x="66" y="226" class="mono" font-size="10" font-weight="700" fill="#302b38">26</text>
+  <text x="112" y="226" class="sans" font-size="10" font-weight="700" fill="#302b38">雷丘</text>
+  <text x="196" y="226" class="sans" font-size="10" fill="#302b38">电</text>
+  <text x="262" y="226" class="mono" font-size="10" font-weight="700" fill="#302b38">110</text>
+  <text x="322" y="226" class="mono" font-size="10" font-weight="700" fill="#302b38">60</text>
+
+  <text x="52" y="268" class="sans" font-size="10" fill="#8a7a92">主键定位到叶子页，整行都在这一页里</text>
+  <text x="52" y="288" class="sans" font-size="10" fill="#8a7a92">一张表只有一个聚集索引，通常就是主键</text>
+
+  <!-- 右：二级索引 -->
+  <rect x="498" y="88" width="430" height="240" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="518" y="114" class="serif" font-size="14" font-weight="700" fill="#302b38">二级索引 idx_type1_speed</text>
+  <text x="908" y="114" text-anchor="end" class="sans" font-size="9" fill="#b48c82">叶子 = 索引列 + 主键</text>
+  <line x1="518" y1="126" x2="908" y2="126" stroke="#eee5f0" stroke-width="1"/>
+
+  <rect x="518" y="138" width="390" height="102" rx="8" fill="#f9f5fb" stroke="#bfaef0" stroke-width="1.5"/>
+  <text x="532" y="156" class="mono" font-size="8.5" fill="#b48c82">叶子页</text>
+  <text x="600" y="156" class="mono" font-size="8.5" fill="#b48c82">按 (type1, speed) 排序</text>
+
+  <rect x="690" y="164" width="48" height="74" rx="6" fill="#ffffff" stroke="#a48bb0" stroke-width="1.2"/>
+  <text x="714" y="180" text-anchor="middle" class="sans" font-size="8" fill="#b48c82">主键</text>
+
+  <text x="534" y="182" class="mono" font-size="8.5" fill="#b48c82">type1</text>
+  <text x="614" y="182" class="mono" font-size="8.5" fill="#b48c82">speed</text>
+  <text x="714" y="182" text-anchor="middle" class="mono" font-size="8.5" fill="#b48c82">id</text>
+
+  <text x="534" y="208" class="sans" font-size="10" font-weight="700" fill="#302b38">电</text>
+  <text x="614" y="208" class="mono" font-size="10" font-weight="700" fill="#302b38">90</text>
+  <text x="714" y="208" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#302b38">25</text>
+  <text x="534" y="230" class="sans" font-size="10" font-weight="700" fill="#302b38">电</text>
+  <text x="614" y="230" class="mono" font-size="10" font-weight="700" fill="#302b38">110</text>
+  <text x="714" y="230" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#302b38">26</text>
+
+  <text x="518" y="268" class="sans" font-size="10" fill="#8a7a92">叶子只存 type1、speed、id，没有 name 和 hp</text>
+  <text x="518" y="288" class="sans" font-size="10" fill="#8a7a92">拿到主键，再去聚集索引取整行，这一步叫回表</text>
+
+  <!-- 回表 -->
+  <rect x="32" y="344" width="896" height="92" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.3"/>
+  <text x="52" y="368" class="mono" font-size="9.5" fill="#675473">SELECT name, hp FROM pokemon WHERE type1 = '电';</text>
+  <text x="52" y="402" class="sans" font-size="10.5" fill="#302b38">① 二级索引定位电块 → 拿到 id 25、26</text>
+  <text x="312" y="402" class="sans" font-size="12" fill="#a48bb0">→</text>
+  <text x="350" y="402" class="sans" font-size="10.5" fill="#302b38">② 拿主键回聚集索引读整行</text>
+  <text x="618" y="402" class="sans" font-size="12" fill="#a48bb0">→</text>
+  <text x="662" y="402" class="sans" font-size="10.5" fill="#302b38">③ 取出 name、hp：皮卡丘 35、雷丘 60</text>
+  <text x="908" y="370" text-anchor="end" class="sans" font-size="9.5" fill="#8a5a2b">一次查询，两棵树</text>
+
+  <!-- 覆盖 -->
+  <rect x="32" y="448" width="896" height="92" rx="10" fill="#f3faf9" stroke="#a9d6d9" stroke-width="1.3"/>
+  <text x="52" y="472" class="mono" font-size="9.5" fill="#3f6f73">SELECT type1, speed FROM pokemon WHERE type1 = '电';</text>
+  <text x="52" y="506" class="sans" font-size="10.5" fill="#302b38">① 电块里两条：(电, 90, 25)、(电, 110, 26)</text>
+  <text x="380" y="506" class="sans" font-size="12" fill="#6aa5a9">→</text>
+  <text x="416" y="506" class="sans" font-size="10.5" fill="#302b38">② type1、speed 都在索引里，停在二级索引</text>
+  <text x="750" y="506" class="sans" font-size="10.5" fill="#302b38">返回 电 90、电 110</text>
+  <text x="908" y="474" text-anchor="end" class="sans" font-size="9.5" fill="#3f6f73">覆盖索引，不回表</text>
+
+  <text x="480" y="568" text-anchor="middle" class="sans" font-size="11" fill="#675473">回表 = 查两棵树；覆盖 = 一棵树走到底。二级索引叶子里的主键，就是通往聚集索引的那把钥匙</text>
+</svg>

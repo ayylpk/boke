@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="584" viewBox="0 0 960 584" role="img" aria-label="图 5 pokemon 表上的四条查询路径：全表扫描、覆盖索引、回表和主键直达，以及各自读了几页">
+  <title>图 5 pokemon 表上的四条查询路径</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="584" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">pokemon 上的四条查询路径：读哪棵树，读了几页</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">9 行数据挤在一页里，页数按这张小表算；行数到千万级，全表扫的页数会涨到约 62 万页</text>
+
+  <!-- 全表扫描 -->
+  <rect x="32" y="92" width="896" height="94" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="52" y="126" class="serif" font-size="13" font-weight="700" fill="#302b38">全表扫描</text>
+  <text x="52" y="148" class="sans" font-size="9.5" fill="#8a7a92">没有索引可用</text>
+  <text x="174" y="126" class="mono" font-size="9.5" fill="#675473">SELECT id, name FROM pokemon WHERE attack &gt;= 100</text>
+  <text x="174" y="150" class="sans" font-size="10" fill="#4a4152">数据页里按 id 排着，attack 逐行比 9 次，读出 5 行；attack 上没有索引</text>
+  <text x="908" y="126" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#302b38">1 页</text>
+  <text x="908" y="148" text-anchor="end" class="sans" font-size="9.5" fill="#8a7a92">数据页 1 个，比 9 次</text>
+
+  <!-- 覆盖索引 -->
+  <rect x="32" y="198" width="896" height="94" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="52" y="232" class="serif" font-size="13" font-weight="700" fill="#302b38">覆盖索引</text>
+  <text x="52" y="254" class="sans" font-size="9.5" fill="#8a7a92">要的列索引里全有</text>
+  <text x="174" y="232" class="mono" font-size="9.5" fill="#675473">SELECT type1, speed FROM pokemon WHERE type1 = '电'</text>
+  <text x="174" y="256" class="sans" font-size="10" fill="#4a4152">在 idx_type1_speed 的电块里读两条：(电, 90, 25)、(电, 110, 26)</text>
+  <text x="908" y="232" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#302b38">1 页</text>
+  <text x="908" y="254" text-anchor="end" class="sans" font-size="9.5" fill="#8a7a92">只读索引页，不回表</text>
+
+  <!-- 回表 -->
+  <rect x="32" y="304" width="896" height="94" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="52" y="338" class="serif" font-size="13" font-weight="700" fill="#8a5a2b">回表</text>
+  <text x="52" y="360" class="sans" font-size="9.5" fill="#8a7a92">要的列索引里没有</text>
+  <text x="174" y="338" class="mono" font-size="9.5" fill="#675473">SELECT name, hp FROM pokemon WHERE type1 = '电'</text>
+  <text x="174" y="362" class="sans" font-size="10" fill="#4a4152">先走 idx_type1_speed 拿 id 25、26，再回聚集索引按主键读整行</text>
+  <text x="908" y="338" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#8a5a2b">2 页</text>
+  <text x="908" y="360" text-anchor="end" class="sans" font-size="9.5" fill="#8a5a2b">索引页 1 + 数据页 1</text>
+
+  <!-- 主键直达 -->
+  <rect x="32" y="410" width="896" height="94" rx="10" fill="#f3faf9" stroke="#a9d6d9" stroke-width="1.5"/>
+  <text x="52" y="444" class="serif" font-size="13" font-weight="700" fill="#3f6f73">主键直达</text>
+  <text x="52" y="466" class="sans" font-size="9.5" fill="#8a7a92">走聚集索引</text>
+  <text x="174" y="444" class="mono" font-size="9.5" fill="#675473">SELECT * FROM pokemon WHERE id = 25</text>
+  <text x="174" y="468" class="sans" font-size="10" fill="#4a4152">从聚集索引的根页走到叶子页，叶子页里就是整行，不用回表</text>
+  <text x="908" y="444" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#3f6f73">1 页</text>
+  <text x="908" y="466" text-anchor="end" class="sans" font-size="9.5" fill="#3f6f73">只读聚集索引页</text>
+
+  <text x="480" y="548" text-anchor="middle" class="sans" font-size="11" fill="#675473">小表里全表扫只要 1 页，回表反而 2 页；表大了正好反过来：全表扫随行数线性涨，索引查找只随树高涨</text>
+</svg>
