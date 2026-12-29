@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" role="img" aria-label="图 1 全表扫描与走索引：左边按主键排的数据页逐行比对，右边按 attack 排序的目录直接定位">
+  <title>图 1 全表扫描与有序目录</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="580" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">同样找 attack ≥ 100：逐行比对，还是按目录直接定位</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">左边是按 id 排好的数据页，右边是给 attack 这一列按值排好的目录</text>
+
+  <!-- 左：全表扫描 -->
+  <rect x="32" y="92" width="430" height="428" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="52" y="122" class="serif" font-size="15" font-weight="700" fill="#302b38">没有索引：全表扫描</text>
+  <text x="52" y="143" class="sans" font-size="10" fill="#8a7a92">按 attack 找：没有索引，只能逐行比 9 行</text>
+  <line x1="52" y1="154" x2="442" y2="154" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="56" y="174" class="mono" font-size="9" fill="#b48c82">id</text>
+  <text x="104" y="174" class="mono" font-size="9" fill="#b48c82">name</text>
+  <text x="330" y="174" text-anchor="end" class="mono" font-size="9" fill="#b48c82">attack</text>
+  <text x="400" y="174" text-anchor="middle" class="mono" font-size="9" fill="#b48c82">判断</text>
+
+  <rect x="44" y="283" width="406" height="24" rx="5" fill="#fff8ec"/>
+  <rect x="44" y="309" width="406" height="24" rx="5" fill="#fff8ec"/>
+  <rect x="44" y="335" width="406" height="24" rx="5" fill="#fff8ec"/>
+  <rect x="44" y="361" width="406" height="24" rx="5" fill="#fff8ec"/>
+  <rect x="44" y="387" width="406" height="24" rx="5" fill="#fff8ec"/>
+
+  <text x="56" y="196" class="mono" font-size="9.5" fill="#8a7a92">1</text>
+  <text x="104" y="196" class="sans" font-size="11" fill="#4a4152">妙蛙种子</text>
+  <text x="330" y="196" text-anchor="end" class="mono" font-size="10.5" fill="#4a4152">49</text>
+  <text x="400" y="196" text-anchor="middle" class="sans" font-size="9" fill="#b0a3b8">跳过</text>
+
+  <text x="56" y="222" class="mono" font-size="9.5" fill="#8a7a92">6</text>
+  <text x="104" y="222" class="sans" font-size="11" fill="#4a4152">喷火龙</text>
+  <text x="330" y="222" text-anchor="end" class="mono" font-size="10.5" fill="#4a4152">84</text>
+  <text x="400" y="222" text-anchor="middle" class="sans" font-size="9" fill="#b0a3b8">跳过</text>
+
+  <text x="56" y="248" class="mono" font-size="9.5" fill="#8a7a92">25</text>
+  <text x="104" y="248" class="sans" font-size="11" fill="#4a4152">皮卡丘</text>
+  <text x="330" y="248" text-anchor="end" class="mono" font-size="10.5" fill="#4a4152">55</text>
+  <text x="400" y="248" text-anchor="middle" class="sans" font-size="9" fill="#b0a3b8">跳过</text>
+
+  <text x="56" y="274" class="mono" font-size="9.5" fill="#8a7a92">26</text>
+  <text x="104" y="274" class="sans" font-size="11" fill="#4a4152">雷丘</text>
+  <text x="330" y="274" text-anchor="end" class="mono" font-size="10.5" fill="#4a4152">90</text>
+  <text x="400" y="274" text-anchor="middle" class="sans" font-size="9" fill="#b0a3b8">跳过</text>
+
+  <text x="56" y="300" class="mono" font-size="9.5" fill="#8a7a92">59</text>
+  <text x="104" y="300" class="sans" font-size="11" fill="#302b38">风速狗</text>
+  <text x="330" y="300" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#302b38">110</text>
+  <text x="400" y="300" text-anchor="middle" class="sans" font-size="9" fill="#8a5a2b">命中</text>
+
+  <text x="56" y="326" class="mono" font-size="9.5" fill="#8a7a92">130</text>
+  <text x="104" y="326" class="sans" font-size="11" fill="#302b38">暴鲤龙</text>
+  <text x="330" y="326" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#302b38">125</text>
+  <text x="400" y="326" text-anchor="middle" class="sans" font-size="9" fill="#8a5a2b">命中</text>
+
+  <text x="56" y="352" class="mono" font-size="9.5" fill="#8a7a92">143</text>
+  <text x="104" y="352" class="sans" font-size="11" fill="#302b38">卡比兽</text>
+  <text x="330" y="352" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#302b38">110</text>
+  <text x="400" y="352" text-anchor="middle" class="sans" font-size="9" fill="#8a5a2b">命中</text>
+
+  <text x="56" y="378" class="mono" font-size="9.5" fill="#8a7a92">149</text>
+  <text x="104" y="378" class="sans" font-size="11" fill="#302b38">快龙</text>
+  <text x="330" y="378" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#302b38">134</text>
+  <text x="400" y="378" text-anchor="middle" class="sans" font-size="9" fill="#8a5a2b">命中</text>
+
+  <text x="56" y="404" class="mono" font-size="9.5" fill="#8a7a92">150</text>
+  <text x="104" y="404" class="sans" font-size="11" fill="#302b38">超梦</text>
+  <text x="330" y="404" text-anchor="end" class="mono" font-size="10.5" font-weight="700" fill="#302b38">110</text>
+  <text x="400" y="404" text-anchor="middle" class="sans" font-size="9" fill="#8a5a2b">命中</text>
+
+  <line x1="52" y1="424" x2="442" y2="424" stroke="#eee5f0" stroke-width="1"/>
+  <text x="52" y="448" class="sans" font-size="10" fill="#8a7a92">9 行逐一比较 attack，最后得到 5 行</text>
+  <text x="52" y="468" class="sans" font-size="10" fill="#8a7a92">9 行全挤在一页里，读 1 个数据页，比 9 次</text>
+
+  <!-- 右：有序目录 -->
+  <rect x="498" y="92" width="430" height="428" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="518" y="122" class="serif" font-size="15" font-weight="700" fill="#302b38">有索引：按 attack 排好的目录</text>
+  <text x="518" y="143" class="sans" font-size="10" fill="#8a7a92">每个值后面跟着它所在的行（主键 id）</text>
+  <line x1="518" y1="154" x2="908" y2="154" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="530" y="174" class="mono" font-size="9" fill="#b48c82">attack</text>
+  <text x="636" y="174" class="mono" font-size="9" fill="#b48c82">id</text>
+  <text x="694" y="174" class="mono" font-size="9" fill="#b48c82">name</text>
+
+  <rect x="510" y="284" width="230" height="138" rx="8" fill="#fff8ec"/>
+
+  <text x="530" y="196" class="mono" font-size="10.5" fill="#4a4152">49</text>
+  <text x="606" y="196" class="mono" font-size="9" fill="#a48bb0">→</text>
+  <text x="636" y="196" class="mono" font-size="9.5" fill="#8a7a92">1</text>
+  <text x="694" y="196" class="sans" font-size="10.5" fill="#4a4152">妙蛙种子</text>
+
+  <text x="530" y="222" class="mono" font-size="10.5" fill="#4a4152">55</text>
+  <text x="606" y="222" class="mono" font-size="9" fill="#a48bb0">→</text>
+  <text x="636" y="222" class="mono" font-size="9.5" fill="#8a7a92">25</text>
+  <text x="694" y="222" class="sans" font-size="10.5" fill="#4a4152">皮卡丘</text>
+
+  <text x="530" y="248" class="mono" font-size="10.5" fill="#4a4152">84</text>
+  <text x="606" y="248" class="mono" font-size="9" fill="#a48bb0">→</text>
+  <text x="636" y="248" class="mono" font-size="9.5" fill="#8a7a92">6</text>
+  <text x="694" y="248" class="sans" font-size="10.5" fill="#4a4152">喷火龙</text>
+
+  <text x="530" y="274" class="mono" font-size="10.5" fill="#4a4152">90</text>
+  <text x="606" y="274" class="mono" font-size="9" fill="#a48bb0">→</text>
+  <text x="636" y="274" class="mono" font-size="9.5" fill="#8a7a92">26</text>
+  <text x="694" y="274" class="sans" font-size="10.5" fill="#4a4152">雷丘</text>
+
+  <line x1="522" y1="284" x2="766" y2="284" stroke="#e7c39f" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <text x="530" y="300" class="mono" font-size="10.5" font-weight="700" fill="#302b38">110</text>
+  <text x="606" y="300" class="mono" font-size="9" fill="#b48c82">→</text>
+  <text x="636" y="300" class="mono" font-size="9.5" fill="#8a7a92">59</text>
+  <text x="694" y="300" class="sans" font-size="10.5" fill="#302b38">风速狗</text>
+
+  <text x="530" y="326" class="mono" font-size="10.5" font-weight="700" fill="#302b38">110</text>
+  <text x="606" y="326" class="mono" font-size="9" fill="#b48c82">→</text>
+  <text x="636" y="326" class="mono" font-size="9.5" fill="#8a7a92">143</text>
+  <text x="694" y="326" class="sans" font-size="10.5" fill="#302b38">卡比兽</text>
+
+  <text x="530" y="352" class="mono" font-size="10.5" font-weight="700" fill="#302b38">110</text>
+  <text x="606" y="352" class="mono" font-size="9" fill="#b48c82">→</text>
+  <text x="636" y="352" class="mono" font-size="9.5" fill="#8a7a92">150</text>
+  <text x="694" y="352" class="sans" font-size="10.5" fill="#302b38">超梦</text>
+
+  <text x="530" y="378" class="mono" font-size="10.5" font-weight="700" fill="#302b38">125</text>
+  <text x="606" y="378" class="mono" font-size="9" fill="#b48c82">→</text>
+  <text x="636" y="378" class="mono" font-size="9.5" fill="#8a7a92">130</text>
+  <text x="694" y="378" class="sans" font-size="10.5" fill="#302b38">暴鲤龙</text>
+
+  <text x="530" y="404" class="mono" font-size="10.5" font-weight="700" fill="#302b38">134</text>
+  <text x="606" y="404" class="mono" font-size="9" fill="#b48c82">→</text>
+  <text x="636" y="404" class="mono" font-size="9.5" fill="#8a7a92">149</text>
+  <text x="694" y="404" class="sans" font-size="10.5" fill="#302b38">快龙</text>
+
+  <line x1="770" y1="290" x2="770" y2="412" stroke="#a48bb0" stroke-width="1.5"/>
+  <line x1="770" y1="290" x2="762" y2="290" stroke="#a48bb0" stroke-width="1.5"/>
+  <line x1="770" y1="412" x2="762" y2="412" stroke="#a48bb0" stroke-width="1.5"/>
+  <text x="780" y="322" class="sans" font-size="9.5" fill="#8a5a2b">从 100 起</text>
+  <text x="780" y="342" class="sans" font-size="9.5" fill="#8a5a2b">连续 5 条</text>
+  <text x="780" y="362" class="sans" font-size="9.5" fill="#8a5a2b">直接读这段</text>
+  <text x="780" y="394" class="sans" font-size="9" fill="#8a7a92">其余 4 行</text>
+  <text x="780" y="410" class="sans" font-size="9" fill="#8a7a92">不用看</text>
+
+  <line x1="518" y1="432" x2="908" y2="432" stroke="#eee5f0" stroke-width="1"/>
+  <text x="518" y="454" class="sans" font-size="10" fill="#8a7a92">先二分定位到 100 的位置，再顺着读 5 条</text>
+  <text x="518" y="474" class="sans" font-size="10" fill="#8a7a92">49、55、84、90 这四条在 100 之前，不碰</text>
+
+  <text x="480" y="556" text-anchor="middle" class="sans" font-size="11" fill="#675473">同样 9 行数据：全表扫逐行比 9 次；索引先按 attack 排好序，定位到 100 之后只读连续的一段</text>
+</svg>

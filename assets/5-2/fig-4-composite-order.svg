@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="图 4 联合索引 type1、speed 的排序：先按 type1 分块，块内按 speed 升序，等值加范围命中连续区间">
+  <title>图 4 联合索引的排序规则与最左前缀</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="540" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">联合索引 (type1, speed)：先按 type1 分块，块内按 speed 升序</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">9 行数据在 idx_type1_speed 里的排列顺序；块的先后由 type1 的排序规则决定，这里只示意分组</text>
+
+  <!-- 块：一般 -->
+  <rect x="50" y="96" width="116" height="134" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="108" y="122" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#675473">一般</text>
+  <text x="64" y="154" class="mono" font-size="10" font-weight="700" fill="#302b38">30</text>
+  <text x="96" y="154" class="sans" font-size="9.5" fill="#4a4152">卡比兽</text>
+
+  <!-- 水 -->
+  <rect x="174" y="96" width="116" height="134" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="232" y="122" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#675473">水</text>
+  <text x="188" y="154" class="mono" font-size="10" font-weight="700" fill="#302b38">81</text>
+  <text x="220" y="154" class="sans" font-size="9.5" fill="#4a4152">暴鲤龙</text>
+
+  <!-- 火 -->
+  <rect x="298" y="96" width="116" height="134" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="356" y="122" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#675473">火</text>
+  <text x="312" y="154" class="mono" font-size="10" font-weight="700" fill="#302b38">95</text>
+  <text x="344" y="154" class="sans" font-size="9.5" fill="#4a4152">风速狗</text>
+  <text x="312" y="180" class="mono" font-size="10" font-weight="700" fill="#302b38">100</text>
+  <text x="344" y="180" class="sans" font-size="9.5" fill="#4a4152">喷火龙</text>
+
+  <!-- 龙 -->
+  <rect x="422" y="96" width="116" height="134" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="480" y="122" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#675473">龙</text>
+  <text x="436" y="154" class="mono" font-size="10" font-weight="700" fill="#302b38">80</text>
+  <text x="468" y="154" class="sans" font-size="9.5" fill="#4a4152">快龙</text>
+
+  <!-- 电 -->
+  <rect x="546" y="96" width="116" height="134" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.8"/>
+  <text x="604" y="122" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#8a5a2b">电</text>
+  <text x="560" y="154" class="mono" font-size="10" font-weight="700" fill="#302b38">90</text>
+  <text x="592" y="154" class="sans" font-size="9.5" fill="#4a4152">皮卡丘</text>
+  <text x="560" y="180" class="mono" font-size="10" font-weight="700" fill="#8a5a2b">110</text>
+  <text x="592" y="180" class="sans" font-size="9.5" fill="#8a5a2b">雷丘</text>
+  <rect x="556" y="164" width="98" height="24" rx="5" fill="none" stroke="#e7c39f" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+  <!-- 超能力 -->
+  <rect x="670" y="96" width="116" height="134" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="728" y="122" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#675473">超能力</text>
+  <text x="684" y="154" class="mono" font-size="10" font-weight="700" fill="#302b38">130</text>
+  <text x="716" y="154" class="sans" font-size="9.5" fill="#4a4152">超梦</text>
+
+  <!-- 草 -->
+  <rect x="794" y="96" width="116" height="134" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="852" y="122" text-anchor="middle" class="sans" font-size="12" font-weight="700" fill="#675473">草</text>
+  <text x="808" y="154" class="mono" font-size="10" font-weight="700" fill="#302b38">45</text>
+  <text x="840" y="154" class="sans" font-size="9.5" fill="#4a4152">妙蛙种子</text>
+
+  <text x="50" y="250" class="sans" font-size="9.5" fill="#8a7a92">每一块里的 speed 从小到大：块内有序，跨块不保证有序</text>
+
+  <!-- 例 1：等值 + 范围 -->
+  <rect x="32" y="266" width="896" height="90" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.3"/>
+  <text x="52" y="292" class="mono" font-size="9.5" fill="#675473">WHERE type1 = '电' AND speed &gt;= 100</text>
+  <text x="52" y="320" class="sans" font-size="10.5" fill="#302b38">① 按 type1 等值定位到 电 这一块（整块连续） → ② 块内 speed 有序，直接读到 110 这一条</text>
+  <text x="908" y="320" text-anchor="end" class="sans" font-size="10.5" font-weight="700" fill="#8a5a2b">命中：雷丘 110</text>
+  <text x="52" y="342" class="sans" font-size="9.5" fill="#8a7a92">等值列在前锁住块，范围列在后走区间</text>
+
+  <!-- 例 2：只用第二列 -->
+  <rect x="32" y="374" width="896" height="90" rx="10" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.3"/>
+  <text x="52" y="400" class="mono" font-size="9.5" fill="#675473">WHERE speed &gt;= 100</text>
+  <text x="52" y="428" class="sans" font-size="10.5" fill="#302b38">命中的 100（火）、110（电）、130（超能力）散在三个块里，要跳块读三段</text>
+  <text x="52" y="450" class="sans" font-size="9.5" fill="#8a7a92">只给第二列，索引整体仍按 type1 排，凑不出一个连续区间</text>
+
+  <text x="480" y="512" text-anchor="middle" class="sans" font-size="11" fill="#675473">联合索引按第一列分块、块内按第二列有序：最左前缀和等值在前范围在后，都是这条排序规则的推论</text>
+</svg>

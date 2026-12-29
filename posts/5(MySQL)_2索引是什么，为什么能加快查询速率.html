@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MySQL 索引：为什么给数据再排一份顺序，找起来就快了 · 栈边札记</title>
+  <meta name="description" content="索引是 InnoDB 为某一列额外维护的一棵有序 B+ 树，把逐行扫描变成按树查找。这篇从图鉴的两种查法讲起，算清全表扫描和走索引各读几页，讲 B+ 树的结构、聚集索引与二级索引的分工、回表与覆盖索引、联合索引的排序规则，最后在 pokemon 宝可梦表上把建、看、删索引和四条查询路径走一遍。">
+  <meta property="og:title" content="MySQL 索引：为什么给数据再排一份顺序，找起来就快了">
+  <meta property="og:description" content="索引是 InnoDB 为某一列额外维护的一棵有序 B+ 树，把逐行扫描变成按树查找。这篇从图鉴的两种查法讲起，算清全表扫描和走索引各读几页，讲 B+ 树的结构、聚集索引与二级索引的分工、回表与覆盖索引、联合索引的排序规则，最后在 pokemon 宝可梦表上把建、看、删索引和四条查询路径走一遍。">
+  <meta property="og:type" content="article">
+  <link rel="canonical" href="https://www.sorasakihina.cn/posts/5(MySQL)_2%E7%B4%A2%E5%BC%95%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E8%83%BD%E5%8A%A0%E5%BF%AB%E6%9F%A5%E8%AF%A2%E9%80%9F%E7%8E%87.html">
+    <link rel="alternate" type="application/rss+xml" title="栈边札记" href="https://www.sorasakihina.cn/rss.xml">
+  <link rel="icon" href="../assets/mark.svg">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css?v=9">
+  <script src="../assets/reader.js?v=4" defer></script>
+</head>
+<body>
+<header class="bar frame">
+  <a class="brand" href="../index.html"><img width="32" height="32" src="../assets/mark.svg" alt="">栈边札记</a>
+  <nav aria-label="主导航"><a href="../knowledge.html" aria-current="page">知识库</a><a href="../articles.html" >搜索</a><a href="../about.html" >关于</a></nav>
+  <div class="tools"><button type="button" class="hina-watch" aria-label="日奈的便笺" title="日奈的便笺" aria-haspopup="dialog"><img src="../assets/hina-sigil.svg" alt=""></button><select class="season" aria-label="季节主题"><option value="auto">自动</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select><button class="icon mode" aria-label="切换深色模式"></button></div>
+</header>
+<main class="inner frame reader"><article class="article-page" data-category="mysql">
+    <div class="crumb"><a href="../knowledge.html">知识库</a> / <a href="../category-stack.html">技术栈</a> / <a href="../category-mysql.html">MySQL</a>
+      <button class="article-seal" type="button" aria-haspopup="dialog" aria-label="日奈的便笺"><img src="../assets/hina.svg" alt=""></button>
+    </div>
+    <h1>MySQL 索引：为什么给数据再排一份顺序，找起来就快了</h1>
+    <p class="lede">索引是 InnoDB 为某一列额外维护的一棵有序 B+ 树，把逐行扫描变成按树查找。这篇从图鉴的两种查法讲起，算清全表扫描和走索引各读几页，讲 B+ 树的结构、聚集索引与二级索引的分工、回表与覆盖索引、联合索引的排序规则，最后在 pokemon 宝可梦表上把建、看、删索引和四条查询路径走一遍。</p>
+    <div class="meta"><span class="article-category-chip">概念</span><span>入门</span><time>2026-12-29</time><span>约 24 分钟</span><a href="../articles.html?tag=MySQL">#MySQL</a><a href="../articles.html?tag=%E7%B4%A2%E5%BC%95">#索引</a><a href="../articles.html?tag=B%2B%E6%A0%91">#B+树</a><a href="../articles.html?tag=InnoDB">#InnoDB</a><a href="../articles.html?tag=%E8%81%9A%E9%9B%86%E7%B4%A2%E5%BC%95">#聚集索引</a><a href="../articles.html?tag=%E5%9B%9E%E8%A1%A8">#回表</a></div>
+    <div class="prose"><p>翻开一本宝可梦图鉴，正文是按编号 001、004、006 这样的顺序排的。想知道 025 号是什么，翻到大概位置几眼就能看到；但如果只记得它叫皮卡丘、不记得编号，就只能从第一页开始一页页找，直到看见名字为止。数据库里的表也是这样：数据按主键顺序放着，按主键找很快，按别的列找就得逐行比对。索引就是为某一列额外排出来的那份目录，目录里每一条都写着这个值在哪一行。有了它，按名字找也能几眼翻到。</p>
+<h2 id="part-1">索引是什么</h2>
+<p>索引是 MySQL（准确说是 InnoDB 存储引擎）给表里某一列或某几列单独维护的一棵有序数据结构，InnoDB 用的是 B+ 树。它把逐行扫描变成按树查找，本质是用空间和写入成本换查询速度。</p>
+<p>机制并不神秘：表里的数据按主键顺序存在数据页里，换成别的列看，这一列的值是散在各处的。比如 <code>pokemon</code> 表按 <code>id</code> 排好以后，<code>attack</code> 一列是 49、84、55、90、110、125、110、134、110，想找 <code>attack</code> 大于等于 100 的行，只能把每一行都看一遍。索引则是针对 <code>attack</code> 这样的列再建一份目录，目录本身按这一列的值从小到大排好，每个值后面跟着它所在行的位置。查 <code>attack</code> 大于等于 100 时，先在目录里翻到 100 的位置，往后连续的几条就是结果，不用再看别的行。</p>
+<p>索引带来的三个收益：</p>
+<table>
+<thead>
+<tr>
+<th>收益</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>检索效率</td>
+<td>不用全表扫描，B+ 树三层就能在千万级数据里定位到一行</td>
+</tr>
+<tr>
+<td>排序成本</td>
+<td>索引本身按这一列排好序，<code>ORDER BY</code> 索引列可以直接顺着索引的顺序读，不用把结果全取出来再排一遍</td>
+</tr>
+<tr>
+<td>范围分组</td>
+<td>同一层叶子节点之间用双向链表相连，<code>BETWEEN</code>、大于、小于这类范围条件，<code>GROUP BY</code>、<code>DISTINCT</code> 这类按值归并的操作，都能顺着相邻的叶子页读</td>
+</tr>
+</tbody>
+</table>
+<p>世间难有两全事，索引也有代价：</p>
+<ol>
+<li><strong>占磁盘空间</strong>。每多一个索引就多一棵树，二级索引里每行还要存一份主键值；表越大、索引越多，多占的空间越可观。</li>
+<li><strong>写入变慢</strong>。<code>INSERT</code> 一行，要往这张表的每一棵索引树里各插一条；<code>UPDATE</code> 改到了索引列，等于把旧键删掉、把新键插进去；<code>DELETE</code> 同理。唯一索引插入时还要先确认没有重复值。</li>
+<li><strong>维护树要搬数据</strong>。往装满的页里插记录，会触发页分裂：申请一个新页，把一部分记录搬过去，父页里加一条指向新页的键；删得太多又可能触发页合并。索引越多，这类搬动越多。</li>
+<li><strong>索引太多还有选择成本</strong>。查询优化器要按自己估算的成本挑用哪棵索引，可选的索引一多，估算不准时反而可能挑到不合适的索引。</li>
+</ol>
+<p><a href="../assets/5-2/fig-1-fullscan-vs-index.svg"><img src="../assets/5-2/fig-1-fullscan-vs-index.svg" alt="图 1 全表扫描与走索引：左边是按主键排好的数据页，找某一列只能逐行比对；右边是给这一列建的有序目录，先定位再取行"></a></p>
+<h2 id="part-2">把找一行换算成读几页</h2>
+<p>说索引快，得先知道慢在哪里。InnoDB 读写磁盘以页为单位，默认一页 16KB；哪怕只要一行，也要把它所在的那一页读进来。上一篇讲过，表数据和索引都存在 <code>.ibd</code> 表空间文件里，也按页组织，Buffer Pool 缓存的是页而不是行。所以查询的成本可以粗略换算成读了多少页。</p>
+<p>假设一张 1000 万行的表，每行连描述文本在内平均 1KB，那么数据大约 10GB，按 16KB 一页算，约 62 万页。没有索引、条件列又没排过序时，只能把这 62 万页挨个读一遍，一行行比对。有了索引，故事就变了：</p>
+<p>非叶子页里只放键和指针，不放整行。假设主键是 8 字节的 <code>BIGINT</code>，指针 6 字节，一页去掉页头页尾大约能放 1170 个指针。叶子页放整行，一行 1KB，一页大约放 16 行。那么：</p>
+<ul>
+<li>树高 2 层：1170 × 16，大约 1.8 万行；</li>
+<li>树高 3 层：1170 × 1170 × 16，大约 2190 万行。</li>
+</ul>
+<p>也就是说，千万级的表，树高 3 层就装得下；更大的表，树高一般也就在 3 到 4 层之间。找一个主键，从根页开始，每层比一次键值、往一个孩子走，走到叶子页就拿到整行，一共经过三页。这还没算上另一个便宜：根页只有一页，被访问一次之后基本就留在内存的 Buffer Pool 里，第二层的页也常被缓存，真正落到磁盘上的读往往只剩叶子页那一页。</p>
+<p>页内也不是从第一条记录从头翻。一页 16KB、几百上千条记录，InnoDB 在页内还有一份页目录，把记录分成若干组，先二分找到组，再在组里顺序找几条。到了叶子层做范围查询，叶子页之间用双向链表相连，读完一页顺着指针去下一页，不用回到根再重新找。</p>
+<p>这一节顺带解释了为什么小表有时候不值得建索引：<code>pokemon</code> 只有 9 行，全部数据挤在一页里，全表扫只要读 1 页；走二级索引回表，要先读索引页、再读数据页，反而是 2 页。索引不是在任何表上都划算，这属于成本账，不是索引不管用。</p>
+<h2 id="part-3">B+ 树简略讲解</h2>
+<p>上面反复提到 B+ 树，这里先给一个能支撑后面理解的版本，详细的来龙去脉留到下一篇单独讲。</p>
+<p>B+ 树有三个关键特征：</p>
+<ol>
+<li><strong>非叶子节点只存键和指针，不存整行数据</strong>。一页能塞下更多指针，树就更矮，查找经过的页更少。</li>
+<li><strong>所有整行数据（或索引列加主键）都在叶子节点里，而且叶子节点在同一层</strong>。不管找哪一行，走的层数都一样，查找时间稳定。</li>
+<li><strong>叶子节点之间按顺序用双向链表相连</strong>。定位到起点后，顺着链表就能拿到后面连续的值，范围查询、排序、分组都受益。</li>
+</ol>
+<p>数据库可选的树不止一种。二叉树每个节点只分两路，1000 万行要 20 多层，每层读一页就是 20 多次 IO；哈希表按值算地址，等值查得快，但值之间没有顺序，范围查询和排序用不上；B 树把数据也放在非叶子节点里，一页能放的指针变少，树更高，叶子之间也不相连。B+ 树把这几样折中得比较平衡，细节下一篇再展开。</p>
+<p><a href="../assets/5-2/fig-2-bplus-tree.svg"><img src="../assets/5-2/fig-2-bplus-tree.svg" alt="图 2 B+ 树结构：非叶子只存键和指针，叶子存整行或主键并用双向链表相连，附三层容量的算式"></a></p>
+<h2 id="part-4">聚集索引与二级索引：回表的根源</h2>
+<p>InnoDB 里的索引分两种，区别在叶子节点里放什么。</p>
+<p><strong>聚集索引</strong>（也叫聚簇索引）的叶子节点直接放整行数据。表里的数据就是按聚集索引组织的，索引的叶子页既是索引也是数据页。一张表有且只有一个聚集索引，通常就是主键索引。按主键查，走到叶子页就拿到整行了。</p>
+<p><strong>二级索引</strong>（也叫非聚集索引、辅助索引）的叶子节点不放整行，放的是索引列的值加上这一行的主键值。一张表可以有多个二级索引。</p>
+<p>这里有个自然的问题：二级索引为什么不直接存一整行，或者存数据在磁盘上的地址？存整行等于每一棵索引都复制一遍表，空间和写入都翻倍；存地址则靠不住，行会被更新、页会分裂，数据的位置随时在变，地址跟着失效。主键是一行的身份证，改不了，存主键最稳。</p>
+<p><strong>回表</strong>由此而来：用二级索引查到电属性的行，索引里只有 <code>type1</code>、<code>speed</code> 和主键 <code>id</code>，想要 <code>name</code>、<code>hp</code> 还得拿着 <code>id</code> 回到聚集索引再查一次，相当于查了两棵树。如果 <code>SELECT</code> 要的列二级索引里全都有（索引列本身加上主键），就不需要回表，这种情形叫<strong>覆盖索引</strong>。比如查 <code>type1</code> 和 <code>speed</code>，直接用二级索引就够了；查 <code>name</code> 和 <code>hp</code>，就得每个 id 回表一次。</p>
+<p>聚集索引也不是自己挑的，InnoDB 按下面的顺序定：</p>
+<ol>
+<li>表上定义了 <code>PRIMARY KEY</code>，主键就是聚集索引。</li>
+<li>没有主键，用第一个所有列都声明为 <code>NOT NULL</code> 的 <code>UNIQUE</code> 索引。</li>
+<li>前两者都没有，InnoDB 会隐式建一个叫 <code>GEN_CLUST_INDEX</code> 的聚集索引，里面放一个 6 字节的 rowid，插入时单调递增。</li>
+</ol>
+<p>没有主键时用唯一索引顶替，听起来省事，但表的主键一旦变，整个表的数据顺序都要跟着重排，代价很大。所以建表时直接给个主键更省心。</p>
+<p>主键怎么选还有两个讲究，都和二级索引有关：</p>
+<ul>
+<li><strong>主键要短</strong>。每个二级索引的叶子节点里都要存一份主键值，主键越长，所有索引都跟着变大。用 <code>BIGINT</code> 做主键，每条二级索引记录多 8 字节；用 36 字符的 UUID 字符串做主键，每个索引都要跟着多出几十字节，查一条数据时页里能放的记录也更少。</li>
+<li><strong>主键最好按顺序增长</strong>。叶子页里的记录是按主键排的，插入的主键比当前最大值大时，新记录追加在最右一页就行；主键随机来，每插一行都要钻到树的中间，页容易分裂成半空页，数据和索引都变松。自增主键和按顺序编号的图鉴 id 顺着这个规律，UUID 则相反。这也解释了为什么 InnoDB 在没有主键时用的 rowid 是单调递增的。</li>
+</ul>
+<p><a href="../assets/5-2/fig-3-clustered-secondary.svg"><img src="../assets/5-2/fig-3-clustered-secondary.svg" alt="图 3 聚集索引与二级索引：左为聚集索引叶子存整行，右为二级索引叶子存索引列加主键；二级查到主键后回聚集索引取整行，覆盖索引则停在二级索引"></a></p>
+<h2 id="part-5">联合索引：一个索引怎么顶几个</h2>
+<p>把多个列放在同一个索引里，叫联合索引或者复合索引，比如 <code>(type1, speed)</code>。它的排序规则像电话簿：先按主属性排，主属性相同的行里再按 <code>speed</code> 从小到大排。关键结论都从这个排序规则里来。</p>
+<p>第一，<strong>查前面的列能用</strong>。<code>WHERE type1 = '电'</code> 时，所有 <code>type1</code> 为电的记录在索引里是连续的一片，直接翻到那里读出来，这就是常说的最左前缀：索引从第一列开始排，只给第一列能定位到连续块；给了第一列和第二列，就能在块里接着缩小。只给第二列 <code>speed</code> 就不好用：<code>speed</code> 的值是按主属性分组后才排的，超能力的 130、电的 110、火的 100 散在不同块里，想找 <code>speed</code> 大于 100 的行得跳着读好几段，比起全表扫没有优势。</p>
+<p>第二，<strong>等值条件放前面，范围条件放后面</strong>。<code>WHERE type1 = '电' AND speed &gt;= 100</code> 时，先用等值条件把范围锁到电那一块，<code>speed</code> 在块内本身有序，再顺着找到 100 以上的记录，一次连续读；反过来建成 <code>(speed, type1)</code>，<code>speed &gt;= 100</code> 虽然也能在索引里定位成一段连续区间，但这段里 <code>type1</code> 并不按顺序，等值条件没法再把范围缩窄，只能读出来逐条筛。范围条件之后的列，在索引里不再有序，用不上它继续定位。</p>
+<p>第三，<strong>一个联合索引能顶几个单列索引</strong>。建了 <code>(type1, speed)</code>，相当于同时有了一个只按 <code>type1</code> 定位的索引：只查 <code>type1</code> 时能顺着这个联合索引找到连续块，按 <code>type1</code> 排序也能顺着读。所以同一组列上的单列索引 <code>(type1)</code> 和联合索引 <code>(type1, speed)</code> 可以只留后者。但 <code>(speed)</code> 单独查的场景它替代不了，该不该拆开建，看查询里哪种条件用得多。</p>
+<p>第四，<strong>列不能无限加</strong>。MySQL 规定一个联合索引最多 16 列，列加得越多，每个叶子节点越大、页里放的记录越少，树也越高，维护的代价同样跟着涨。</p>
+<p><a href="../assets/5-2/fig-4-composite-order.svg"><img src="../assets/5-2/fig-4-composite-order.svg" alt="图 4 联合索引 (type1, speed) 的排序：先按 type1 分块，块内按 speed 升序；等值加范围命中连续区间，只按后面的列则要跳块"></a></p>
+<h2 id="part-6">索引不止 B+ 树</h2>
+<p>日常建的都是 B+ 树索引，但 MySQL 里能建的索引不止这一种。按底层结构分：</p>
+<table>
+<thead>
+<tr>
+<th>结构</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B+ 树</td>
+<td>InnoDB 和 MyISAM 的默认索引，等值、范围、排序、分组都能干，就是本文讲的主角</td>
+</tr>
+<tr>
+<td>哈希</td>
+<td>按哈希表实现，等值查询几乎一步到位，但哈希值没有顺序，不支持范围查询和排序。主要用在 MEMORY 引擎的表上；InnoDB 内部有自适应哈希，由引擎自己判断是否启用，不需要手动建</td>
+</tr>
+<tr>
+<td>全文</td>
+<td>解决文本里找词的问题，比如在 <code>description</code> 里搜 火焰。底层是倒排索引，记录每个词出现在哪些文档里，用 <code>MATCH()...AGAINST()</code> 查；<code>CHAR</code>、<code>VARCHAR</code>、<code>TEXT</code> 列可建，InnoDB 和 MyISAM 都支持。中文没有天然的空格分词，建索引时要指定 <code>WITH PARSER ngram</code> 用 ngram 解析器</td>
+</tr>
+<tr>
+<td>空间</td>
+<td>给 <code>GEOMETRY</code> 类型的位置数据建，底层是 R 树，适合找范围内的点、相交的面这类查询，列必须声明为 <code>NOT NULL</code>；InnoDB 和 MyISAM 都支持</td>
+</tr>
+</tbody>
+</table>
+<p>按用途和写法分，又有主键索引、唯一索引、普通索引、联合索引，以及只取列的前几个字符来建的前缀索引。用途上的这些叫法不改变底层结构：除了全文和空间，InnoDB 里它们都是 B+ 树，只是键的内容、是否唯一、有几列不一样。</p>
+<h2 id="part-7">建索引的七条原则</h2>
+<p>知道了结构，再谈建索引就有了依据：</p>
+<table>
+<thead>
+<tr>
+<th>原则</th>
+<th>原因 / 做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 大表高频</td>
+<td>数据量大且查询频繁的表才建。小表全表扫只要读一两页，走索引反而多读一页；写多读少的表建索引是纯负担，每次写入都要维护。经验上单表超过 10 万行，索引的收益才开始明显</td>
+</tr>
+<tr>
+<td>2 用到才建</td>
+<td>给 where、order by、group by 用到的列建。过滤、排序、分组正是索引能帮上忙的三类操作，别的列建了也没机会用</td>
+</tr>
+<tr>
+<td>3 区分度高</td>
+<td>选区分度高的列。区分度 = <code>count(distinct 列) / count(*)</code>，越接近 1 越好。身份证号、手机号接近 1；性别只有两三种取值；<code>legendary</code> 9 行里 8 个 0、1 个 1，区分度只有 2/9。查出来的结果占全表一大半时，顺着索引走一遍再回表，不一定比直接扫全表省事，优化器也就不会选它。想看区分度，建完索引用 <code>SHOW INDEX</code> 看 Cardinality（唯一值个数的估算值），或者自己用 <code>count(distinct)</code> 算</td>
+</tr>
+<tr>
+<td>4 前缀索引</td>
+<td>长字符串用前缀索引。对 <code>TEXT</code> 或很长的 <code>VARCHAR</code> 建索引，键太长会让树变高、占空间，只取前几个字符：<code>CREATE INDEX idx_desc ON pokemon (description(20))</code>。代价是前缀里分不出区别的值会被当成同一个键去回表核对，而且前缀索引不能用于覆盖索引（拿不到完整列值），也不能用于 <code>ORDER BY</code> 和 <code>GROUP BY</code>；前缀长度取到区分度接近整列即可。顺带一个硬限制：一页 16KB、行格式为 DYNAMIC 或 COMPRESSED 时，单个索引的键最长 3072 字节，utf8mb4 每个字符最多 4 字节，<code>VARCHAR(1000)</code> 整列建索引就是 4000 字节，会直接报键太长；旧的行格式 REDUNDANT 和 COMPACT 上限只有 767 字节</td>
+</tr>
+<tr>
+<td>5 联合索引</td>
+<td>用联合索引替代多个单列索引。一个联合索引能覆盖多种查询组合，也能顺便做覆盖索引，比建一串单列索引省空间、省维护；列顺序按等值在前、范围在后排，常用的列放前面</td>
+</tr>
+<tr>
+<td>6 控制数量</td>
+<td>控制索引数量，一般单表不超过 5 个，多了写入维护和优化器选择的成本都会上来。MySQL 的硬上限是一张表最多 64 个二级索引，但到不了那个数就该停手了</td>
+</tr>
+<tr>
+<td>7 尽量非空</td>
+<td>索引列尽量 <code>NOT NULL</code>，并给默认值。可空列在记录头里要占 NULL 位图：N 个可空列占 <code>CEILING(N/8)</code> 字节，一两位不算多，但 NULL 的语义麻烦：NULL 不等于任何值，连 <code>NULL = NULL</code> 都不成立；<code>COUNT(列)</code> 会跳过 NULL 行；排序时 NULL 排在最前面。字段本来不该空的，就用 <code>NOT NULL</code> 加默认值把它定死。早期 REDUNDANT 行格式里，NULL 会在记录目录里占 1 到 2 个字节，换到现在的 COMPACT 和 DYNAMIC 行格式才是位图的占法</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-8">在 pokemon 表上建、看、删索引</h2>
+<p>回到前面那张 <code>pokemon</code> 表。回顾一下它的索引现状：<code>id</code> 是主键，自带聚集索引；<code>name</code> 建表时写了 <code>UNIQUE</code>，InnoDB 自动给它建了一个唯一二级索引；其他列还没有索引。</p>
+<p>先看两个查询：一个按 <code>type1</code> 过滤、按 <code>speed</code> 查范围，一个按 <code>type1</code> 过滤、要读 <code>name</code> 和 <code>hp</code>。给第一种建联合索引，给 <code>description</code> 建个前缀索引：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">CREATE</span> INDEX idx_type1_speed <span class="hljs-keyword">ON</span> pokemon (type1, speed);
+<span class="hljs-keyword">CREATE</span> INDEX idx_desc <span class="hljs-keyword">ON</span> pokemon (description(<span class="hljs-number">20</span>));
+</code></pre></section><p>建索引有三种写法：建表时写在 <code>CREATE TABLE</code> 里、用 <code>CREATE INDEX ... ON 表名（列）</code>，或者 <code>ALTER TABLE 表名 ADD INDEX ...</code>，效果一样。看表上有哪些索引：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SHOW</span> INDEX <span class="hljs-keyword">FROM</span> pokemon;
+</code></pre></section><p>输出里每一行是索引的一列，重要的字段有这些：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Key_name</td>
+<td>索引名，主键的名字固定是 PRIMARY</td>
+</tr>
+<tr>
+<td>Seq_in_index</td>
+<td>这一列在索引里排第几，联合索引会有 1、2 两行</td>
+</tr>
+<tr>
+<td>Column_name</td>
+<td>索引列的名字</td>
+</tr>
+<tr>
+<td>Cardinality</td>
+<td>这一列不重复值的估算个数，区分度就看它</td>
+</tr>
+<tr>
+<td>Sub_part</td>
+<td>前缀索引取了前几个字符，整列索引则是 NULL</td>
+</tr>
+<tr>
+<td>Index_type</td>
+<td>索引结构，普通索引是 BTREE</td>
+</tr>
+<tr>
+<td>Collation</td>
+<td>A 表示升序，D 表示降序</td>
+</tr>
+</tbody>
+</table>
+<p>上面三条建索引语句执行后，<code>SHOW INDEX</code> 大致长这样（Cardinality 是估算值，数字以实际为准）：</p>
+<section class="snippet"><header>text<button type="button">复制代码</button></header><pre tabindex="0"><code>Key_name          Seq  Column_name  Cardinality  Sub_part  Index_type
+PRIMARY           1    id           9            NULL      BTREE
+name              1    name         9            NULL      BTREE
+idx_type1_speed   1    type1        7            NULL      BTREE
+idx_type1_speed   2    speed        9            NULL      BTREE
+idx_desc          1    description  9            20        BTREE
+</code></pre></section><p>删索引：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">DROP</span> INDEX idx_desc <span class="hljs-keyword">ON</span> pokemon;
+<span class="hljs-comment">-- 等价写法</span>
+<span class="hljs-keyword">ALTER TABLE</span> pokemon <span class="hljs-keyword">DROP</span> INDEX idx_desc;
+</code></pre></section><p>接下来对比查询路径。还是 9 行数据：</p>
+<p><strong>（1）没有索引可用，走全表扫描。</strong> 按 <code>attack</code> 找，<code>attack</code> 上没有索引：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> id, name <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">WHERE</span> attack <span class="hljs-operator">&gt;=</span> <span class="hljs-number">100</span>;
+</code></pre></section><p>数据页里按 id 排着，<code>attack</code> 是 49、84、55、90、110、125、110、134、110，逐行比对 9 行，读出风速狗、暴鲤龙、卡比兽、快龙、超梦 5 行。没有索引，只能把这一页从头看到尾。</p>
+<p><strong>（2）二级索引覆盖，不用回表。</strong> 查电属性的属性名和速度：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> type1, speed <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">WHERE</span> type1 <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;电&#x27;</span>;
+</code></pre></section><p><code>type1</code> 和 <code>speed</code> 都在 <code>idx_type1_speed</code> 里，索引里电属性有两条，<code>speed</code> 分别是 90 和 110，直接读出来，返回 电 90、电 110，不用再去聚集索引取整行。</p>
+<p><strong>（3）二级索引不覆盖，要回表。</strong> 同样查电属性，这次要 <code>name</code> 和 <code>hp</code>：</p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> name, hp <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">WHERE</span> type1 <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;电&#x27;</span>;
+</code></pre></section><p>走到 <code>idx_type1_speed</code> 的电属性块，拿到两行的主键 25 和 26；这两个索引记录里没有名字和血量，只能拿主键回到聚集索引再查两次，取到皮卡丘 35、雷丘 60。一次查询，两棵树。</p>
+<p><strong>（4）主键查询，直接走聚集索引：</strong></p>
+<section class="snippet"><header>sql<button type="button">复制代码</button></header><pre tabindex="0"><code><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> pokemon <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">25</span>;
+</code></pre></section><p>主键是 25，从聚集索引的根一路走到底，叶子页里就是整行数据，不用回表，查一棵树就够。</p>
+<p>把这四种情况放到 9 行的小表里算页数：全表扫读 1 个数据页；覆盖查读 1 个索引页；回表查要读 1 个索引页加 1 个数据页，共 2 页；主键查读 1 个聚集索引页。行数多起来以后，这个比例会倒过来：全表扫的页数随行数线性增长，索引查找只随树高增长。</p>
+<p><a href="../assets/5-2/fig-5-query-paths.svg"><img src="../assets/5-2/fig-5-query-paths.svg" alt="图 5 pokemon 表上的四条查询路径：全表扫描、覆盖索引、回表、主键直达，以及各自读了几页"></a></p>
+<p>最后给表补一条用不上的索引做对照：<code>legendary</code> 只有 0 和 1 两个值，9 行里 8 个 0、1 个 1，区分度只有 2/9，建了它查任意一个值都要回表取一半左右的行，不值得建。</p>
+<h2 id="part-9">总结</h2>
+<p>索引就是给某一列按顺序另抄一份目录，目录里带着主键指向整行；InnoDB 把这份目录做成 B+ 树，树越矮、页越少，查得越快。聚集索引的叶子是整行，二级索引的叶子是索引列加主键，所以二级索引查非索引列要多走一趟回表，而要把所有列都带上，就得靠联合索引、前缀索引这些结构去权衡空间和写入。下一篇单独讲 B+ 树，把它和二叉树、B 树、哈希表放在一起比，看这个结构为什么最适合磁盘。</p>
+</div>
+    <nav class="pager" aria-label="继续阅读"><a href="../posts/5(MySQL)_1SQL通用语法与分类.html"><small>← 上一篇</small>SQL 通用语法与分类：在宝可梦表上过一遍 DDL、DML、DQL、DCL</a><a href="../articles.html">全部文章 →</a></nav>
+  </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">索引是什么</a><a href="#part-2">把找一行换算成读几页</a><a href="#part-3">B+ 树简略讲解</a><a href="#part-4">聚集索引与二级索引：回表的根源</a><a href="#part-5">联合索引：一个索引怎么顶几个</a><a href="#part-6">索引不止 B+ 树</a><a href="#part-7">建索引的七条原则</a><a href="#part-8">在 pokemon 表上建、看、删索引</a><a href="#part-9">总结</a></details></main>
+<footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
+<dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">
+  <form method="dialog"><button class="hina-close" aria-label="关闭">×</button></form>
+  <img width="130" src="../assets/hina.svg" alt="空崎日奈">
+  <h2 id="greeting">辛苦了，老师。</h2><p>忙里也要记得喝口茶。剩下的代码，明天再一起慢慢看吧。</p><small>—— 空崎日奈</small>
+</dialog>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-label="图 2 B+ 树结构：非叶子只存键和指针，叶子存整行并用双向链表相连，三层约能放 2190 万行">
+  <title>图 2 B+ 树结构与三层容量估算</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a48bb0"/>
+    </marker>
+    <marker id="arwb" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M10 0 L0 5 L10 10 z" fill="#a48bb0"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="620" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">B+ 树：非叶子只管指路，数据全在叶子，叶子之间连着链表</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">以 pokemon 表的聚集索引（主键 id）为例，三层就能装下约 2190 万行</text>
+
+  <!-- 左：结构 -->
+  <rect x="32" y="92" width="560" height="470" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+
+  <text x="48" y="130" class="sans" font-size="9.5" fill="#8a7a92">第 1 层</text>
+  <text x="48" y="144" class="sans" font-size="9.5" fill="#8a7a92">根页</text>
+  <text x="434" y="140" class="sans" font-size="9.5" fill="#8a7a92">只有一页，读过后常驻 Buffer Pool</text>
+  <rect x="196" y="112" width="232" height="42" rx="8" fill="#f4eef7" stroke="#a48bb0" stroke-width="1.5"/>
+  <text x="312" y="138" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#675473">键：59</text>
+
+  <line x1="312" y1="154" x2="204" y2="226" stroke="#c9b7d1" stroke-width="1.5"/>
+  <line x1="312" y1="154" x2="420" y2="226" stroke="#c9b7d1" stroke-width="1.5"/>
+
+  <text x="48" y="234" class="sans" font-size="9.5" fill="#8a7a92">第 2 层</text>
+  <text x="48" y="248" class="sans" font-size="9.5" fill="#8a7a92">非叶子页</text>
+  <text x="48" y="262" class="sans" font-size="8.5" fill="#b48c82">只存键</text>
+  <text x="48" y="274" class="sans" font-size="8.5" fill="#b48c82">+ 指针</text>
+  <rect x="104" y="226" width="200" height="42" rx="8" fill="#ffffff" stroke="#a48bb0" stroke-width="1.5"/>
+  <text x="204" y="252" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#675473">键：6</text>
+  <rect x="320" y="226" width="200" height="42" rx="8" fill="#ffffff" stroke="#a48bb0" stroke-width="1.5"/>
+  <text x="420" y="252" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#675473">键：143</text>
+
+  <line x1="204" y1="268" x2="146" y2="342" stroke="#c9b7d1" stroke-width="1.5"/>
+  <line x1="204" y1="268" x2="252" y2="342" stroke="#c9b7d1" stroke-width="1.5"/>
+  <line x1="420" y1="268" x2="358" y2="342" stroke="#c9b7d1" stroke-width="1.5"/>
+  <line x1="420" y1="268" x2="464" y2="342" stroke="#c9b7d1" stroke-width="1.5"/>
+
+  <text x="48" y="348" class="sans" font-size="9.5" fill="#8a7a92">第 3 层</text>
+  <text x="48" y="362" class="sans" font-size="9.5" fill="#8a7a92">叶子页</text>
+  <text x="48" y="376" class="sans" font-size="8.5" fill="#b48c82">存整行</text>
+
+  <rect x="96" y="342" width="100" height="114" rx="8" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="104" y="360" class="mono" font-size="8.5" fill="#b48c82">叶子页</text>
+  <text x="104" y="382" class="mono" font-size="8" fill="#8a7a92">1</text>
+  <text x="122" y="382" class="sans" font-size="9" fill="#4a4152">妙蛙种子</text>
+  <text x="104" y="440" class="sans" font-size="8" fill="#8a7a92">整行数据</text>
+
+  <rect x="202" y="342" width="100" height="114" rx="8" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="210" y="360" class="mono" font-size="8.5" fill="#b48c82">叶子页</text>
+  <text x="210" y="382" class="mono" font-size="8" fill="#8a7a92">6</text>
+  <text x="228" y="382" class="sans" font-size="9" fill="#4a4152">喷火龙</text>
+  <text x="210" y="399" class="mono" font-size="8" fill="#8a7a92">25</text>
+  <text x="228" y="399" class="sans" font-size="9" fill="#4a4152">皮卡丘</text>
+  <text x="210" y="416" class="mono" font-size="8" fill="#8a7a92">26</text>
+  <text x="228" y="416" class="sans" font-size="9" fill="#4a4152">雷丘</text>
+
+  <rect x="308" y="342" width="100" height="114" rx="8" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="316" y="360" class="mono" font-size="8.5" fill="#b48c82">叶子页</text>
+  <text x="316" y="382" class="mono" font-size="8" fill="#8a7a92">59</text>
+  <text x="334" y="382" class="sans" font-size="9" fill="#4a4152">风速狗</text>
+  <text x="316" y="399" class="mono" font-size="8" fill="#8a7a92">130</text>
+  <text x="334" y="399" class="sans" font-size="9" fill="#4a4152">暴鲤龙</text>
+
+  <rect x="414" y="342" width="100" height="114" rx="8" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="422" y="360" class="mono" font-size="8.5" fill="#b48c82">叶子页</text>
+  <text x="422" y="382" class="mono" font-size="8" fill="#8a7a92">143</text>
+  <text x="440" y="382" class="sans" font-size="9" fill="#4a4152">卡比兽</text>
+  <text x="422" y="399" class="mono" font-size="8" fill="#8a7a92">149</text>
+  <text x="440" y="399" class="sans" font-size="9" fill="#4a4152">快龙</text>
+  <text x="422" y="416" class="mono" font-size="8" fill="#8a7a92">150</text>
+  <text x="440" y="416" class="sans" font-size="9" fill="#4a4152">超梦</text>
+
+  <line x1="146" y1="474" x2="464" y2="474" stroke="#a48bb0" stroke-width="1.5" marker-start="url(#arwb)" marker-end="url(#arw)"/>
+  <text x="305" y="492" text-anchor="middle" class="sans" font-size="9.5" fill="#8a5a2b">双向链表：同一层叶子页按顺序相连，范围查询顺着走</text>
+
+  <line x1="52" y1="506" x2="572" y2="506" stroke="#eee5f0" stroke-width="1"/>
+  <text x="52" y="528" class="sans" font-size="10" fill="#8a7a92">查找：每层比一次键值、走一个孩子，从根页到叶子页固定 3 次页访问</text>
+  <text x="52" y="546" class="sans" font-size="10" fill="#8a7a92">页内还有页目录，先二分到组，再在组里顺序找几条</text>
+
+  <!-- 右：容量算账 -->
+  <rect x="620" y="92" width="308" height="470" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="640" y="122" class="serif" font-size="14" font-weight="700" fill="#302b38">三层能放多少行</text>
+  <text x="640" y="142" class="sans" font-size="9.5" fill="#8a7a92">按一页 16KB、整行 1KB 估算</text>
+  <line x1="640" y1="152" x2="908" y2="152" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="640" y="180" class="sans" font-size="10.5" font-weight="700" fill="#302b38">一页 16KB</text>
+  <text x="640" y="198" class="sans" font-size="9.5" fill="#8a7a92">磁盘读写的最小单位</text>
+
+  <text x="640" y="228" class="sans" font-size="10.5" font-weight="700" fill="#302b38">非叶子页：键 + 指针</text>
+  <text x="640" y="246" class="mono" font-size="9" fill="#675473">8B + 6B = 14B → 约 1170 个</text>
+
+  <text x="640" y="276" class="sans" font-size="10.5" font-weight="700" fill="#302b38">叶子页：整行</text>
+  <text x="640" y="294" class="mono" font-size="9" fill="#675473">1 行 1KB → 约 16 行</text>
+
+  <line x1="640" y1="310" x2="908" y2="310" stroke="#eee5f0" stroke-width="1"/>
+
+  <text x="640" y="336" class="sans" font-size="10" fill="#4a4152">树高 2 层</text>
+  <text x="908" y="336" text-anchor="end" class="mono" font-size="9.5" fill="#302b38">1170 × 16 ≈ 1.8 万</text>
+  <text x="640" y="364" class="sans" font-size="10" fill="#4a4152">树高 3 层</text>
+  <text x="908" y="364" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#302b38">≈ 2190 万行</text>
+  <text x="640" y="392" class="sans" font-size="10" fill="#4a4152">树高 4 层</text>
+  <text x="908" y="392" text-anchor="end" class="mono" font-size="9.5" fill="#302b38">≈ 256 亿行</text>
+
+  <text x="640" y="420" class="sans" font-size="9" fill="#8a7a92">根页通常常驻内存，第二层也常被缓存，</text>
+  <text x="640" y="436" class="sans" font-size="9" fill="#8a7a92">真正落盘的读往往只剩叶子页。</text>
+
+  <rect x="636" y="456" width="276" height="86" rx="8" fill="#fff8ec"/>
+  <text x="774" y="484" text-anchor="middle" class="serif" font-size="13" font-weight="700" fill="#8a5a2b">找一行 ≈ 3 次页读</text>
+  <text x="774" y="506" text-anchor="middle" class="sans" font-size="9.5" fill="#8a5a2b">全表扫 1000 万行：约 62 万页</text>
+  <text x="774" y="525" text-anchor="middle" class="sans" font-size="9.5" fill="#8a5a2b">回表再加 1 次聚集索引页读</text>
+
+  <text x="480" y="594" text-anchor="middle" class="sans" font-size="11" fill="#675473">三条特征：非叶子只存键和指针 · 数据全在叶子且同层 · 叶子之间用双向链表相连</text>
+</svg>

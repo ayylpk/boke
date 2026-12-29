@@ -526,11 +526,11 @@ LIMIT <span class="hljs-number">3</span>;
 <span class="hljs-keyword">REVOKE</span> <span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">ON</span> pokemon_db.pokemon <span class="hljs-keyword">FROM</span> <span class="hljs-string">&#x27;pokedex_reader&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
 <span class="hljs-keyword">DROP</span> <span class="hljs-keyword">USER</span> <span class="hljs-string">&#x27;pokedex_reader&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
 </code></pre></section><p>创建、只给这一张表的查权限、看一眼、收回、删掉。主机名、库名、表名任意一处写错，授权都不会落到你想的那个对象上。</p>
-<h2 id="part-8">收住</h2>
+<h2 id="part-8">总结</h2>
 <p>这一篇的四类语句，正好是一张表从无到有：DDL 把库和表的形状定下来，DML 往里面放数据，DQL 把数据按条件和聚合取出来，DCL 决定哪个账号能碰它。语句骨架都在这里了，下一篇再往下钻一层，看查询为什么慢、索引是怎么把查找变快的。</p>
 </div>
-    <nav class="pager" aria-label="继续阅读"><a href="../posts/5(MySQL)_0MySQL是什么，由哪些部分组成.html"><small>← 上一篇</small>MySQL 是什么，由哪些部分组成？</a><a href="../articles.html">全部文章 →</a></nav>
-  </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">SQL 的通用语法</a><a href="#part-2">SQL 按作用分四类</a><a href="#part-3">数据类型：建表前先定每一列的类型</a><a href="#part-4">DDL：建库、建表、改表、删表</a><a href="#part-5">DML：往表里增、改、删</a><a href="#part-6">DQL：查询</a><a href="#part-7">DCL：用户与权限</a><a href="#part-8">收住</a></details></main>
+    <nav class="pager" aria-label="继续阅读"><a href="../posts/5(MySQL)_0MySQL是什么，由哪些部分组成.html"><small>← 上一篇</small>MySQL 是什么，由哪些部分组成？</a><a href="../posts/5(MySQL)_2索引是什么，为什么能加快查询速率.html"><small>下一篇 →</small>MySQL 索引：为什么给数据再排一份顺序，找起来就快了</a></nav>
+  </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">SQL 的通用语法</a><a href="#part-2">SQL 按作用分四类</a><a href="#part-3">数据类型：建表前先定每一列的类型</a><a href="#part-4">DDL：建库、建表、改表、删表</a><a href="#part-5">DML：往表里增、改、删</a><a href="#part-6">DQL：查询</a><a href="#part-7">DCL：用户与权限</a><a href="#part-8">总结</a></details></main>
 <footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
 <dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">
   <form method="dialog"><button class="hina-close" aria-label="关闭">×</button></form>
