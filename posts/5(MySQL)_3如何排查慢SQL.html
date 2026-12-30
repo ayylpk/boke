@@ -779,7 +779,7 @@ EXPLAIN: <span class="hljs-operator">-</span><span class="hljs-operator">&gt;</s
 <p>慢 SQL 的排查顺序是：先分清哪类语句天然容易慢，再从实时进程列表、慢查询日志和 <code>performance_schema</code> 摘要里找到那条语句，用 <code>EXPLAIN</code> 看优化器给出的执行计划，必要时用 <code>EXPLAIN ANALYZE</code> 拿到实际行数和耗时，最后按索引的结构归因：是写法让列失去了有序性，是联合索引的最左前缀或范围后面的列断了，还是代价和统计信息让优化器放弃了索引。</p>
 <p>读执行计划重点看 <code>type</code>、<code>key</code>、<code>key_len</code>、<code>rows</code>、<code>filtered</code>、<code>Extra</code>：<code>type</code> 和 <code>key</code> 说明怎么访问、用了哪棵索引，<code>key_len</code> 说明联合索引用了多少列，<code>rows</code> 和 <code>filtered</code> 是估算的扫描量与过滤比例，<code>Extra</code> 说明有没有回表、索引下推、额外排序、临时表和连接缓冲区。判断索引有没有生效，不看“表上有没有索引”，看计划里的这六列和慢日志里的 <code>Rows_examined</code>；判断一条走了索引的语句慢不慢，看它实际读了多少行、回表了多少、排序和临时表有没有出现。这些内容都停在诊断，拿到结论之后怎么改，留到后面单独讲。</p>
 </div>
-    <nav class="pager" aria-label="继续阅读"><a href="../posts/5(MySQL)_2索引是什么，为什么能加快查询速率.html"><small>← 上一篇</small>MySQL 索引：为什么给数据再排一份顺序，找起来就快了</a><a href="../articles.html">全部文章 →</a></nav>
+    <nav class="pager" aria-label="继续阅读"><a href="../posts/5(MySQL)_2索引是什么，为什么能加快查询速率.html"><small>← 上一篇</small>MySQL 索引：为什么给数据再排一份顺序，找起来就快了</a><a href="../posts/5(MySQL)_4事务与ACID.html"><small>下一篇 →</small>MySQL 事务与 ACID：四个特性与四种隔离级别</a></nav>
   </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">慢 SQL</a><a href="#part-2">EXPLAIN 执行计划</a><a href="#part-3">把排查流程串起来</a><a href="#part-4">总结</a></details></main>
 <footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
 <dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">

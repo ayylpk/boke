@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-label="图 1 一次宝可梦交换的两条 UPDATE，以及 ACID 四条特性分别由什么保证">
+  <title>图 1 一次交换里的 ACID 与保证机制</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="500" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">一次交换、两条 UPDATE：没有事务会只改一半，放进事务要么全成要么全撤</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">玩家 A 与玩家 B 交换皮卡丘（id=25）和妙蛙种子（id=1），各要改一次归属</text>
+
+  <!-- 左：没有事务 -->
+  <rect x="32" y="88" width="440" height="150" rx="12" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="52" y="116" class="serif" font-size="14" font-weight="700" fill="#8a5a2b">没有事务：两条 UPDATE 各自生效</text>
+  <text x="52" y="140" class="mono" font-size="9.2" fill="#4a4152">UPDATE 皮卡丘归属  A → B   成功</text>
+  <text x="52" y="160" class="mono" font-size="9.2" fill="#4a4152">UPDATE 妙蛙种子    B → A   失败</text>
+  <text x="52" y="188" class="sans" font-size="10" fill="#a0522d">结果：皮卡丘已属于 B，妙蛙种子还没转出</text>
+  <text x="52" y="208" class="sans" font-size="9.5" fill="#8a7a92">交换只完成一半，数量和归属的约束都被破坏</text>
+  <text x="52" y="226" class="sans" font-size="9.5" fill="#8a7a92">这类中间状态不应该被其他查询或后续逻辑看到</text>
+
+  <!-- 右：放进事务 -->
+  <rect x="488" y="88" width="440" height="150" rx="12" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.5"/>
+  <text x="508" y="116" class="serif" font-size="14" font-weight="700" fill="#675473">放进事务：START TRANSACTION 包住两条</text>
+  <text x="508" y="140" class="mono" font-size="9.2" fill="#4a4152">UPDATE 皮卡丘归属  A → B</text>
+  <text x="508" y="160" class="mono" font-size="9.2" fill="#4a4152">UPDATE 妙蛙种子    B → A</text>
+  <text x="508" y="186" class="sans" font-size="10" fill="#302b38">失败 → ROLLBACK：两条 UPDATE 一起撤销</text>
+  <text x="508" y="206" class="sans" font-size="10" fill="#302b38">成功 → COMMIT：两条 UPDATE 一起生效</text>
+  <text x="508" y="226" class="sans" font-size="9.5" fill="#8a7a92">交换前后两只宝可梦各出现一次，满足约束与守恒</text>
+
+  <!-- A -->
+  <rect x="32" y="262" width="212" height="200" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="48" y="292" class="serif" font-size="15" font-weight="700" fill="#302b38">原子性 A</text>
+  <text x="228" y="292" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#c9a87c">A</text>
+  <text x="48" y="314" class="sans" font-size="9.5" fill="#4a4152">两条 UPDATE 不可分割</text>
+  <text x="48" y="330" class="sans" font-size="9.5" fill="#4a4152">要么全部生效，要么全部撤销</text>
+  <line x1="48" y1="344" x2="228" y2="344" stroke="#eee5f0" stroke-width="1"/>
+  <text x="48" y="362" class="sans" font-size="8.8" fill="#8a7a92">保证机制</text>
+  <text x="48" y="382" class="mono" font-size="10" font-weight="700" fill="#8a5a2b">undo log（回滚日志）</text>
+  <text x="48" y="402" class="sans" font-size="9.2" fill="#4a4152">记录修改前的状态与逆操作</text>
+  <text x="48" y="419" class="sans" font-size="9.2" fill="#4a4152">回滚或崩溃恢复时撤销</text>
+  <text x="48" y="436" class="sans" font-size="9.2" fill="#4a4152">未提交的修改</text>
+
+  <!-- C -->
+  <rect x="260" y="262" width="212" height="200" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="276" y="292" class="serif" font-size="15" font-weight="700" fill="#302b38">一致性 C</text>
+  <text x="456" y="292" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#a48bb0">C</text>
+  <text x="276" y="314" class="sans" font-size="9.5" fill="#4a4152">约束与业务规则不被破坏</text>
+  <text x="276" y="330" class="sans" font-size="9.5" fill="#4a4152">两只宝可梦各出现一次</text>
+  <line x1="276" y1="344" x2="456" y2="344" stroke="#eee5f0" stroke-width="1"/>
+  <text x="276" y="362" class="sans" font-size="8.8" fill="#8a7a92">保证机制</text>
+  <text x="276" y="382" class="sans" font-size="10" font-weight="700" fill="#675473">目的，不是单个组件</text>
+  <text x="276" y="402" class="sans" font-size="9.2" fill="#4a4152">由 A、I、D 与数据库约束、</text>
+  <text x="276" y="419" class="sans" font-size="9.2" fill="#4a4152">业务代码共同保证</text>
+  <text x="276" y="436" class="sans" font-size="9.2" fill="#4a4152">主键、唯一、非空、外键、CHECK</text>
+
+  <!-- I -->
+  <rect x="488" y="262" width="212" height="200" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="504" y="292" class="serif" font-size="15" font-weight="700" fill="#302b38">隔离性 I</text>
+  <text x="684" y="292" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#a48bb0">I</text>
+  <text x="504" y="314" class="sans" font-size="9.5" fill="#4a4152">并发事务互不干扰</text>
+  <text x="504" y="330" class="sans" font-size="9.5" fill="#4a4152">不看到其他事务的中间状态</text>
+  <line x1="504" y1="344" x2="684" y2="344" stroke="#eee5f0" stroke-width="1"/>
+  <text x="504" y="362" class="sans" font-size="8.8" fill="#8a7a92">保证机制</text>
+  <text x="504" y="382" class="mono" font-size="10" font-weight="700" fill="#675473">锁 + MVCC</text>
+  <text x="504" y="402" class="sans" font-size="9.2" fill="#4a4152">写操作加锁，读操作读快照</text>
+  <text x="504" y="419" class="sans" font-size="9.2" fill="#4a4152">读写不必互相等待</text>
+  <text x="504" y="436" class="sans" font-size="9.2" fill="#4a4152">效果由隔离级别调节</text>
+
+  <!-- D -->
+  <rect x="716" y="262" width="212" height="200" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="732" y="292" class="serif" font-size="15" font-weight="700" fill="#302b38">持久性 D</text>
+  <text x="912" y="292" text-anchor="end" class="mono" font-size="12" font-weight="700" fill="#a48bb0">D</text>
+  <text x="732" y="314" class="sans" font-size="9.5" fill="#4a4152">提交后修改永久生效</text>
+  <text x="732" y="330" class="sans" font-size="9.5" fill="#4a4152">实例崩溃、断电也不丢</text>
+  <line x1="732" y1="344" x2="912" y2="344" stroke="#eee5f0" stroke-width="1"/>
+  <text x="732" y="362" class="sans" font-size="8.8" fill="#8a7a92">保证机制</text>
+  <text x="732" y="382" class="mono" font-size="10" font-weight="700" fill="#8a5a2b">redo log + 刷盘策略</text>
+  <text x="732" y="402" class="sans" font-size="9.2" fill="#4a4152">修改先写日志，默认每次提交刷盘</text>
+  <text x="732" y="419" class="sans" font-size="9.2" fill="#4a4152">崩溃后从检查点重放，补回</text>
+  <text x="732" y="436" class="sans" font-size="9.2" fill="#4a4152">已提交但还没写回数据页的修改</text>
+</svg>
