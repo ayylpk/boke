@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="图 2 EXPLAIN 一条输出逐列读，突出 type、key、key_len、rows、filtered、Extra 六列">
+  <title>图 2 EXPLAIN 输出逐列读</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="540" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">EXPLAIN 输出逐列读：六列决定索引有没有用上</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">样本：EXPLAIN SELECT * FROM pokemon WHERE id = 25\G（9 行 pokemon 表，竖排输出）</text>
+
+  <!-- 左：竖排输出 -->
+  <rect x="32" y="92" width="368" height="376" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+
+  <rect x="42" y="218" width="348" height="25" rx="5" fill="#fff8ec"/>
+  <rect x="42" y="272" width="348" height="25" rx="5" fill="#fff8ec"/>
+  <rect x="42" y="299" width="348" height="25" rx="5" fill="#fff8ec"/>
+  <rect x="42" y="353" width="348" height="25" rx="5" fill="#f4eef7"/>
+  <rect x="42" y="380" width="348" height="25" rx="5" fill="#f4eef7"/>
+  <rect x="42" y="407" width="348" height="25" rx="5" fill="#f4eef7"/>
+
+  <text x="52" y="120" class="mono" font-size="11" fill="#4a4152">id: 1</text>
+  <text x="52" y="147" class="mono" font-size="11" fill="#4a4152">select_type: SIMPLE</text>
+  <text x="52" y="174" class="mono" font-size="11" fill="#4a4152">table: pokemon</text>
+  <text x="52" y="201" class="mono" font-size="11" fill="#8a7a92">partitions: NULL</text>
+  <text x="52" y="236" class="mono" font-size="11" font-weight="700" fill="#8a5a2b">type: const</text>
+  <text x="52" y="263" class="mono" font-size="11" fill="#4a4152">possible_keys: PRIMARY</text>
+  <text x="52" y="290" class="mono" font-size="11" font-weight="700" fill="#8a5a2b">key: PRIMARY</text>
+  <text x="52" y="317" class="mono" font-size="11" font-weight="700" fill="#8a5a2b">key_len: 4</text>
+  <text x="52" y="344" class="mono" font-size="11" fill="#8a7a92">ref: const</text>
+  <text x="52" y="371" class="mono" font-size="11" font-weight="700" fill="#675473">rows: 1</text>
+  <text x="52" y="398" class="mono" font-size="11" font-weight="700" fill="#675473">filtered: 100.00</text>
+  <text x="52" y="425" class="mono" font-size="11" font-weight="700" fill="#675473">Extra: NULL</text>
+
+  <!-- 右：六列说明 -->
+  <rect x="420" y="92" width="508" height="56" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="436" y="116" class="mono" font-size="12" font-weight="700" fill="#8a5a2b">type</text>
+  <text x="912" y="116" text-anchor="end" class="mono" font-size="11" fill="#8a5a2b">const</text>
+  <text x="436" y="137" class="sans" font-size="10.5" fill="#4a4152">访问方式：主键等值，最多返回一行</text>
+
+  <rect x="420" y="156" width="508" height="56" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="436" y="180" class="mono" font-size="12" font-weight="700" fill="#8a5a2b">key</text>
+  <text x="912" y="180" text-anchor="end" class="mono" font-size="11" fill="#8a5a2b">PRIMARY</text>
+  <text x="436" y="201" class="sans" font-size="10.5" fill="#4a4152">实际选择的索引；可能不在 possible_keys 里</text>
+
+  <rect x="420" y="220" width="508" height="56" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="436" y="244" class="mono" font-size="12" font-weight="700" fill="#8a5a2b">key_len</text>
+  <text x="912" y="244" text-anchor="end" class="mono" font-size="11" fill="#8a5a2b">4</text>
+  <text x="436" y="265" class="sans" font-size="10.5" fill="#4a4152">键长度：联合索引靠它判断实际用了几列</text>
+
+  <rect x="420" y="284" width="508" height="56" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="436" y="308" class="mono" font-size="12" font-weight="700" fill="#675473">rows</text>
+  <text x="912" y="308" text-anchor="end" class="mono" font-size="11" fill="#675473">1</text>
+  <text x="436" y="329" class="sans" font-size="10.5" fill="#4a4152">预估检查的行数；InnoDB 给出的是估算值</text>
+
+  <rect x="420" y="348" width="508" height="56" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="436" y="372" class="mono" font-size="12" font-weight="700" fill="#675473">filtered</text>
+  <text x="912" y="372" text-anchor="end" class="mono" font-size="11" fill="#675473">100.00</text>
+  <text x="436" y="393" class="sans" font-size="10.5" fill="#4a4152">过滤后剩余百分比；rows × filtered 传给下一张表</text>
+
+  <rect x="420" y="412" width="508" height="56" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="436" y="436" class="mono" font-size="12" font-weight="700" fill="#675473">Extra</text>
+  <text x="912" y="436" text-anchor="end" class="mono" font-size="11" fill="#675473">NULL</text>
+  <text x="436" y="457" class="sans" font-size="10.5" fill="#4a4152">额外动作：回表、索引下推、排序、临时表、连接缓冲区</text>
+
+  <text x="480" y="500" text-anchor="middle" class="sans" font-size="11" fill="#302b38">读的顺序：possible_keys → key → type → key_len → rows / filtered → Extra</text>
+  <text x="480" y="520" text-anchor="middle" class="sans" font-size="10" fill="#8a7a92">前三列回答索引有没有用上，后三列回答读多少行、有没有额外动作</text>
+</svg>

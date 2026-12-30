@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-label="图 1 一条真实慢查询日志的字段拆解：Query_time、Lock_time、Rows_sent、Rows_examined 与默认参数">
+  <title>图 1 一条真实慢查询日志的字段拆解</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="500" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">一条真实慢查询日志：先看行数比例，再看耗时</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">MySQL 8.0.45，20 万行的 pokemon_big 表，speed 列没有索引</text>
+
+  <!-- 日志原文 -->
+  <rect x="32" y="88" width="896" height="176" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <rect x="44" y="148" width="872" height="25" rx="5" fill="#fff8ec"/>
+  <text x="52" y="118" class="mono" font-size="11" fill="#8a7a92"># Time: 2026-12-30T22:05:03.179187+08:00</text>
+  <text x="52" y="142" class="mono" font-size="11" fill="#8a7a92"># User@Host: root[root] @ localhost [127.0.0.1]  Id:    14</text>
+  <text x="52" y="166" class="mono" font-size="11" font-weight="700" fill="#302b38"># Query_time: 0.064833  Lock_time: 0.000002  Rows_sent: 71400  Rows_examined: 200000</text>
+  <text x="52" y="192" class="mono" font-size="11" fill="#4a4152">use pokemon_db;</text>
+  <text x="52" y="216" class="mono" font-size="11" fill="#4a4152">SET timestamp=1798639503;</text>
+  <text x="52" y="240" class="mono" font-size="11" fill="#302b38">SELECT id, name FROM pokemon_big WHERE speed &gt;= 100;</text>
+
+  <!-- 四个字段 -->
+  <rect x="32" y="276" width="212" height="92" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="48" y="298" class="mono" font-size="10" fill="#675473">Query_time</text>
+  <text x="48" y="320" class="sans" font-size="11" font-weight="700" fill="#302b38">0.064833 秒 = 64.8 毫秒</text>
+  <text x="48" y="344" class="sans" font-size="9.5" fill="#8a7a92">语句执行时间</text>
+  <text x="48" y="359" class="sans" font-size="9.5" fill="#8a7a92">默认阈值 10 秒</text>
+
+  <rect x="260" y="276" width="212" height="92" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="276" y="298" class="mono" font-size="10" fill="#675473">Lock_time</text>
+  <text x="276" y="320" class="sans" font-size="11" font-weight="700" fill="#302b38">0.000002 秒</text>
+  <text x="276" y="344" class="sans" font-size="9.5" fill="#8a7a92">获取锁的时间</text>
+  <text x="276" y="359" class="sans" font-size="9.5" fill="#8a7a92">等锁不计入执行时间</text>
+
+  <rect x="488" y="276" width="212" height="92" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="504" y="298" class="mono" font-size="10" fill="#675473">Rows_sent</text>
+  <text x="504" y="320" class="sans" font-size="11" font-weight="700" fill="#302b38">71400 行</text>
+  <text x="504" y="344" class="sans" font-size="9.5" fill="#8a7a92">发送给客户端的行数</text>
+  <text x="504" y="359" class="sans" font-size="9.5" fill="#8a7a92">即最终返回的行数</text>
+
+  <rect x="716" y="276" width="212" height="92" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="732" y="298" class="mono" font-size="10" fill="#675473">Rows_examined</text>
+  <text x="732" y="320" class="sans" font-size="11" font-weight="700" fill="#302b38">200000 行</text>
+  <text x="732" y="344" class="sans" font-size="9.5" fill="#8a7a92">服务层检查的行数</text>
+  <text x="732" y="359" class="sans" font-size="9.5" fill="#8a7a92">不含存储引擎内部处理</text>
+
+  <!-- 结论条 -->
+  <rect x="32" y="384" width="896" height="92" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="52" y="412" class="mono" font-size="11" font-weight="700" fill="#8a5a2b">Rows_examined 200000 ÷ Rows_sent 71400 ≈ 2.8</text>
+  <text x="52" y="436" class="sans" font-size="11" fill="#302b38">检查 20 万行只返回 7.14 万行：扫描量远大于返回量，是慢日志里首先该看的比例</text>
+  <text x="52" y="460" class="sans" font-size="10" fill="#8a7a92">这条语句 64.8 毫秒，默认 long_query_time = 10 秒时不会记录；调低阈值或打开 log_queries_not_using_indexes 才会出现</text>
+</svg>

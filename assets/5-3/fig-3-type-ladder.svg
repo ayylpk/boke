@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" role="img" aria-label="图 3 type 的 12 种取值，按官方从好到差的顺序分两行排列">
+  <title>图 3 type 的 12 种取值</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="580" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">type 的 12 种取值：官方按从好到差排列</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">顺序：system、const、eq_ref、ref、fulltext、ref_or_null、index_merge、unique_subquery、index_subquery、range、index、ALL</text>
+
+  <!-- 第一行 -->
+  <rect x="32" y="92" width="140" height="140" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="156" y="114" text-anchor="end" class="mono" font-size="10" fill="#c9a87c">1</text>
+  <text x="46" y="138" class="mono" font-size="12" font-weight="700" fill="#8a5a2b">system</text>
+  <text x="46" y="164" class="sans" font-size="9.5" fill="#4a4152">表只有一行</text>
+  <text x="46" y="181" class="sans" font-size="9.5" fill="#4a4152">系统表，const 的特例</text>
+  <text x="46" y="208" class="mono" font-size="8.5" fill="#8a7a92">极少见到</text>
+
+  <rect x="183" y="92" width="140" height="140" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="307" y="114" text-anchor="end" class="mono" font-size="10" fill="#c9a87c">2</text>
+  <text x="197" y="138" class="mono" font-size="12" font-weight="700" fill="#8a5a2b">const</text>
+  <text x="197" y="164" class="sans" font-size="9.5" fill="#4a4152">主键或唯一索引</text>
+  <text x="197" y="181" class="sans" font-size="9.5" fill="#4a4152">全部列与常量等值</text>
+  <text x="197" y="208" class="mono" font-size="8.5" fill="#8a7a92">id = 25 → rows=1</text>
+
+  <rect x="334" y="92" width="140" height="140" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="458" y="114" text-anchor="end" class="mono" font-size="10" fill="#c9a87c">3</text>
+  <text x="348" y="138" class="mono" font-size="12" font-weight="700" fill="#8a5a2b">eq_ref</text>
+  <text x="348" y="164" class="sans" font-size="9.5" fill="#4a4152">连接时被驱动表用</text>
+  <text x="348" y="181" class="sans" font-size="9.5" fill="#4a4152">主键或唯一索引匹配</text>
+  <text x="348" y="208" class="mono" font-size="8.5" fill="#8a7a92">ON p.id = b.pokemon_id</text>
+
+  <rect x="485" y="92" width="140" height="140" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="609" y="114" text-anchor="end" class="mono" font-size="10" fill="#c9a87c">4</text>
+  <text x="499" y="138" class="mono" font-size="12" font-weight="700" fill="#8a5a2b">ref</text>
+  <text x="499" y="164" class="sans" font-size="9.5" fill="#4a4152">使用索引的最左前缀</text>
+  <text x="499" y="181" class="sans" font-size="9.5" fill="#4a4152">等值匹配，可能多行</text>
+  <text x="499" y="208" class="mono" font-size="8.5" fill="#8a7a92">type1 = '电' → rows=2</text>
+
+  <rect x="636" y="92" width="140" height="140" rx="10" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.5"/>
+  <text x="760" y="114" text-anchor="end" class="mono" font-size="10" fill="#b9a4cc">5</text>
+  <text x="650" y="138" class="mono" font-size="12" font-weight="700" fill="#675473">fulltext</text>
+  <text x="650" y="164" class="sans" font-size="9.5" fill="#4a4152">用 FULLTEXT 全文索引</text>
+  <text x="650" y="181" class="sans" font-size="9.5" fill="#4a4152">完成连接</text>
+  <text x="650" y="208" class="mono" font-size="8.5" fill="#8a7a92">MATCH ... AGAINST</text>
+
+  <rect x="787" y="92" width="141" height="140" rx="10" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.5"/>
+  <text x="912" y="114" text-anchor="end" class="mono" font-size="10" fill="#b9a4cc">6</text>
+  <text x="801" y="138" class="mono" font-size="12" font-weight="700" fill="#675473">ref_or_null</text>
+  <text x="801" y="164" class="sans" font-size="9.5" fill="#4a4152">类似 ref，还需额外</text>
+  <text x="801" y="181" class="sans" font-size="9.5" fill="#4a4152">查找值为 NULL 的行</text>
+  <text x="801" y="208" class="mono" font-size="8.5" fill="#8a7a92">type2 = '飞行' OR NULL</text>
+
+  <!-- 第二行 -->
+  <rect x="32" y="248" width="140" height="140" rx="10" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.5"/>
+  <text x="156" y="270" text-anchor="end" class="mono" font-size="10" fill="#b9a4cc">7</text>
+  <text x="46" y="294" class="mono" font-size="12" font-weight="700" fill="#675473">index_merge</text>
+  <text x="46" y="320" class="sans" font-size="9.5" fill="#4a4152">多个索引分别取行</text>
+  <text x="46" y="337" class="sans" font-size="9.5" fill="#4a4152">再合并结果</text>
+  <text x="46" y="364" class="mono" font-size="8.5" fill="#8a7a92">key_len: 4,202</text>
+
+  <rect x="183" y="248" width="140" height="140" rx="10" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.5"/>
+  <text x="307" y="270" text-anchor="end" class="mono" font-size="10" fill="#b9a4cc">8</text>
+  <text x="197" y="294" class="mono" font-size="11.5" font-weight="700" fill="#675473">unique_subquery</text>
+  <text x="197" y="320" class="sans" font-size="9.5" fill="#4a4152">IN 子查询返回唯一值</text>
+  <text x="197" y="337" class="sans" font-size="9.5" fill="#4a4152">用一次索引查找代替</text>
+  <text x="197" y="364" class="mono" font-size="8.5" fill="#8a7a92">IN (SELECT pk FROM ...)</text>
+
+  <rect x="334" y="248" width="140" height="140" rx="10" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.5"/>
+  <text x="458" y="270" text-anchor="end" class="mono" font-size="10" fill="#b9a4cc">9</text>
+  <text x="348" y="294" class="mono" font-size="11.5" font-weight="700" fill="#675473">index_subquery</text>
+  <text x="348" y="320" class="sans" font-size="9.5" fill="#4a4152">IN 子查询用非唯一</text>
+  <text x="348" y="337" class="sans" font-size="9.5" fill="#4a4152">索引，其余与前者相同</text>
+  <text x="348" y="364" class="mono" font-size="8.5" fill="#8a7a92">IN (SELECT key FROM ...)</text>
+
+  <rect x="485" y="248" width="140" height="140" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="609" y="270" text-anchor="end" class="mono" font-size="10" fill="#b0a3b8">10</text>
+  <text x="499" y="294" class="mono" font-size="12" font-weight="700" fill="#302b38">range</text>
+  <text x="499" y="320" class="sans" font-size="9.5" fill="#4a4152">索引范围扫描</text>
+  <text x="499" y="337" class="sans" font-size="9.5" fill="#4a4152">有确定的区间边界</text>
+  <text x="499" y="364" class="mono" font-size="8.5" fill="#8a7a92">id &lt;&gt; 25 → rows=8</text>
+
+  <rect x="636" y="248" width="140" height="140" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="760" y="270" text-anchor="end" class="mono" font-size="10" fill="#b0a3b8">11</text>
+  <text x="650" y="294" class="mono" font-size="12" font-weight="700" fill="#302b38">index</text>
+  <text x="650" y="320" class="sans" font-size="9.5" fill="#4a4152">扫描整棵索引树</text>
+  <text x="650" y="337" class="sans" font-size="9.5" fill="#4a4152">与 ALL 相同，只是扫索引</text>
+  <text x="650" y="364" class="mono" font-size="8.5" fill="#8a7a92">SELECT id FROM pokemon</text>
+
+  <rect x="787" y="248" width="141" height="140" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="912" y="270" text-anchor="end" class="mono" font-size="10" fill="#b0a3b8">12</text>
+  <text x="801" y="294" class="mono" font-size="12" font-weight="700" fill="#302b38">ALL</text>
+  <text x="801" y="320" class="sans" font-size="9.5" fill="#4a4152">全表扫描</text>
+  <text x="801" y="337" class="sans" font-size="9.5" fill="#4a4152">逐行读完整张表</text>
+  <text x="801" y="364" class="mono" font-size="8.5" fill="#8a7a92">WHERE speed &gt;= 100</text>
+
+  <!-- 补充一 -->
+  <rect x="32" y="408" width="896" height="66" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="52" y="434" class="mono" font-size="11" font-weight="700" fill="#8a5a2b">type 为 NULL 不是第 13 种 type</text>
+  <text x="52" y="457" class="sans" font-size="10.5" fill="#302b38">查询不需要访问任何表时 table、type 等列为 NULL：SELECT 1 的 Extra 是 No tables used；SELECT MIN(id) 的 Extra 是 Select tables optimized away</text>
+
+  <!-- 补充二 -->
+  <rect x="32" y="486" width="896" height="66" rx="10" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.5"/>
+  <text x="52" y="512" class="mono" font-size="11" font-weight="700" fill="#675473">type = index 不等于快</text>
+  <text x="52" y="535" class="sans" font-size="10.5" fill="#302b38">官方定义是与 ALL 相同、只是扫描索引树：覆盖索引只扫索引不回表，但仍要读完整个索引；不覆盖时逐行回表。要看 rows 与 Extra</text>
+</svg>
