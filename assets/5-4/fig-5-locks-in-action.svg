@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-label="图 5 两种锁如何挡住并发写：可重复读当前读的 next-key 锁与串行化的共享锁">
+  <title>图 5 两种锁如何挡住并发写</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="500" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">两种锁如何挡住并发写：next-key 锁与串行化的共享锁</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">9 行 pokemon 表的实测：performance_schema.data_locks 的输出与两个会话的阻塞结果</text>
+
+  <!-- 左：next-key lock -->
+  <rect x="32" y="88" width="440" height="388" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="52" y="118" class="serif" font-size="14" font-weight="700" fill="#302b38">① 可重复读：范围当前读加 next-key 锁</text>
+  <text x="52" y="140" class="mono" font-size="8.8" fill="#4a4152">SELECT * FROM pokemon WHERE id &gt;= 140 FOR UPDATE;</text>
+
+  <!-- 间隙 -->
+  <rect x="106" y="170" width="24" height="32" rx="4" fill="#f5dfc8"/>
+  <rect x="184" y="170" width="24" height="32" rx="4" fill="#f5dfc8"/>
+  <rect x="262" y="170" width="24" height="32" rx="4" fill="#f5dfc8"/>
+  <rect x="340" y="170" width="46" height="32" rx="4" fill="#f5dfc8"/>
+
+  <!-- 记录 130 -->
+  <rect x="52" y="164" width="54" height="44" rx="6" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="79" y="182" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#302b38">130</text>
+  <text x="79" y="197" text-anchor="middle" class="sans" font-size="7.8" fill="#8a7a92">暴鲤龙</text>
+
+  <!-- 记录 143 -->
+  <rect x="130" y="164" width="54" height="44" rx="6" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="179" y="177" text-anchor="end" class="mono" font-size="7.5" font-weight="700" fill="#c9a87c">X</text>
+  <text x="157" y="182" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#302b38">143</text>
+  <text x="157" y="197" text-anchor="middle" class="sans" font-size="7.8" fill="#8a7a92">卡比兽</text>
+
+  <!-- 记录 149 -->
+  <rect x="208" y="164" width="54" height="44" rx="6" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="257" y="177" text-anchor="end" class="mono" font-size="7.5" font-weight="700" fill="#c9a87c">X</text>
+  <text x="235" y="182" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#302b38">149</text>
+  <text x="235" y="197" text-anchor="middle" class="sans" font-size="7.8" fill="#8a7a92">快龙</text>
+
+  <!-- 记录 150 -->
+  <rect x="286" y="164" width="54" height="44" rx="6" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="335" y="177" text-anchor="end" class="mono" font-size="7.5" font-weight="700" fill="#c9a87c">X</text>
+  <text x="313" y="182" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#302b38">150</text>
+  <text x="313" y="197" text-anchor="middle" class="sans" font-size="7.8" fill="#8a7a92">超梦</text>
+
+  <!-- supremum -->
+  <rect x="386" y="164" width="58" height="44" rx="6" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="439" y="177" text-anchor="end" class="mono" font-size="7.5" font-weight="700" fill="#c9a87c">X</text>
+  <text x="415" y="182" text-anchor="middle" class="mono" font-size="7.2" font-weight="700" fill="#302b38">supremum</text>
+  <text x="415" y="196" text-anchor="middle" class="sans" font-size="7.8" fill="#8a7a92">∞ 间隙</text>
+
+  <text x="52" y="232" class="sans" font-size="9.2" fill="#8a7a92">data_locks：143、149、150 与 supremum pseudo-record 上均为 X 锁</text>
+  <text x="52" y="248" class="sans" font-size="9.2" fill="#8a7a92">记录本身连同记录前的间隙一起锁住，这就是 next-key 锁</text>
+
+  <rect x="52" y="262" width="400" height="132" rx="9" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.3"/>
+  <text x="68" y="286" class="mono" font-size="8.8" font-weight="700" fill="#675473">会话 B：INSERT 皮丘 id=200</text>
+  <text x="68" y="310" class="sans" font-size="10.3" font-weight="700" fill="#302b38">被阻塞约 1.7 秒，A 提交后才插入成功</text>
+  <text x="68" y="332" class="mono" font-size="8.4" fill="#4a4152">开始 22:56:51.017  →  完成 22:56:52.683</text>
+  <text x="68" y="354" class="sans" font-size="9.1" fill="#4a4152">id=200 大于 id=150，落在最后一条记录之后的间隙里，</text>
+  <text x="68" y="372" class="sans" font-size="9.1" fill="#4a4152">间隙被锁住时插不进去，只能等持锁事务提交或回滚。</text>
+
+  <text x="52" y="418" class="sans" font-size="9.1" fill="#8a7a92">官方补充：唯一索引的唯一条件等值查找只锁找到的那条记录，</text>
+  <text x="52" y="436" class="sans" font-size="9.1" fill="#8a7a92">不锁记录前的间隙；范围查找才锁整个扫描区间。</text>
+  <text x="52" y="458" class="sans" font-size="9.1" fill="#8a7a92">可重复读下的快照读不加锁，看不到新行；当前读才加这些锁。</text>
+
+  <!-- 右：SERIALIZABLE -->
+  <rect x="488" y="88" width="440" height="388" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="508" y="118" class="serif" font-size="14" font-weight="700" fill="#302b38">② 串行化：普通 SELECT 也加共享锁</text>
+  <text x="508" y="140" class="mono" font-size="8.8" fill="#4a4152">SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;</text>
+  <text x="508" y="156" class="mono" font-size="8.8" fill="#4a4152">START TRANSACTION;  SELECT * FROM pokemon WHERE id = 25;</text>
+
+  <rect x="508" y="172" width="400" height="88" rx="9" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="524" y="194" class="sans" font-size="8.8" fill="#8a7a92">performance_schema.data_locks 里看到：</text>
+  <text x="524" y="214" class="mono" font-size="8.5" fill="#4a4152">LOCK_TYPE = RECORD   LOCK_MODE = S,REC_NOT_GAP</text>
+  <text x="524" y="232" class="mono" font-size="8.5" fill="#4a4152">LOCK_DATA = 25   LOCK_STATUS = GRANTED</text>
+  <text x="524" y="250" class="sans" font-size="9.1" fill="#302b38">普通 SELECT 在 id=25 上拿到了共享记录锁（S 锁）</text>
+
+  <rect x="508" y="272" width="400" height="146" rx="9" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.3"/>
+  <text x="524" y="296" class="mono" font-size="8.6" fill="#4a4152">会话 B：UPDATE pokemon SET speed = 91</text>
+  <text x="524" y="312" class="mono" font-size="8.6" fill="#4a4152">        WHERE id = 25;</text>
+  <text x="524" y="340" class="mono" font-size="10" font-weight="700" fill="#8a5a2b">ERROR 1205 (HY000)</text>
+  <text x="524" y="358" class="mono" font-size="8.4" fill="#8a5a2b">Lock wait timeout exceeded; try restarting transaction</text>
+  <text x="524" y="382" class="sans" font-size="9.1" fill="#4a4152">B 的 innodb_lock_wait_timeout = 1：等不到 S 锁释放就报错</text>
+  <text x="524" y="402" class="sans" font-size="9.1" fill="#4a4152">不设超时会一直等到 A 提交；等待关系也可能形成死锁</text>
+
+  <text x="508" y="440" class="sans" font-size="9.1" fill="#8a7a92">autocommit 关闭或显式事务里，普通 SELECT 被隐式转成</text>
+  <text x="508" y="458" class="sans" font-size="9.1" fill="#8a7a92">SELECT ... FOR SHARE；autocommit 开启时 SELECT 自己是只读</text>
+  <text x="508" y="472" class="sans" font-size="9.1" fill="#8a7a92">事务，可以走一致性读，不必阻塞其他事务。</text>
+</svg>
