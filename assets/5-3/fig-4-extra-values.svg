@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="594" viewBox="0 0 960 594" role="img" aria-label="图 4 Extra 常见取值与读法：Using index、Using index condition、Using where、Using filesort、Using temporary、Using join buffer">
+  <title>图 4 Extra 常见取值与读法</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="594" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">Extra 常见取值：先分清不回表、下推过滤与额外排序</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">六种最常遇到的取值；官方建议重点留意 Using filesort 与 Using temporary</text>
+
+  <!-- 第一行 -->
+  <rect x="32" y="92" width="440" height="124" rx="12" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="50" y="120" class="mono" font-size="12" font-weight="700" fill="#8a5a2b">Using index</text>
+  <rect x="372" y="104" width="84" height="22" rx="11" fill="#ffffff" stroke="#e7c39f" stroke-width="1"/>
+  <text x="414" y="119" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#8a5a2b">不回表</text>
+  <text x="50" y="146" class="sans" font-size="10.5" fill="#4a4152">覆盖索引：查询需要的列都在索引里，只读索引树、不回表</text>
+  <text x="50" y="170" class="mono" font-size="9" fill="#8a7a92">SELECT type1, speed FROM pokemon WHERE type1 = '电'</text>
+  <text x="50" y="192" class="sans" font-size="9.5" fill="#8a7a92">得到 type=ref、key_len=82、Extra=Using index</text>
+
+  <rect x="488" y="92" width="440" height="124" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="506" y="120" class="mono" font-size="12" font-weight="700" fill="#675473">Using index condition</text>
+  <rect x="828" y="104" width="84" height="22" rx="11" fill="#f4eef7" stroke="#bfaef0" stroke-width="1"/>
+  <text x="870" y="119" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#675473">仍要回表</text>
+  <text x="506" y="146" class="sans" font-size="10.5" fill="#4a4152">索引条件下推：先在索引上过滤条件，再回表取整行</text>
+  <text x="506" y="170" class="mono" font-size="9" fill="#8a7a92">WHERE type1 = '电' AND speed &gt;= 100</text>
+  <text x="506" y="192" class="sans" font-size="9.5" fill="#8a7a92">得到 type=range、key_len=83、Using index condition</text>
+
+  <!-- 第二行 -->
+  <rect x="32" y="230" width="440" height="124" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="50" y="258" class="mono" font-size="12" font-weight="700" fill="#675473">Using where</text>
+  <rect x="372" y="242" width="84" height="22" rx="11" fill="#f4eef7" stroke="#bfaef0" stroke-width="1"/>
+  <text x="414" y="257" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#675473">服务层过滤</text>
+  <text x="50" y="284" class="sans" font-size="10.5" fill="#4a4152">存储引擎返回行后，服务层还要按条件筛一遍</text>
+  <text x="50" y="308" class="mono" font-size="9" fill="#8a7a92">WHERE attack &gt;= 100</text>
+  <text x="50" y="330" class="sans" font-size="9.5" fill="#8a7a92">得到 type=ALL、Extra=Using where</text>
+
+  <rect x="488" y="230" width="440" height="124" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="506" y="258" class="mono" font-size="12" font-weight="700" fill="#675473">Using filesort</text>
+  <rect x="828" y="242" width="84" height="22" rx="11" fill="#f4eef7" stroke="#bfaef0" stroke-width="1"/>
+  <text x="870" y="257" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#675473">额外排序</text>
+  <text x="506" y="284" class="sans" font-size="10.5" fill="#4a4152">ORDER BY 用不上索引顺序，取出满足条件的行后再排序</text>
+  <text x="506" y="308" class="mono" font-size="9" fill="#8a7a92">WHERE type1='电' ORDER BY attack → Using filesort</text>
+  <text x="506" y="330" class="sans" font-size="9.5" fill="#8a7a92">同一查询改成 ORDER BY speed，Extra 为 NULL</text>
+
+  <!-- 第三行 -->
+  <rect x="32" y="368" width="440" height="124" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="50" y="396" class="mono" font-size="12" font-weight="700" fill="#675473">Using temporary</text>
+  <rect x="372" y="380" width="84" height="22" rx="11" fill="#f4eef7" stroke="#bfaef0" stroke-width="1"/>
+  <text x="414" y="395" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#675473">临时表</text>
+  <text x="50" y="422" class="sans" font-size="10.5" fill="#4a4152">需要临时表保存中间结果，典型是 GROUP BY 与 ORDER BY 列不同</text>
+  <text x="50" y="446" class="sans" font-size="9.5" fill="#8a7a92">临时表大到内存放不下时，会落盘成磁盘临时表</text>
+  <text x="50" y="470" class="sans" font-size="9.5" fill="#8a7a92">performance_schema 摘要表里有 Created_tmp_disk_tables 计数</text>
+
+  <rect x="488" y="368" width="440" height="124" rx="12" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="506" y="396" class="mono" font-size="12" font-weight="700" fill="#8a5a2b">Using join buffer</text>
+  <rect x="828" y="380" width="84" height="22" rx="11" fill="#ffffff" stroke="#e7c39f" stroke-width="1"/>
+  <text x="870" y="395" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#8a5a2b">连接缓冲</text>
+  <text x="506" y="422" class="sans" font-size="10.5" fill="#4a4152">前一张表的行放进连接缓冲区，再与当前表连接</text>
+  <text x="506" y="446" class="mono" font-size="9" fill="#8a7a92">Using where; Using join buffer (hash join)</text>
+  <text x="506" y="470" class="sans" font-size="9.5" fill="#8a7a92">hash join 从 8.0.18 起；Block Nested Loop 在 8.0.20 后不再使用</text>
+
+  <!-- 底部对照 -->
+  <rect x="32" y="506" width="896" height="72" rx="10" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.5"/>
+  <text x="52" y="532" class="mono" font-size="11" font-weight="700" fill="#675473">Using index  ≠  Using index condition</text>
+  <text x="52" y="555" class="sans" font-size="10.5" fill="#302b38">前者覆盖索引、根本不回表；后者索引下推、仍要回表取整行，只是先在索引上过滤掉一部分，减少回表次数</text>
+  <text x="52" y="572" class="sans" font-size="9.5" fill="#8a7a92">另有两种：Select tables optimized away（MIN / MAX 直接读索引边界）、No tables used（SELECT 1 没有 FROM）</text>
+</svg>

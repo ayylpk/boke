@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="484" viewBox="0 0 960 484" role="img" aria-label="图 6 排查慢 SQL 的六个步骤：确认慢在数据库、采集语句、聚合排序、看执行计划、交叉验证、下结论并回归">
+  <title>图 6 排查慢 SQL 的六个步骤</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+  </defs>
+
+  <rect width="960" height="484" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">排查慢 SQL 的六个步骤：从监控发现到回归复查</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">每一步的工具与要看的字段；前一步的输出是后一步的输入</text>
+
+  <!-- 01 -->
+  <rect x="36" y="92" width="280" height="142" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="300" y="112" text-anchor="end" class="mono" font-size="10" fill="#a48bb0">01</text>
+  <text x="52" y="122" class="serif" font-size="14" font-weight="700" fill="#302b38">确认慢在数据库</text>
+  <line x1="52" y1="133" x2="300" y2="133" stroke="#eee5f0" stroke-width="1"/>
+  <text x="52" y="154" class="sans" font-size="9.5" fill="#4a4152">接口 RT 突增，应用 CPU、内存正常</text>
+  <text x="52" y="173" class="sans" font-size="9.5" fill="#4a4152">数据库看 Threads_running、Slow_queries</text>
+  <text x="52" y="192" class="sans" font-size="9.5" fill="#4a4152">与 Innodb_row_lock_waits</text>
+  <text x="52" y="211" class="sans" font-size="9.5" fill="#4a4152">PROCESSLIST 查 Time 较大的 Query</text>
+
+  <!-- 02 -->
+  <rect x="340" y="92" width="280" height="142" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="604" y="112" text-anchor="end" class="mono" font-size="10" fill="#a48bb0">02</text>
+  <text x="356" y="122" class="serif" font-size="14" font-weight="700" fill="#302b38">采集语句</text>
+  <line x1="356" y1="133" x2="604" y2="133" stroke="#eee5f0" stroke-width="1"/>
+  <text x="356" y="154" class="sans" font-size="9.5" fill="#4a4152">打开 slow_query_log，设置会话级</text>
+  <text x="356" y="173" class="sans" font-size="9.5" fill="#4a4152">long_query_time；或直接查摘要表</text>
+  <text x="356" y="192" class="mono" font-size="8.8" fill="#4a4152">events_statements_summary_by_digest</text>
+  <text x="356" y="211" class="sans" font-size="9.5" fill="#4a4152">按 SUM_TIMER_WAIT 排序</text>
+
+  <!-- 03 -->
+  <rect x="644" y="92" width="280" height="142" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="908" y="112" text-anchor="end" class="mono" font-size="10" fill="#a48bb0">03</text>
+  <text x="660" y="122" class="serif" font-size="14" font-weight="700" fill="#302b38">聚合排序</text>
+  <line x1="660" y1="133" x2="908" y2="133" stroke="#eee5f0" stroke-width="1"/>
+  <text x="660" y="154" class="sans" font-size="9.5" fill="#4a4152">mysqldumpslow 按总耗时或平均耗时排</text>
+  <text x="660" y="173" class="sans" font-size="9.5" fill="#4a4152">摘要表看 exec_count、total_sec，以及</text>
+  <text x="660" y="192" class="sans" font-size="9.5" fill="#4a4152">rows_examined 与 rows_sent 的比值</text>
+  <text x="660" y="211" class="sans" font-size="9.5" fill="#8a7a92">单次耗时与累计耗时分开看</text>
+
+  <!-- 04 -->
+  <rect x="36" y="250" width="280" height="142" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="300" y="270" text-anchor="end" class="mono" font-size="10" fill="#c9a87c">04</text>
+  <text x="52" y="280" class="serif" font-size="14" font-weight="700" fill="#302b38">看执行计划</text>
+  <line x1="52" y1="291" x2="300" y2="291" stroke="#f0e2cf" stroke-width="1"/>
+  <text x="52" y="312" class="sans" font-size="9.5" fill="#4a4152">对目标语句执行 EXPLAIN，按顺序读</text>
+  <text x="52" y="331" class="mono" font-size="8.8" fill="#4a4152">possible_keys → key → type → key_len</text>
+  <text x="52" y="350" class="mono" font-size="8.8" fill="#4a4152">→ rows / filtered → Extra</text>
+  <text x="52" y="369" class="sans" font-size="9.5" fill="#4a4152">扫描细节用 FORMAT=TREE</text>
+
+  <!-- 05 -->
+  <rect x="340" y="250" width="280" height="142" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="604" y="270" text-anchor="end" class="mono" font-size="10" fill="#c9a87c">05</text>
+  <text x="356" y="280" class="serif" font-size="14" font-weight="700" fill="#302b38">交叉验证</text>
+  <line x1="356" y1="291" x2="604" y2="291" stroke="#f0e2cf" stroke-width="1"/>
+  <text x="356" y="312" class="sans" font-size="9.5" fill="#4a4152">rows 与实际差得多就 EXPLAIN ANALYZE</text>
+  <text x="356" y="331" class="sans" font-size="9.5" fill="#4a4152">怀疑统计信息就 ANALYZE TABLE</text>
+  <text x="356" y="350" class="sans" font-size="9.5" fill="#4a4152">怀疑字符集就对比两张表列的定义</text>
+  <text x="356" y="369" class="sans" font-size="9.5" fill="#4a4152">怀疑锁等待就回到锁等待视图</text>
+
+  <!-- 06 -->
+  <rect x="644" y="250" width="280" height="142" rx="10" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.5"/>
+  <text x="908" y="270" text-anchor="end" class="mono" font-size="10" fill="#b9a4cc">06</text>
+  <text x="660" y="280" class="serif" font-size="14" font-weight="700" fill="#302b38">下结论并回归</text>
+  <line x1="660" y1="291" x2="908" y2="291" stroke="#e4dbef" stroke-width="1"/>
+  <text x="660" y="312" class="sans" font-size="9.5" fill="#4a4152">写成：哪条语句、慢在哪一步、依据哪几列</text>
+  <text x="660" y="331" class="sans" font-size="9.5" fill="#4a4152">改完用同样方法复查慢日志与摘要表</text>
+  <text x="660" y="350" class="sans" font-size="9.5" fill="#4a4152">对比改前改后的 rows 与实际耗时</text>
+  <text x="660" y="369" class="sans" font-size="9.5" fill="#8a7a92">没有改善就回到第 4 步重新看计划</text>
+
+  <!-- 箭头 -->
+  <text x="328" y="170" text-anchor="middle" class="sans" font-size="15" fill="#a48bb0">→</text>
+  <text x="632" y="170" text-anchor="middle" class="sans" font-size="15" fill="#a48bb0">→</text>
+  <text x="328" y="328" text-anchor="middle" class="sans" font-size="15" fill="#a48bb0">→</text>
+  <text x="632" y="328" text-anchor="middle" class="sans" font-size="15" fill="#a48bb0">→</text>
+
+  <!-- 结论条 -->
+  <rect x="36" y="410" width="888" height="54" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="480" y="442" text-anchor="middle" class="sans" font-size="10.5" fill="#302b38">结论示例：type=ref、key_len=82、Extra=Using filesort，实际读 11111 行、耗时 59.2 ms，慢在回表行数与排序</text>
+</svg>

@@ -252,9 +252,9 @@ idx_desc          1    description  9            20        BTREE
 <p><a href="../assets/5-2/fig-5-query-paths.svg"><img src="../assets/5-2/fig-5-query-paths.svg" alt="图 5 pokemon 表上的四条查询路径：全表扫描、覆盖索引、回表、主键直达，以及各自读了几页"></a></p>
 <p>最后给表补一条用不上的索引做对照：<code>legendary</code> 只有 0 和 1 两个值，9 行里 8 个 0、1 个 1，区分度只有 2/9，建了它查任意一个值都要回表取一半左右的行，不值得建。</p>
 <h2 id="part-9">总结</h2>
-<p>索引就是给某一列按顺序另抄一份目录，目录里带着主键指向整行；InnoDB 把这份目录做成 B+ 树，树越矮、页越少，查得越快。聚集索引的叶子是整行，二级索引的叶子是索引列加主键，所以二级索引查非索引列要多走一趟回表，而要把所有列都带上，就得靠联合索引、前缀索引这些结构去权衡空间和写入。下一篇单独讲 B+ 树，把它和二叉树、B 树、哈希表放在一起比，看这个结构为什么最适合磁盘。</p>
+<p>索引就是给某一列按顺序另抄一份目录，目录里带着主键指向整行；InnoDB 把这份目录做成 B+ 树，树越矮、页越少，查得越快。聚集索引的叶子是整行，二级索引的叶子是索引列加主键，所以二级索引查非索引列要多走一趟回表，而要把所有列都带上，就得靠联合索引、前缀索引这些结构去权衡空间和写入。下一篇讲慢 SQL 的排查：语句慢了怎么找出来，执行计划怎么读，索引又为什么没有生效。</p>
 </div>
-    <nav class="pager" aria-label="继续阅读"><a href="../posts/5(MySQL)_1SQL通用语法与分类.html"><small>← 上一篇</small>SQL 通用语法与分类：在宝可梦表上过一遍 DDL、DML、DQL、DCL</a><a href="../articles.html">全部文章 →</a></nav>
+    <nav class="pager" aria-label="继续阅读"><a href="../posts/5(MySQL)_1SQL通用语法与分类.html"><small>← 上一篇</small>SQL 通用语法与分类：在宝可梦表上过一遍 DDL、DML、DQL、DCL</a><a href="../posts/5(MySQL)_3如何排查慢SQL.html"><small>下一篇 →</small>MySQL 慢 SQL 排查：慢查询日志、EXPLAIN 执行计划与索引未生效</a></nav>
   </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">索引是什么</a><a href="#part-2">把找一行换算成读几页</a><a href="#part-3">B+ 树简略讲解</a><a href="#part-4">聚集索引与二级索引：回表的根源</a><a href="#part-5">联合索引：一个索引怎么顶几个</a><a href="#part-6">索引不止 B+ 树</a><a href="#part-7">建索引的七条原则</a><a href="#part-8">在 pokemon 表上建、看、删索引</a><a href="#part-9">总结</a></details></main>
 <footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
 <dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">
