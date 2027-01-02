@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="592" viewBox="0 0 960 592" role="img" aria-label="图 6 组提交：多个并发提交进入队列，leader 一次刷盘覆盖整组；开启 binlog 时分为 Flush、Sync、Commit 三个阶段">
+  <title>图 6 组提交：一次 fsync 覆盖一批事务</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="ar6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a7a92"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="592" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">组提交：并发提交共享一次 fsync，IO 次数不随事务数线性增长</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">100 个事务同时提交，redo 都已经在 log buffer；leader 一次 write + fsync 覆盖整批</text>
+
+  <!-- 上：redo 组提交 -->
+  <rect x="32" y="88" width="896" height="188" rx="12" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.5"/>
+  <text x="52" y="116" class="serif" font-size="14" font-weight="700" fill="#675473">不开 binlog 时：redo 的组提交</text>
+
+  <rect x="52" y="136" width="188" height="92" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="68" y="160" class="sans" font-size="10" font-weight="700" fill="#302b38">T1 … T100 并发提交</text>
+  <text x="68" y="180" class="sans" font-size="9.2" fill="#4a4152">各自的 redo 记录</text>
+  <text x="68" y="197" class="sans" font-size="9.2" fill="#4a4152">都已经追加在</text>
+  <text x="68" y="214" class="sans" font-size="9.2" fill="#4a4152">log buffer 中，等待刷盘</text>
+
+  <line x1="244" y1="182" x2="272" y2="182" stroke="#8a7a92" stroke-width="1.6" marker-end="url(#ar6)"/>
+
+  <rect x="276" y="136" width="204" height="92" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.3"/>
+  <text x="292" y="160" class="sans" font-size="10" font-weight="700" fill="#8a5a2b">leader 线程：一次 write + fsync</text>
+  <text x="292" y="180" class="sans" font-size="9.2" fill="#4a4152">把队列里所有事务的 redo</text>
+  <text x="292" y="197" class="sans" font-size="9.2" fill="#4a4152">一起刷盘，其他线程等结果</text>
+  <text x="292" y="214" class="sans" font-size="9.2" fill="#8a7a92">（组内事务都算提交成功）</text>
+
+  <line x1="484" y1="182" x2="512" y2="182" stroke="#8a7a92" stroke-width="1.6" marker-end="url(#ar6)"/>
+
+  <rect x="516" y="136" width="196" height="92" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="532" y="160" class="sans" font-size="10" font-weight="700" fill="#302b38">T1 … T100 一起返回</text>
+  <text x="532" y="180" class="sans" font-size="9.2" fill="#4a4152">整组只花 1 次 redo fsync</text>
+  <text x="532" y="197" class="sans" font-size="9.2" fill="#4a4152">均摊到每个事务约 1/100</text>
+  <text x="532" y="214" class="sans" font-size="8.9" fill="#8a7a92">组内仍要等这一次 fsync 完成</text>
+
+  <rect x="728" y="136" width="180" height="92" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="744" y="160" class="sans" font-size="9.5" font-weight="700" fill="#675473">延迟与吞吐的交换</text>
+  <text x="744" y="180" class="sans" font-size="8.9" fill="#4a4152">单事务延迟不变小</text>
+  <text x="744" y="197" class="sans" font-size="8.9" fill="#4a4152">并发越高一组越大，</text>
+  <text x="744" y="214" class="sans" font-size="8.9" fill="#4a4152">fsync 次数被摊薄</text>
+
+  <!-- 下：binlog 三阶段组提交 -->
+  <rect x="32" y="292" width="896" height="216" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="52" y="320" class="serif" font-size="14" font-weight="700" fill="#302b38">开启 binlog 时：二进制日志组提交（MySQL 5.6 引入，分三个阶段）</text>
+
+  <rect x="52" y="336" width="260" height="120" rx="10" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.3"/>
+  <text x="68" y="360" class="serif" font-size="12.5" font-weight="700" fill="#675473">① Flush 阶段</text>
+  <text x="68" y="382" class="sans" font-size="9.2" fill="#4a4152">leader 收集队列中的事务</text>
+  <text x="68" y="400" class="sans" font-size="9.2" fill="#4a4152">推动这一组 redo 刷盘</text>
+  <text x="68" y="418" class="sans" font-size="9.2" fill="#4a4152">（8.0 由日志写线程完成）</text>
+  <text x="68" y="438" class="sans" font-size="9.2" fill="#4a4152">把各事务 binlog 写进文件缓存</text>
+
+  <line x1="316" y1="396" x2="340" y2="396" stroke="#8a7a92" stroke-width="1.6" marker-end="url(#ar6)"/>
+
+  <rect x="344" y="336" width="260" height="120" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.3"/>
+  <text x="360" y="360" class="serif" font-size="12.5" font-weight="700" fill="#8a5a2b">② Sync 阶段</text>
+  <text x="360" y="382" class="sans" font-size="9.2" fill="#4a4152">leader 按 sync_binlog 决定</text>
+  <text x="360" y="400" class="sans" font-size="9.2" fill="#4a4152">是否 fsync binlog 文件</text>
+  <text x="360" y="418" class="sans" font-size="9.2" fill="#4a4152">默认 1：这一组每次都刷</text>
+  <text x="360" y="438" class="sans" font-size="9.2" fill="#4a4152">设为 N：累计 N 次再刷</text>
+
+  <line x1="608" y1="396" x2="632" y2="396" stroke="#8a7a92" stroke-width="1.6" marker-end="url(#ar6)"/>
+
+  <rect x="636" y="336" width="272" height="120" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="652" y="360" class="serif" font-size="12.5" font-weight="700" fill="#302b38">③ Commit 阶段</text>
+  <text x="652" y="382" class="sans" font-size="9.2" fill="#4a4152">leader 按顺序调用引擎提交</text>
+  <text x="652" y="400" class="sans" font-size="9.2" fill="#4a4152">释放锁、返回客户端成功</text>
+  <text x="652" y="418" class="sans" font-size="9.2" fill="#4a4152">保证 binlog 顺序与提交顺序一致</text>
+  <text x="652" y="438" class="sans" font-size="9.2" fill="#8a7a92">binlog_order_commits 默认开启</text>
+
+  <text x="480" y="484" text-anchor="middle" class="sans" font-size="9.4" fill="#4a4152">每个阶段各自排队，队首线程担任 leader；前一组还在 fsync 时，后一组事务在队列里等，凑成下一批</text>
+
+  <!-- 底部说明 -->
+  <rect x="32" y="520" width="896" height="54" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="480" y="542" text-anchor="middle" class="sans" font-size="9.4" fill="#4a4152">调优：binlog_group_commit_sync_delay 默认 0 微秒（leader 多等一会儿攒更大的组）；binlog_group_commit_sync_no_delay_count 默认 0（达到数量立刻放行）</text>
+  <text x="480" y="561" text-anchor="middle" class="sans" font-size="9.4" fill="#8a7a92">开 binlog 时一次提交通常要等 redo 和 binlog 两次刷盘，两次都由组提交合并；不开 binlog 时 redo 仍成组刷盘</text>
+</svg>

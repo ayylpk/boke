@@ -191,7 +191,7 @@
 <p>四种隔离级别可以按解决的问题来记：读未提交不解决任何问题；读已提交解决脏读，同一个事务两次读可能不同；可重复读解决脏读和不可重复读，并通过 MVCC 快照与 next-key 锁大幅抑制幻读，但先快照读再当前读的残留幻读仍然存在；串行化用共享锁和排他锁让事务排队，三个问题都不会出现，代价是并发最低。MySQL 默认是可重复读，能否改成读已提交，取决于业务能不能接受同一事务内两次读不一致、能不能承担相应对锁策略变化的代价。</p>
 <p>MVCC 的版本链与 ReadView 判定规则、next-key 锁在唯一索引和范围条件下的具体加锁范围、undo log 与 redo log 的写入和恢复流程，这几块机制留到后面单独展开。</p>
 </div>
-    <nav class="pager" aria-label="继续阅读"><a href="../posts/5(MySQL)_3如何排查慢SQL.html"><small>← 上一篇</small>MySQL 慢 SQL 排查：慢查询日志、EXPLAIN 执行计划与索引未生效</a><a href="../articles.html">全部文章 →</a></nav>
+    <nav class="pager" aria-label="继续阅读"><a href="../posts/5(MySQL)_3如何排查慢SQL.html"><small>← 上一篇</small>MySQL 慢 SQL 排查：慢查询日志、EXPLAIN 执行计划与索引未生效</a><a href="../posts/5(MySQL)_5BufferPool与日志.html"><small>下一篇 →</small>MySQL buffer pool 与日志：redo log、undo log 和 WAL</a></nav>
   </article><details class="toc" open><summary><span>本文目录</span></summary><a href="#part-1">事务与 ACID</a><a href="#part-2">并发事务带来的三个问题</a><a href="#part-3">四种隔离级别</a><a href="#part-4">总结</a></details></main>
 <footer class="frame footer"><span>© 2026 栈边札记</span><nav aria-label="页脚"><a href="../index.html">封面</a><a href="../rss.xml">RSS</a><a href="https://github.com/ayylpk/boke">GitHub</a></nav></footer>
 <dialog id="hina-dialog" class="hina-dialog" aria-labelledby="greeting">

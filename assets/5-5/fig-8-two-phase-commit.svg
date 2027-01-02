@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="570" viewBox="0 0 960 570" role="img" aria-label="图 8 redo log 与 binlog 的两阶段提交：Prepare 写 redo 与 XID，写 binlog 并刷盘，Commit 标记已提交；崩溃时按 binlog 是否完整决定提交或回滚">
+  <title>图 8 redo log 与 binlog 的两阶段提交</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="ar8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a7a92"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="570" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">redo log 与 binlog 的两阶段提交：以 binlog 为准决定提交还是回滚</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">开启 binlog 后一个事务写两套日志，prepare → binlog → commit 保证两套日志同时生效或同时不生效</text>
+
+  <!-- 三步 -->
+  <rect x="32" y="90" width="272" height="138" rx="12" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.5"/>
+  <text x="48" y="118" class="serif" font-size="13.5" font-weight="700" fill="#675473">① Prepare（InnoDB）</text>
+  <text x="48" y="142" class="sans" font-size="9.4" fill="#4a4152">SQL 执行完，事务状态置为 prepare</text>
+  <text x="48" y="161" class="sans" font-size="9.4" fill="#4a4152">把 XID 记入 undo 日志头</text>
+  <text x="48" y="180" class="sans" font-size="9.4" fill="#4a4152">把该事务的 redo 日志刷盘</text>
+  <text x="48" y="204" class="sans" font-size="9.2" fill="#8a7a92">此时事务还没真正提交</text>
+
+  <line x1="308" y1="158" x2="338" y2="158" stroke="#8a7a92" stroke-width="1.6" marker-end="url(#ar8)"/>
+
+  <rect x="344" y="90" width="272" height="138" rx="12" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.5"/>
+  <text x="360" y="118" class="serif" font-size="13.5" font-weight="700" fill="#8a5a2b">② 写 binlog（Server 层）</text>
+  <text x="360" y="142" class="sans" font-size="9.4" fill="#4a4152">把事务 binlog 写入 binlog 文件</text>
+  <text x="360" y="161" class="sans" font-size="9.4" fill="#4a4152">按 sync_binlog 刷盘（默认 1）</text>
+  <text x="360" y="180" class="sans" font-size="9.4" fill="#4a4152">事务记录带 XID，结尾有 XID event</text>
+  <text x="360" y="204" class="sans" font-size="9.2" fill="#8a7a92">binlog 是否完整是崩溃时的裁决依据</text>
+
+  <line x1="620" y1="158" x2="650" y2="158" stroke="#8a7a92" stroke-width="1.6" marker-end="url(#ar8)"/>
+
+  <rect x="656" y="90" width="272" height="138" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="672" y="118" class="serif" font-size="13.5" font-weight="700" fill="#302b38">③ Commit（InnoDB）</text>
+  <text x="672" y="142" class="sans" font-size="9.4" fill="#4a4152">在 redo 里把事务标记为已提交</text>
+  <text x="672" y="161" class="sans" font-size="9.4" fill="#4a4152">真正提交：释放锁，返回客户端</text>
+  <text x="672" y="180" class="sans" font-size="9.4" fill="#4a4152">在 binlog 落盘之后才执行</text>
+  <text x="672" y="204" class="sans" font-size="9.2" fill="#8a7a92">主库与从库的数据在此对齐</text>
+
+  <!-- 左下：崩溃判定 -->
+  <rect x="32" y="250" width="440" height="274" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="52" y="278" class="serif" font-size="14" font-weight="700" fill="#302b38">崩溃恢复时怎么判</text>
+
+  <rect x="52" y="292" width="400" height="52" rx="9" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.2"/>
+  <text x="68" y="314" class="sans" font-size="9.8" font-weight="700" fill="#4a4152">redo = prepare，binlog 完整（能找到该 XID）</text>
+  <text x="68" y="333" class="sans" font-size="9.3" fill="#8a7a92">→ 提交事务（按 binlog 补做 commit）</text>
+
+  <rect x="52" y="354" width="400" height="52" rx="9" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.2"/>
+  <text x="68" y="376" class="sans" font-size="9.8" font-weight="700" fill="#4a4152">redo = prepare，binlog 缺失或不完整</text>
+  <text x="68" y="395" class="sans" font-size="9.3" fill="#8a7a92">→ 回滚事务（从库不会收到这条事务）</text>
+
+  <rect x="52" y="416" width="400" height="52" rx="9" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="68" y="438" class="sans" font-size="9.8" font-weight="700" fill="#4a4152">redo 已经是 commit 状态</text>
+  <text x="68" y="457" class="sans" font-size="9.3" fill="#8a7a92">→ 直接提交，不需要再查 binlog</text>
+
+  <text x="52" y="496" class="sans" font-size="9.2" fill="#8a7a92">关闭 binlog 时不需要 prepare 阶段，提交变成单阶段</text>
+
+  <!-- 右下：为什么 -->
+  <rect x="492" y="250" width="436" height="274" rx="12" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.3"/>
+  <text x="512" y="278" class="serif" font-size="14" font-weight="700" fill="#675473">为什么以 binlog 为准</text>
+  <text x="512" y="304" class="sans" font-size="9.4" fill="#4a4152">· 主库数据靠 redo 前滚恢复，从库靠 binlog 复制执行</text>
+  <text x="512" y="328" class="sans" font-size="9.4" fill="#4a4152">· binlog 有这条完整事务：主库必须提交，从库也会执行</text>
+  <text x="512" y="352" class="sans" font-size="9.4" fill="#4a4152">· binlog 没有：主库回滚，从库不会执行</text>
+  <text x="512" y="376" class="sans" font-size="9.4" fill="#4a4152">· 两套日志要么同时生效、要么同时不生效，主从才不分叉</text>
+  <line x1="512" y1="394" x2="908" y2="394" stroke="#e1d5ea" stroke-width="1"/>
+  <text x="512" y="418" class="sans" font-size="9.4" fill="#4a4152">落盘强度由两个参数决定：</text>
+  <text x="512" y="440" class="mono" font-size="9.2" fill="#4a4152">innodb_flush_log_at_trx_commit（默认 1）</text>
+  <text x="512" y="460" class="mono" font-size="9.2" fill="#4a4152">sync_binlog（默认 1）</text>
+  <text x="512" y="486" class="sans" font-size="9.2" fill="#8a7a92">生产常见“双 1”：每个事务两次刷盘，两条日志都不丢</text>
+  <text x="512" y="506" class="sans" font-size="9.2" fill="#8a7a92">为性能调低任一值，都要接受崩溃丢数据或主从不一致的风险</text>
+
+  <text x="480" y="552" text-anchor="middle" class="sans" font-size="9.3" fill="#8a7a92">两阶段提交（内部 XA）是 redo 与 binlog 的一致性协议，与 redo 组提交、undo 回滚属于不同层面的机制</text>
+</svg>
