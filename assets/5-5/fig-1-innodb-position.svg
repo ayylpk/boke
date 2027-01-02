@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="566" viewBox="0 0 960 566" role="img" aria-label="图 1 MySQL 两层结构与 InnoDB 内部组件：Server 层负责连接、解析、优化、执行和 binlog，InnoDB 负责 buffer pool、log buffer、redo log、undo log 与 .ibd 表空间">
+  <title>图 1 InnoDB 在 MySQL 里的位置</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a7a92"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="566" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">InnoDB 在 MySQL 里的位置：Server 层负责解析执行，InnoDB 负责存储与事务</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">一条 SQL 经 Server 层优化后，通过存储引擎接口交给 InnoDB，由内存组件与磁盘文件共同完成读写</text>
+
+  <!-- Server 层 -->
+  <rect x="32" y="86" width="896" height="126" rx="12" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.5"/>
+  <text x="52" y="114" class="serif" font-size="15" font-weight="700" fill="#675473">Server 层（所有存储引擎共用）</text>
+  <text x="908" y="114" text-anchor="end" class="sans" font-size="9.5" fill="#8a7a92">连接管理 · SQL 解析 · 优化 · 执行 · binlog</text>
+
+  <rect x="52" y="132" width="180" height="58" rx="8" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="142" y="156" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#302b38">连接管理</text>
+  <text x="142" y="175" text-anchor="middle" class="sans" font-size="9" fill="#8a7a92">认证、会话、线程</text>
+
+  <rect x="246" y="132" width="180" height="58" rx="8" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="336" y="156" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#302b38">解析与优化</text>
+  <text x="336" y="175" text-anchor="middle" class="sans" font-size="9" fill="#8a7a92">语法树、执行计划</text>
+
+  <rect x="440" y="132" width="180" height="58" rx="8" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="530" y="156" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#302b38">执行器</text>
+  <text x="530" y="175" text-anchor="middle" class="sans" font-size="9" fill="#8a7a92">调用存储引擎接口</text>
+
+  <rect x="634" y="132" width="272" height="58" rx="8" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.2"/>
+  <text x="770" y="156" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#8a5a2b">binlog（二进制日志）</text>
+  <text x="770" y="175" text-anchor="middle" class="sans" font-size="9" fill="#8a7a92">Server 层写，用于主从复制、数据归档</text>
+
+  <!-- 存储引擎接口 -->
+  <line x1="480" y1="212" x2="480" y2="238" stroke="#8a7a92" stroke-width="1.6" marker-end="url(#ar)"/>
+  <rect x="252" y="227" width="456" height="26" rx="13" fill="#fdf9fb" stroke="#d9cfdd" stroke-width="1"/>
+  <text x="480" y="244" text-anchor="middle" class="sans" font-size="10.5" fill="#4a4152">存储引擎接口：通过统一的 handler API 调用具体引擎读写记录</text>
+
+  <!-- InnoDB 容器 -->
+  <rect x="32" y="270" width="896" height="270" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.5"/>
+  <text x="52" y="298" class="serif" font-size="15" font-weight="700" fill="#302b38">存储引擎层 · InnoDB（MySQL 8.0 默认存储引擎）</text>
+  <text x="908" y="298" text-anchor="end" class="sans" font-size="9.5" fill="#8a7a92">支持事务、行级锁、MVCC、外键、崩溃恢复</text>
+
+  <!-- 内存行 -->
+  <text x="52" y="344" class="sans" font-size="10" font-weight="700" fill="#675473">内存</text>
+  <rect x="100" y="314" width="252" height="76" rx="10" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.4"/>
+  <text x="116" y="338" class="mono" font-size="11" font-weight="700" fill="#675473">buffer pool</text>
+  <text x="116" y="356" class="sans" font-size="9.3" fill="#4a4152">缓存 16KB 数据页与索引页</text>
+  <text x="116" y="374" class="sans" font-size="9.3" fill="#8a7a92">默认 128MB，读写数据的中转站</text>
+
+  <rect x="368" y="314" width="232" height="76" rx="10" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.4"/>
+  <text x="384" y="338" class="mono" font-size="11" font-weight="700" fill="#675473">log buffer</text>
+  <text x="384" y="356" class="sans" font-size="9.3" fill="#4a4152">redo log 的内存缓冲</text>
+  <text x="384" y="374" class="sans" font-size="9.3" fill="#8a7a92">默认 16MB，修改页时先写这里</text>
+
+  <rect x="616" y="314" width="298" height="76" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="632" y="338" class="sans" font-size="10.5" font-weight="700" fill="#4a4152">其他内存结构（本篇不展开）</text>
+  <text x="632" y="356" class="sans" font-size="9.3" fill="#8a7a92">change buffer（二级索引变更缓冲）</text>
+  <text x="632" y="374" class="sans" font-size="9.3" fill="#8a7a92">自适应哈希索引 AHI</text>
+
+  <!-- 磁盘行 -->
+  <text x="52" y="432" class="sans" font-size="10" font-weight="700" fill="#8a5a2b">磁盘</text>
+  <rect x="100" y="402" width="252" height="110" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.4"/>
+  <text x="116" y="426" class="mono" font-size="11" font-weight="700" fill="#8a5a2b">.ibd 表空间</text>
+  <text x="116" y="445" class="sans" font-size="9.3" fill="#4a4152">表数据与索引，页默认 16KB</text>
+  <text x="116" y="463" class="sans" font-size="9.3" fill="#8a7a92">页内包含页头、行记录、索引信息</text>
+  <text x="116" y="481" class="sans" font-size="9.3" fill="#8a7a92">默认每表一个 .ibd 文件</text>
+
+  <rect x="368" y="402" width="232" height="110" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.4"/>
+  <text x="384" y="426" class="mono" font-size="11" font-weight="700" fill="#8a5a2b">undo 表空间</text>
+  <text x="384" y="445" class="sans" font-size="9.3" fill="#4a4152">undo_001 / undo_002</text>
+  <text x="384" y="463" class="sans" font-size="9.3" fill="#8a7a92">旧值、版本链、回滚信息</text>
+  <text x="384" y="481" class="sans" font-size="9.3" fill="#8a7a92">由 purge 线程清理</text>
+
+  <rect x="616" y="402" width="298" height="110" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.4"/>
+  <text x="632" y="426" class="mono" font-size="11" font-weight="700" fill="#8a5a2b">#innodb_redo（redo log）</text>
+  <text x="632" y="445" class="sans" font-size="9.3" fill="#4a4152">固定容量环形日志，崩溃恢复用</text>
+  <text x="632" y="463" class="sans" font-size="9.3" fill="#8a7a92">8.0.30 起 32 个文件，默认共 100MB</text>
+  <text x="632" y="481" class="sans" font-size="9.3" fill="#8a7a92">写满回绕，checkpoint 前的可覆盖</text>
+
+  <text x="480" y="562" text-anchor="middle" class="sans" font-size="9.5" fill="#8a7a92">分工：buffer pool 减少磁盘读；redo log 保证持久性；undo log 负责回滚与 MVCC；binlog 在 Server 层，负责复制与归档</text>
+</svg>

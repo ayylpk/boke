@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="572" viewBox="0 0 960 572" role="img" aria-label="图 7 redo log 环形结构：checkpoint、空闲区和 write pos，哪些日志可以覆盖；环满时强制刷脏页、checkpoint 前移腾出空间">
+  <title>图 7 redo log 的环形结构与 checkpoint</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="ar7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a7a92"/>
+    </marker>
+    <clipPath id="ringclip"><rect x="70" y="138" width="820" height="64" rx="30"/></clipPath>
+  </defs>
+
+  <rect width="960" height="572" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">redo log 的环形结构：checkpoint 之前的日志可覆盖，写满时强制刷脏页</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">逻辑上是一个固定容量的环；8.0.30 起由 #innodb_redo 下最多 32 个文件分段组成，这些文件不是多副本备份</text>
+
+  <!-- 指针标注 -->
+  <line x1="410" y1="104" x2="410" y2="132" stroke="#8a5a2b" stroke-width="1.5" marker-end="url(#ar7)"/>
+  <text x="410" y="96" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#8a5a2b">checkpoint（已刷盘边界，checkpoint LSN）</text>
+
+  <line x1="750" y1="104" x2="750" y2="132" stroke="#675473" stroke-width="1.5" marker-end="url(#ar7)"/>
+  <text x="750" y="96" text-anchor="middle" class="sans" font-size="10" font-weight="700" fill="#675473">write pos（当前写到的位置，当前 LSN）</text>
+
+  <!-- 环条 -->
+  <g clip-path="url(#ringclip)">
+    <rect x="70" y="138" width="340" height="64" fill="#eee5f0"/>
+    <rect x="410" y="138" width="340" height="64" fill="#bfaef0"/>
+    <rect x="750" y="138" width="140" height="64" fill="#fff8ec"/>
+  </g>
+  <rect x="70" y="138" width="820" height="64" rx="30" fill="none" stroke="#d9cfdd" stroke-width="1.4"/>
+
+  <text x="240" y="166" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#4a4152">可覆盖：对应脏页已刷盘</text>
+  <text x="240" y="186" text-anchor="middle" class="sans" font-size="8.8" fill="#8a7a92">这段 redo 只用于恢复，已无用</text>
+
+  <text x="580" y="166" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#302b38">不可覆盖：脏页还没刷盘</text>
+  <text x="580" y="186" text-anchor="middle" class="sans" font-size="8.8" fill="#4a4152">已写入 redo，但数据页还是旧值</text>
+
+  <text x="820" y="167" text-anchor="middle" class="sans" font-size="9.8" font-weight="700" fill="#8a5a2b">空闲区</text>
+  <text x="820" y="185" text-anchor="middle" class="sans" font-size="8.8" fill="#8a5a2b">可继续写</text>
+
+  <!-- 回绕箭头 -->
+  <path d="M 866 208 C 866 242, 104 242, 104 208" fill="none" stroke="#8a7a92" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar7)"/>
+  <text x="480" y="260" text-anchor="middle" class="sans" font-size="9.3" fill="#8a7a92">写到环尾回到开头，继续覆盖 checkpoint 之前的空间</text>
+
+  <!-- 三步流程 -->
+  <rect x="32" y="278" width="270" height="72" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="48" y="304" class="sans" font-size="10.5" font-weight="700" fill="#302b38">写入太快，或刷脏太慢</text>
+  <text x="48" y="324" class="sans" font-size="9.2" fill="#4a4152">write pos 追上 checkpoint</text>
+  <text x="48" y="340" class="sans" font-size="9.2" fill="#8a7a92">环写满，没有空白区可用</text>
+
+  <line x1="306" y1="314" x2="334" y2="314" stroke="#8a7a92" stroke-width="1.6" marker-end="url(#ar7)"/>
+
+  <rect x="338" y="278" width="270" height="72" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.4"/>
+  <text x="354" y="304" class="sans" font-size="10.5" font-weight="700" fill="#8a5a2b">强制刷一批脏页</text>
+  <text x="354" y="324" class="sans" font-size="9.2" fill="#4a4152">推进 checkpoint 前移，腾出空间</text>
+  <text x="354" y="340" class="sans" font-size="9.2" fill="#8a7a92">写入可能等待刷脏完成</text>
+
+  <line x1="612" y1="314" x2="640" y2="314" stroke="#8a7a92" stroke-width="1.6" marker-end="url(#ar7)"/>
+
+  <rect x="644" y="278" width="284" height="72" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="660" y="304" class="sans" font-size="10.5" font-weight="700" fill="#302b38">恢复写入，业务出现抖动</text>
+  <text x="660" y="324" class="sans" font-size="9.2" fill="#4a4152">偶发延迟上升、QPS 短暂下降</text>
+  <text x="660" y="340" class="sans" font-size="9.2" fill="#8a7a92">redo 容量太小会频繁触发</text>
+
+  <!-- 两张说明卡 -->
+  <rect x="32" y="366" width="432" height="122" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="52" y="392" class="serif" font-size="13" font-weight="700" fill="#302b38">为什么用循环写</text>
+  <text x="52" y="416" class="sans" font-size="9.3" fill="#4a4152">· 日志不能无限增长，磁盘空间有限</text>
+  <text x="52" y="436" class="sans" font-size="9.3" fill="#4a4152">· checkpoint 前的 redo 对应页已落盘，可丢弃</text>
+  <text x="52" y="456" class="sans" font-size="9.3" fill="#4a4152">· 容量固定，磁盘占用和恢复起点都可控</text>
+  <text x="52" y="476" class="sans" font-size="9.3" fill="#4a4152">· 覆盖即复用：环满 → 推 checkpoint → 继续写</text>
+
+  <rect x="496" y="366" width="432" height="122" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="516" y="392" class="serif" font-size="13" font-weight="700" fill="#302b38">磁盘上为什么有两个或多个文件</text>
+  <text x="516" y="416" class="sans" font-size="9.3" fill="#4a4152">8.0.30+：#innodb_redo 下 32 个文件，各占容量 1/32</text>
+  <text x="516" y="436" class="sans" font-size="9.3" fill="#4a4152">实测：每个 3,276,800 字节，32 个合计 100MB</text>
+  <text x="516" y="456" class="sans" font-size="9.3" fill="#4a4152">8.0.30 前：ib_logfile0 / ib_logfile1 各 48MB 轮流写</text>
+  <text x="516" y="476" class="sans" font-size="9.3" fill="#8a7a92">它们都是同一个环的分段，不是互为备份的副本</text>
+
+  <!-- 底部 -->
+  <rect x="32" y="502" width="896" height="56" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2"/>
+  <text x="480" y="524" text-anchor="middle" class="sans" font-size="9.3" fill="#4a4152">官方说明：redo 文件写满时，InnoDB 必须在 checkpoint 中把 buffer pool 里修改的内容写回磁盘；redo 文件过小会造成大量不必要的磁盘写</text>
+  <text x="480" y="545" text-anchor="middle" class="sans" font-size="9.3" fill="#8a7a92">实测空闲实例：1 个正在用的普通文件 #ib_redo17 加 31 个 _tmp 备用文件，performance_schema.innodb_redo_log_files 列出 1 行</text>
+</svg>

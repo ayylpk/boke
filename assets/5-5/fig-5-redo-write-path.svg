@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="562" viewBox="0 0 960 562" role="img" aria-label="图 5 redo log 的写入路径与三档刷盘策略：redo log buffer 经 write 进 OS page cache，再经 fsync 到磁盘；策略 1、2、0 提交后数据停在不同层">
+  <title>图 5 redo log 的三级写入路径与刷盘策略</title>
+  <defs>
+    <style>
+      .serif{font-family:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+      .sans{font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+    </style>
+    <marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a7a92"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="562" rx="16" fill="#fdf9fb"/>
+
+  <text x="480" y="40" text-anchor="middle" class="serif" font-size="21" font-weight="700" fill="#302b38">redo log 的三级写入路径与三档刷盘策略</text>
+  <text x="480" y="64" text-anchor="middle" class="sans" font-size="12" fill="#8a7a92">redo log buffer → OS page cache → 磁盘 redo 文件；write 只在内存间拷贝，fsync 才落盘</text>
+
+  <!-- 左：三级路径 -->
+  <rect x="52" y="92" width="420" height="78" rx="10" fill="#f4eef7" stroke="#bfaef0" stroke-width="1.4"/>
+  <text x="68" y="118" class="serif" font-size="13" font-weight="700" fill="#675473">① redo log buffer（内存，默认 16MB）</text>
+  <text x="68" y="139" class="sans" font-size="9.5" fill="#4a4152">用户线程改页时生成 redo 记录，追加到这里</text>
+  <text x="68" y="157" class="sans" font-size="9.2" fill="#8a7a92">innodb_log_buffer_size，可运行时调整</text>
+
+  <line x1="262" y1="172" x2="262" y2="202" stroke="#8a7a92" stroke-width="1.5" marker-end="url(#ar5)"/>
+  <text x="274" y="192" class="sans" font-size="8.8" fill="#8a7a92">write()：从用户态拷贝到内核页缓存</text>
+
+  <rect x="52" y="206" width="420" height="78" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="68" y="232" class="serif" font-size="13" font-weight="700" fill="#302b38">② OS page cache（内核页缓存）</text>
+  <text x="68" y="253" class="sans" font-size="9.5" fill="#4a4152">write 之后日志在这里；mysqld 进程崩溃不丢</text>
+  <text x="68" y="271" class="sans" font-size="9.2" fill="#8a7a92">操作系统崩溃或断电会丢，因为还没到磁盘</text>
+
+  <line x1="262" y1="286" x2="262" y2="316" stroke="#8a7a92" stroke-width="1.5" marker-end="url(#ar5)"/>
+  <text x="274" y="306" class="sans" font-size="8.8" fill="#8a7a92">fsync()：把页缓存刷到持久介质</text>
+
+  <rect x="52" y="320" width="420" height="78" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.4"/>
+  <text x="68" y="346" class="serif" font-size="13" font-weight="700" fill="#8a5a2b">③ 磁盘 redo log 文件（#innodb_redo）</text>
+  <text x="68" y="367" class="sans" font-size="9.5" fill="#4a4152">fsync 返回后才算落盘；断电仍然保留</text>
+  <text x="68" y="385" class="sans" font-size="9.2" fill="#8a7a92">8.0.30 后 32 个文件，容量由 innodb_redo_log_capacity 控制</text>
+
+  <!-- 刷盘时机 -->
+  <rect x="52" y="412" width="420" height="118" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="68" y="436" class="serif" font-size="12.5" font-weight="700" fill="#302b38">什么时候写盘</text>
+  <text x="68" y="458" class="sans" font-size="9.3" fill="#4a4152">· 事务提交时：由 innodb_flush_log_at_trx_commit 决定</text>
+  <text x="68" y="478" class="sans" font-size="9.3" fill="#4a4152">· 后台每秒：innodb_flush_log_at_timeout 默认 1 秒</text>
+  <text x="68" y="498" class="sans" font-size="9.3" fill="#4a4152">· log buffer 快满时：提交前先写盘腾空间</text>
+  <text x="68" y="516" class="sans" font-size="9.3" fill="#4a4152">· 实例正常关闭时：刷完剩余日志</text>
+
+  <!-- 右：三档策略 -->
+  <rect x="494" y="92" width="434" height="438" rx="12" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.4"/>
+  <text x="512" y="118" class="serif" font-size="14" font-weight="700" fill="#302b38">三档策略：提交后日志停在哪一层</text>
+
+  <rect x="512" y="130" width="398" height="122" rx="10" fill="#fff8ec" stroke="#e7c39f" stroke-width="1.3"/>
+  <text x="528" y="154" class="mono" font-size="10.5" font-weight="700" fill="#8a5a2b">1（默认）：每次提交 write + fsync</text>
+  <text x="528" y="174" class="mono" font-size="8.8" fill="#8a7a92">log buffer → page cache → 磁盘（已到达）</text>
+  <text x="528" y="196" class="sans" font-size="9.3" fill="#4a4152">提交成功时数据已在磁盘；实例崩溃、断电不丢</text>
+  <text x="528" y="215" class="sans" font-size="9.3" fill="#4a4152">（前提是磁盘如实执行刷盘）</text>
+  <text x="528" y="236" class="sans" font-size="9.2" fill="#8a7a92">代价：单事务提交延迟最高，靠组提交分摊</text>
+
+  <rect x="512" y="260" width="398" height="122" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="528" y="284" class="mono" font-size="10.5" font-weight="700" fill="#675473">2：每次提交只 write，不 fsync</text>
+  <text x="528" y="304" class="mono" font-size="8.8" fill="#8a7a92">log buffer → page cache（停在这里）→ 每秒 fsync</text>
+  <text x="528" y="326" class="sans" font-size="9.3" fill="#4a4152">mysqld 进程崩溃不丢（内核里还有日志）</text>
+  <text x="528" y="345" class="sans" font-size="9.3" fill="#4a4152">操作系统崩溃或断电：最多丢约 1 秒已提交事务</text>
+  <text x="528" y="366" class="sans" font-size="9.2" fill="#8a7a92">性能比 1 好，安全性次之</text>
+
+  <rect x="512" y="390" width="398" height="122" rx="10" fill="#ffffff" stroke="#d9cfdd" stroke-width="1.3"/>
+  <text x="528" y="414" class="mono" font-size="10.5" font-weight="700" fill="#675473">0：提交时什么都不做</text>
+  <text x="528" y="434" class="mono" font-size="8.8" fill="#8a7a92">log buffer（停在这里）→ 每秒 write + fsync</text>
+  <text x="528" y="456" class="sans" font-size="9.3" fill="#4a4152">mysqld 崩溃也可能丢约 1 秒已提交事务</text>
+  <text x="528" y="475" class="sans" font-size="9.3" fill="#4a4152">性能最好，安全性最差，生产业务基本不用</text>
+  <text x="528" y="496" class="sans" font-size="9.2" fill="#8a7a92">提交后日志还在进程内存里，没交给内核</text>
+
+  <text x="480" y="552" text-anchor="middle" class="sans" font-size="9.3" fill="#8a7a92">实测 8.0.45：innodb_flush_log_at_trx_commit = 1，innodb_flush_log_at_timeout = 1，innodb_log_buffer_size = 16777216</text>
+</svg>
